@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact, Stairbop</title>
+<meta name="description" content="Signaler un bug, proposer une idée ou raconter ton test de Stairbop, le jeu du ressort qui descend l'escalier en musique">
+<link rel="canonical" href="https://fromagesmika.github.io/stairbop/contact.html">
+<link rel="icon" type="image/png" sizes="48x48" href="img/icone-48.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<meta name="theme-color" content="#3a9fff">
+<link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="menu" id="menu" aria-label="Menu du site">
+  <div class="barre">
+    <a class="logo" href="index.html" aria-label="Stairbop, retour à l'accueil"><img src="img/logo.webp" width="1072" height="310" alt="Stairbop"></a>
+    <div class="liens" id="liens">
+      <a href="index.html#jouer"><img src="img/r-arcenciel-p.webp" width="200" height="168" alt="">Jouer</a>
+      <a href="index.html#mondes"><img src="img/etoile-or.webp" width="256" height="256" alt="">Mondes</a>
+      <a href="index.html#album"><img src="img/r-menthe-p.webp" width="200" height="168" alt="">Ressorts</a>
+      <a href="index.html#vertige"><img src="img/badge-3.webp" width="384" height="384" alt="">Vertige</a>
+      <a href="index.html#jour"><img src="img/coffre-1.webp" width="320" height="320" alt="">Cadeaux</a>
+      <a href="index.html#videos">Vidéos</a>
+      <a href="contact.html" aria-current="true">Contact</a>
+    </div>
+    <a class="bouton" href="index.html#testeur">Devenir testeur</a>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="liens"><i></i></button>
+  </div>
+</nav>
+
+<section class="bande contact">
+  <div class="dans">
+    <div>
+      <h1>Dis-nous ce que tu en penses</h1>
+      <p class="intro">Un bug, une idée de monde, un niveau trop dur : écris-nous, on lit tous les messages</p>
+      <form class="fiche" id="fiche">
+        <fieldset>
+          <legend>Ton message parle de quoi ?</legend>
+          <label class="choix"><input type="radio" name="sujet" value="Un bug" checked><span>Un bug</span></label>
+          <label class="choix"><input type="radio" name="sujet" value="Une idée"><span>Une idée</span></label>
+          <label class="choix"><input type="radio" name="sujet" value="Le test du jeu"><span>Le test du jeu</span></label>
+          <label class="choix"><input type="radio" name="sujet" value="Autre chose"><span>Autre chose</span></label>
+        </fieldset>
+        <div class="champ"><label for="tel">Ton téléphone (facultatif)</label><input id="tel" name="tel" autocomplete="off" placeholder="Samsung Galaxy A54"></div>
+        <div class="champ"><label for="ou">Le niveau ou l'écran concerné (facultatif)</label><input id="ou" name="ou" autocomplete="off" placeholder="Niveau 42, monde Lagon"></div>
+        <div class="champ"><label for="message">Ton message</label><textarea id="message" name="message" required placeholder="Le ressort traverse la marche quand je relâche trop tôt"></textarea></div>
+        <button class="bouton" type="submit">Préparer l'e-mail</button>
+        <small id="suite" role="status">Ton application mail s'ouvre avec le message déjà écrit, il te reste à l'envoyer. Le site n'enregistre rien</small>
+      </form>
+    </div>
+    <aside class="aide">
+      <img class="ressort" src="img/r-arcenciel.webp" width="512" height="430" alt="">
+      <div>
+        <h2>Questions fréquentes</h2>
+        <dl>
+          <div><dt>Quand sort le jeu ?</dt><dd>Après le test fermé, qui dure au moins 14 jours. La date sera annoncée sur Discord</dd></div>
+          <div><dt>Comment devenir testeur ?</dt><dd>Il faut un téléphone Android et un compte Google. <a href="index.html#testeur">Les étapes sont sur la page d'accueil</a></dd></div>
+          <div><dt>Mon bug est-il utile sans capture ?</dt><dd>Oui, avec le modèle du téléphone et le numéro du niveau on peut déjà chercher</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h2>Écrire directement</h2>
+        <p><a href="mailto:mikawozer2@gmail.com">mikawozer2@gmail.com</a></p>
+        <p><a class="bouton discord" href="https://discord.gg/qhQeKA4CQc" target="_blank" rel="noopener">Rejoindre le Discord</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <div class="dans">
+    <img src="img/logo.webp" width="1072" height="310" alt="Stairbop" loading="lazy">
+    <p>Un jeu de Fromages Mika</p>
+    <p><a href="index.html">Accueil</a></p>
+    <p><a href="confidentialite.html">Politique de confidentialité</a></p>
+  </div>
+</footer>
+
+<script>
+const menu = document.getElementById('menu'), burger = menu.querySelector('.burger');
+burger.onclick = () => burger.setAttribute('aria-expanded', menu.classList.toggle('ouvert'));
+let avant = 0;
+addEventListener('scroll', () => { menu.classList.toggle('range', scrollY > avant && scrollY > 160); avant = scrollY; }, { passive: true });
+
+document.getElementById('fiche').onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target), corps = [f.get('message'), ''];
+  if (f.get('tel')) corps.push('Téléphone : ' + f.get('tel'));
+  if (f.get('ou')) corps.push('Endroit : ' + f.get('ou'));
+  location.href = 'mailto:mikawozer2@gmail.com?subject=' + encodeURIComponent('Stairbop, ' + f.get('sujet').toLowerCase()) + '&body=' + encodeURIComponent(corps.join('\r\n'));
+  document.getElementById('suite').textContent = "Si rien ne s'est ouvert, écris directement à mikawozer2@gmail.com";
+};
+</script>
+</body>
+</html>

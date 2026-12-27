@@ -19,513 +19,302 @@
 <meta property="og:image:height" content="500">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face { font-family: Fredoka; src: url(fredoka.woff2) format('woff2'); font-weight: 500 700; font-display: swap }
-:root {
-  color-scheme: light;
-  --encre: #3b2a66; --creme: #fff6e6; --blanc: #fffdf8; --ciel: #b9e6ff; --rose: #ffa9c6; --rosepale: #ffd9e6;
-  --nuit: #1b1238; --jaune: #ffd447; --bouton: #d6215a;
-}
-* { box-sizing: border-box; min-width: 0 }
-html { scroll-behavior: smooth; scroll-padding-top: 64px }
-body { margin: 0; background: var(--blanc); color: var(--encre); font: 400 18px/1.5 ui-rounded, system-ui, 'Segoe UI', Roboto, sans-serif; overflow-x: clip }
-img, video { display: block; max-width: 100% }
-h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0 }
-h2, h3, dt, b, strong, nav a, .bouton, .accueil p, .testeur li b, .reseaux span { font-family: Fredoka, 'Trebuchet MS', sans-serif }
-h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; font-weight: 600; text-wrap: balance }
-h3 { font-size: 24px; line-height: 1.15; font-weight: 600 }
-a { color: inherit }
-:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; border-radius: 8px }
-.bande { padding: clamp(56px, 8vw, 112px) max(5vw, 20px) }
-.dans { max-width: 1240px; margin-inline: auto }
-.intro { max-width: 60ch; margin-top: 16px }
-.boutons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px }
-.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 8px 26px; border-radius: 18px; background: var(--bouton); color: #fff; font-weight: 600; font-size: 19px; text-decoration: none; box-shadow: 0 6px 0 #97113c; transition: transform .12s, box-shadow .12s }
-.bouton:hover { transform: translateY(2px); box-shadow: 0 4px 0 #97113c }
-.bouton:active { transform: translateY(6px); box-shadow: 0 0 0 #97113c }
-.clair { background: var(--blanc); color: var(--encre); box-shadow: 0 6px 0 #c9b9ea }
-.clair:hover { box-shadow: 0 4px 0 #c9b9ea }
-.clair:active { box-shadow: 0 0 0 #c9b9ea }
-
-nav { position: sticky; top: 0; z-index: 5; background: var(--blanc); box-shadow: 0 2px 0 #eadff8 }
-nav .dans { display: flex; align-items: center; gap: 4px 26px; min-height: 64px; padding-inline: max(5vw, 20px); max-width: none }
-nav img { width: 116px; height: auto }
-nav a { text-decoration: none; font-weight: 500; padding: 10px 0; white-space: nowrap }
-nav a:not(:first-child):hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px }
-nav .droite { margin-left: auto }
-
-.accueil { position: relative; overflow: hidden; padding-inline: max(5vw, 20px); background: #3fa6ff url(img/accueil.webp) 100% 60% / cover no-repeat }
-.accueil canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; touch-action: pan-y }
-.vivant canvas { opacity: 1 }
-.accueil .dans { position: relative; pointer-events: none; min-height: min(700px, calc(100svh - 64px)); display: flex; flex-direction: column; justify-content: center; padding-block: 48px }
-.accueil .dans a { pointer-events: auto }
-.accueil .indice { position: absolute; right: max(5vw, 20px); bottom: 22px; max-width: none; margin: 0; padding: 9px 18px; border-radius: 99px; background: var(--blanc); font-size: 17px; color: var(--encre); pointer-events: none; opacity: 0; transition: opacity .4s .6s }
-.accueil.vivant .indice { opacity: 1 }
-.accueil h1 img { width: min(440px, 36vw); height: auto }
-.accueil p { max-width: 17em; margin-top: 22px; font-size: clamp(21px, 2.1vw, 27px); line-height: 1.3; font-weight: 500; color: #221647 }
-.accueil p + p { font-size: 19px; font-weight: 500; margin-top: 10px }
-
-.jouer { background: var(--creme) }
-.etapes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 44px; list-style: none }
-.etapes li:nth-child(2) { margin-top: 44px } .etapes li:nth-child(3) { margin-top: 88px } .etapes li:nth-child(4) { margin-top: 132px }
-.etapes li { perspective: 1000px }
-.etapes video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 26px; background: var(--ciel); border: 6px solid var(--blanc); transform: rotateX(var(--rx, 3deg)) rotateY(var(--ry, 13deg)); transition: transform .35s cubic-bezier(.2, .9, .3, 1); box-shadow: -1px 1px #ecd9b8, -2px 2px #ecd9b8, -3px 3px #ecd9b8, -4px 4px #ecd9b8, -5px 5px #ecd9b8, -6px 6px #e3cda6, -7px 7px #e3cda6, -8px 8px #e3cda6, -9px 9px #e3cda6, -10px 10px #e3cda6, -26px 34px 40px -14px #b9935a66 }
-.etapes h3 { margin: 26px 0 6px }
-
-.mondes { background: var(--ciel) }
-.chapitres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 44px; margin-top: 44px }
-.rail { --fond: 96px; overflow-x: auto; margin-top: 0; padding-top: 58px; perspective: 760px; perspective-origin: calc(100% + 60px + var(--px, 0px)) calc(-40px + var(--py, 0px)); scrollbar-width: thin; scrollbar-color: #5f8fc4 transparent }
-.escalier, .badges { transform-style: preserve-3d }
-.escalier { display: grid; grid-template-columns: repeat(5, minmax(104px, 1fr)); align-items: end; min-width: 540px }
-.escalier figure { display: contents }
-/* Une marche : la face avant porte l'image, .dessus et .cote partent vers le fond */
-.bloc { position: relative; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.3, 1.5, .5, 1) calc(var(--i) * 70ms), opacity .3s calc(var(--i) * 70ms) }
-.bloc i { position: absolute; top: 0; left: 0; width: 100%; height: var(--fond); transform: rotateX(-90deg); transform-origin: top; background: linear-gradient(color-mix(in srgb, var(--c) 60%, #fff), color-mix(in srgb, var(--c) 82%, #fff)) }
-.bloc i + i { left: auto; right: 0; width: var(--fond); height: 100%; transform: rotateY(-90deg); transform-origin: right; background: linear-gradient(color-mix(in srgb, var(--c) 82%, var(--encre)) 60%, color-mix(in srgb, var(--c) 66%, var(--encre))) }
-.attend .bloc { transform: translateY(-46px); opacity: 0 }
-.escalier .bloc { grid-row: 1; height: calc(300px - var(--i) * 36px) }
-.escalier img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; border-top: 14px solid var(--c) }
-.escalier figcaption { grid-row: 2; align-self: start; padding: 12px 8px 6px 2px; font-size: 15px; line-height: 1.25 }
-.escalier b { display: block; font-size: 18px; font-weight: 600 }
-
-.album { background: var(--rosepale) }
-.album .dans { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 56px; align-items: start }
-.scene { position: sticky; top: 92px; border-radius: 32px; overflow: hidden; background: linear-gradient(#3a9fff, #8fd3ff); text-align: center }
-.vue { position: relative; aspect-ratio: 1 / .92; display: grid; align-items: end; justify-items: center }
-.vue canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; touch-action: pan-y; cursor: grab }
-.vue canvas:active { cursor: grabbing }
-.vue.vivant canvas { opacity: 1 }
-.vue.vivant img { visibility: hidden }
-.scene img { width: min(78%, 400px); height: auto; aspect-ratio: 512 / 430; margin-bottom: -26px; position: relative; z-index: 1 }
-.scene .socle { background: var(--rose); border-top: 34px solid #ffc3d7; padding: 22px 20px 26px }
-.scene strong { display: block; font-size: 32px; line-height: 1.1; font-weight: 600 }
-.saute { animation: saute .38s cubic-bezier(.3, 1.6, .5, 1) }
-@keyframes saute { from { transform: translateY(-34px) scale(.92, 1.08) } 60% { transform: scale(1.05, .94) } }
-.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 10px; margin-top: 28px }
-.grille button { border: 0; border-radius: 18px; padding: 10px 6px; background: var(--blanc); cursor: pointer; box-shadow: 0 4px 0 #f3b9cd; touch-action: manipulation }
-.grille button:hover { background: #fff }
-.grille button[aria-pressed=true] { background: var(--ciel); box-shadow: 0 0 0 4px var(--encre) }
-.grille img { width: 100%; height: auto; aspect-ratio: 200 / 168 }
-
-.vertige { background: var(--nuit); color: #fff }
-.vertige :focus-visible { outline-color: #fff }
-.badges { position: relative; display: grid; grid-template-columns: repeat(7, minmax(110px, 1fr)); align-items: end; min-width: 800px; list-style: none; padding-top: 44px; transform-style: preserve-3d }
-.badges img, .badges canvas { transform: translateZ(calc(var(--fond) * -.45)) }
-.badges img { width: 82%; height: auto; margin: 0 auto 4px }
-.badges canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .3s }
-.badges.vivant canvas { opacity: 1 }
-.badges.vivant img { visibility: hidden }
-.badges li { --c: #6a58e0; transform-style: preserve-3d }
-.badges li:nth-child(even) { --c: #a99cf5 }
-.badges .bloc { height: calc(88px + var(--i) * 30px); background: linear-gradient(color-mix(in srgb, var(--c) 72%, var(--nuit)), color-mix(in srgb, var(--c) 34%, var(--nuit)) 200px); border-top: 14px solid var(--c); text-align: center; padding: 10px 4px; line-height: 1.25; font-size: 16px }
-.badges .bloc i { top: -14px }
-.badges .bloc i + i { left: 0; right: auto; height: calc(100% + 14px); transform: rotateY(90deg); transform-origin: left; background: linear-gradient(color-mix(in srgb, var(--c) 52%, var(--nuit)), color-mix(in srgb, var(--c) 22%, var(--nuit)) 200px) }
-.badges b { display: block; font-size: 24px; font-weight: 600 }
-.vertige { padding-bottom: 0 }
-.vertige .rail { margin-top: 24px; padding-top: 24px; perspective-origin: calc(-60px + var(--px, 0px)) calc(-60px + var(--py, 0px)); scrollbar-color: #8b7bff transparent }
-
-.jour { background: var(--creme) }
-.jour .dans { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 40px 72px; align-items: center }
-.jour img { width: min(100%, 380px); height: auto; margin: auto }
-.jour .penche { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, -16deg)); transition: transform .35s cubic-bezier(.2, .9, .3, 1) }
-.jour dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; margin-top: 32px }
-.jour dt { font-size: 24px; line-height: 1.15; font-weight: 600; margin-bottom: 6px }
-
-.testeur { position: relative; padding: 24px 0 0; color: #21134a; background: linear-gradient(#ff4f9a, #ff7e6b 52%, #ffc53d); overflow: clip }
-.testeur .appel { position: relative; z-index: 3; width: min(620px, 47%); margin: 0 max(5vw, 20px) 0 auto }
-.testeur .intro { font-weight: 500 }
-.testeur h2 { font-size: clamp(38px, 5.4vw, 68px); color: #fff; text-shadow: 0 4px 0 #b5205f }
-.testeur video { position: absolute; z-index: 0; left: 17%; top: 40px; width: clamp(170px, 18vw, 262px); aspect-ratio: 9 / 16; object-fit: cover; border: 9px solid #21134a; border-radius: 34px; background: #21134a; rotate: -5deg; box-shadow: 0 0 0 3px #ffffff59, 0 30px 50px #b5205f73 }
-.testeur ol { --haut: 84px; position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; margin-top: -70px; list-style: none }
-.testeur li { --c: #9d8bff; position: relative; height: calc(206px + (3 - var(--i)) * var(--haut)); padding: 58px clamp(14px, 2vw, 34px) 24px; background: linear-gradient(var(--c), color-mix(in srgb, var(--c) 72%, #fff)); border-top: 34px solid color-mix(in srgb, var(--c) 52%, #fff); font-size: clamp(17px, 1.45vw, 21px); font-weight: 500; line-height: 1.35 }
-.testeur li:nth-child(2) { --c: #4fc3ff } .testeur li:nth-child(3) { --c: #3fdcc0 } .testeur li:nth-child(4) { --c: #8be36a }
-.testeur li + li::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 16px; background: linear-gradient(90deg, #21134a3d, transparent) }
-.testeur li b { position: absolute; top: -10px; left: clamp(14px, 2vw, 34px); display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; font-size: 32px; font-weight: 600; box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 60%, #21134a) }
-.testeur canvas { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(100% + 260px); pointer-events: none; z-index: 2 }
-
-.suivre { background: linear-gradient(#37a9ff, #7fd3ff) }
-.suivre h2 { color: #fff; font-size: clamp(38px, 5.4vw, 68px); text-shadow: 0 4px 0 #1668b8 }
-.reseaux { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); align-items: start; margin-top: 118px }
-.reseaux a { --bord: #333cb8; position: relative; display: flex; flex-direction: column; min-height: 330px; margin-top: calc(var(--i) * 34px); padding: 30px; border-radius: 34px; color: #fff; background: #5865f2; text-decoration: none; line-height: 1.35; box-shadow: 0 12px 0 var(--bord); transition: transform .3s cubic-bezier(.3, 1.8, .5, 1), box-shadow .3s cubic-bezier(.3, 1.8, .5, 1) }
-.reseaux img { position: absolute; right: 4%; bottom: calc(100% - 38px); width: min(210px, 56%); height: auto; transform-origin: 50% 85%; transition: transform .5s cubic-bezier(.3, 2.4, .5, 1); pointer-events: none }
-.reseaux a:hover img { transform: translateY(-14px) scale(.96, 1.1) }
-.reseaux a:hover { transform: translateY(-8px); box-shadow: 0 20px 0 var(--bord) }
-.reseaux a:active { transform: translateY(10px); box-shadow: 0 2px 0 var(--bord); transition-duration: .08s }
-.reseaux a:focus-visible { outline: 4px solid var(--encre); outline-offset: 4px }
-.reseaux svg { height: 96px; width: auto; align-self: flex-start; overflow: visible; transition: transform .45s cubic-bezier(.3, 2.2, .5, 1) }
-.reseaux a:hover svg { transform: scale(1.12) rotate(-6deg) }
-.reseaux h3 { margin: 24px 0 4px; font-size: 32px }
-.reseaux span { align-self: flex-start; margin-top: auto; padding: 9px 20px; white-space: nowrap; border-radius: 99px; background: #fff; color: #333cb8; font-weight: 600 }
-.reseaux .youtube { --bord: #d9c3c8; background: #fff; color: #21134a }
-.reseaux .youtube span { background: #e00000; color: #fff }
-.reseaux .tiktok { --bord: #3c3c48; background: #000 }
-.reseaux .tiktok span { background: #fe2c55; color: #000 }
-
-.passage { position: relative; z-index: 1; height: calc(var(--marge) + var(--n) * var(--haut)); background: var(--avant); --marge: 40px; --haut: 26px }
-.passage + .bande { padding-top: clamp(28px, 3.4vw, 48px) }
-.passage.inverse { transform: scaleX(-1) }
-.passage i { position: absolute; bottom: -2px; left: calc(var(--k) * 100% / var(--n)); width: calc(100% / var(--n) + 1px); top: calc(var(--marge) + var(--k) * var(--haut)); background: linear-gradient(var(--dessus) 13px, var(--apres) 13px) no-repeat var(--apres) }
-.passage canvas { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(100% + 150px); pointer-events: none }
-
-footer { background: var(--encre); color: #fff; padding: 40px max(5vw, 20px) 48px }
-footer .dans { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px }
-footer img { width: 130px; height: auto }
-footer a { padding: 10px 0 }
-footer :focus-visible { outline-color: #fff }
-
-@media (max-width: 1080px) {
-  .chapitres { grid-template-columns: minmax(0, 1fr) }
-}
-@media (max-width: 860px) {
-  body { font-size: 17px }
-  nav .milieu { display: none }
-  .accueil { background: url(img/accueil-mobile.webp) 50% 100% / 100% auto no-repeat, linear-gradient(#3a9fff, #55b4ff 60%) #4aaeff }
-  .accueil .indice { inset: auto 0 14px; width: max-content; margin: auto; font-size: 16px }
-  .accueil .dans { min-height: 0; justify-content: flex-start; padding-block: 32px 86vw }
-  .accueil h1 img { width: min(340px, 78vw) }
-  .etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 18px }
-  .etapes li:nth-child(n) { margin-top: 0 } .etapes li:nth-child(even) { margin-top: 36px }
-  .etapes h3 { font-size: 21px }
-  .album .dans, .jour .dans { grid-template-columns: minmax(0, 1fr) }
-  .album .texte { display: contents }
-  .album .tete { order: -1 }
-  .scene { top: 72px; z-index: 2; display: grid; grid-template-columns: 44% minmax(0, 1fr); border-radius: 24px; text-align: left; box-shadow: 0 6px 0 #f0a5bf }
-  .vue { aspect-ratio: 1; align-items: center }
-  .scene img { width: 100%; margin: 10px 0; padding-inline: 10px }
-  .scene .socle { border-top: 0; border-left: 14px solid #ffc3d7; padding: 14px; display: grid; align-content: center; font-size: 16px; line-height: 1.3 }
-  .scene strong { font-size: 25px }
-  .grille { margin-top: 0; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 9px }
-  .jour img { width: 240px }
-  .testeur .appel { width: auto; margin-inline: max(5vw, 20px) }
-  .testeur video { display: none }
-  .testeur ol { grid-template-columns: minmax(0, 1fr); margin-top: 40px }
-  .testeur li { height: auto; min-height: 118px; margin-left: calc(var(--i) * 7%); padding: 20px 20px 24px 86px; border-top-width: 18px; border-radius: 0; background: var(--c) }
-  .testeur li + li::after { display: none }
-  .testeur li b { top: 14px; left: 18px }
-  .reseaux { grid-template-columns: minmax(0, 1fr); gap: 34px; margin-top: 34px }
-  .reseaux a { min-height: 0; margin-top: 0; padding: 24px 24px 26px 128px }
-  .reseaux img { width: 104px; right: 10px; bottom: calc(100% - 66px) }
-  .reseaux span { margin-top: 16px }
-  .reseaux svg { position: absolute; left: 24px; top: 28px; height: auto; width: 80px }
-  .reseaux h3 { margin-top: 0; font-size: 28px }
-  .passage { --marge: 24px; --haut: 24px }
-}
-@media (max-width: 480px) {
-  .jour dl { grid-template-columns: minmax(0, 1fr); gap: 20px }
-  .boutons .bouton { width: 100% }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto }
-  .saute { animation: none }
-  ::view-transition-new(root) { animation: none }
-  .reseaux svg { transition: none }
-  .bloc, .etapes video, .jour .penche { transition: none }
-  .bouton, .reseaux a { transition: none }
-}
-@view-transition { navigation: auto }
-::view-transition-old(root) { animation: none; mix-blend-mode: normal; z-index: 0 }
-::view-transition-new(root) { animation: volet .75s cubic-bezier(.55, .1, .25, 1) both; mix-blend-mode: normal; z-index: 1 }
-@keyframes volet { from { clip-path: polygon(-2% -400%, 102% -400%, 102.0% -55%, 87.14% -55%, 87.14% -46%, 72.29% -46%, 72.29% -37%, 57.43% -37%, 57.43% -28%, 42.57% -28%, 42.57% -19%, 27.71% -19%, 27.71% -10%, 12.86% -10%, 12.86% -1%, -2.0% -1%) } to { clip-path: polygon(-2% -400%, 102% -400%, 102.0% 102%, 87.14% 102%, 87.14% 111%, 72.29% 111%, 72.29% 120%, 57.43% 120%, 57.43% 129%, 42.57% 129%, 42.57% 138%, 27.71% 138%, 27.71% 147%, 12.86% 147%, 12.86% 156%, -2.0% 156%) } }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<nav><div class="dans">
-  <a href="#haut"><img src="img/logo.webp" width="1072" height="310" alt="Stairbop, haut de page"></a>
-  <a class="milieu" href="#jouer">Comment on joue</a>
-  <a class="milieu" href="#mondes">Les mondes</a>
-  <a class="milieu" href="#album">Les ressorts</a>
-  <a class="milieu" href="#suivre">Nous suivre</a>
-  <a class="droite" href="#testeur">Devenir testeur</a>
-</div></nav>
-
-<header class="accueil" id="haut"><canvas id="descente" aria-hidden="true"></canvas><div class="dans">
-  <h1><img src="img/logo.webp" width="1072" height="310" alt="Stairbop"></h1>
-  <p>Guide un ressort arc-en-ciel sur un escalier géant, au rythme de la musique</p>
-  <p>Jeu gratuit, bientôt sur Android</p>
-  <div class="boutons">
+<nav class="menu" id="menu" aria-label="Menu du site">
+  <div class="barre">
+    <a class="logo" href="#haut" aria-label="Stairbop, retour en haut"><img src="img/logo.webp" width="1072" height="310" alt="Stairbop"></a>
+    <div class="liens" id="liens">
+      <a href="#jouer"><img src="img/r-arcenciel-p.webp" width="200" height="168" alt="">Jouer</a>
+      <a href="#mondes"><img src="img/etoile-or.webp" width="256" height="256" alt="">Mondes</a>
+      <a href="#album"><img src="img/r-menthe-p.webp" width="200" height="168" alt="">Ressorts</a>
+      <a href="#vertige"><img src="img/badge-3.webp" width="384" height="384" alt="">Vertige</a>
+      <a href="#jour"><img src="img/coffre-1.webp" width="320" height="320" alt="">Cadeaux</a>
+      <a href="#videos">Vidéos</a>
+      <a href="contact.html">Contact</a>
+    </div>
     <a class="bouton" href="#testeur">Devenir testeur</a>
-    <a class="bouton clair" href="#jouer">Voir le jeu</a>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="liens"><i></i></button>
   </div>
-</div><p class="indice" id="indice" aria-hidden="true">Glisse pour guider le ressort</p></header>
+</nav>
 
-<main>
-<section class="bande jouer" id="jouer"><div class="dans">
-  <h2>Un doigt suffit</h2>
-  <p class="intro">Le ressort descend tout seul, une marche par temps de musique. Une partie dure une minute environ</p>
-  <ol class="etapes">
-    <li><video muted loop playsinline preload="none" poster="video/guider.jpg" data-src="video/guider.mp4" aria-label="Le ressort descend un escalier rose et crème"></video>
-      <h3>Guide-le</h3><p>Glisse ton doigt à gauche ou à droite pour choisir où il se pose</p></li>
-    <li><video muted loop playsinline preload="none" poster="video/anneaux.jpg" data-src="video/anneaux.mp4" aria-label="Le ressort ramasse des anneaux et passe une porte plus huit"></video>
-      <h3>Fais-le grandir</h3><p>Les anneaux l'allongent, les scies en coupent un morceau. Les portes ajoutent, multiplient ou retirent des spires</p></li>
-    <li><video muted loop playsinline preload="none" poster="video/feu.jpg" data-src="video/feu.mp4" aria-label="Le ressort enchaîne les bons passages et prend feu"></video>
-      <h3>Prends feu</h3><p>Enchaîne les bons passages : le ressort s'enflamme et brise les scies</p></li>
-    <li><video muted loop playsinline preload="none" poster="video/tour.jpg" data-src="video/tour.mp4" aria-label="Le ressort se dresse le long d'une tour graduée de fois un à fois cinq"></video>
-      <h3>Grimpe à la tour</h3><p>Tout en bas, il se dresse le long d'une tour graduée de ×1 à ×5. Plus il est long, plus tu gagnes d'étoiles</p></li>
-  </ol>
-</div></section>
-
-<section class="bande mondes" id="mondes"><div class="dans">
-  <h2>200 niveaux dans 20 mondes</h2>
-  <p class="intro">Chaque monde a son piège : la glace de Lagon, les portails de Nuit, les marches de Cerise qui s'effondrent. Après le niveau 200, l'escalier continue</p>
-  <div class="chapitres" id="chapitres"></div>
-</div></section>
-
-<section class="bande album" id="album"><div class="dans">
-  <div class="scene" aria-live="polite">
-    <div class="vue" id="vue"><img id="grand" src="img/r-arcenciel.webp" width="512" height="430" alt=""><canvas id="vitrine" aria-hidden="true"></canvas></div>
-    <div class="socle"><strong id="nom">Arc-en-ciel</strong><span id="origine">Avec toi dès le départ</span></div>
-  </div>
-  <div class="texte">
-    <div class="tete"><h2>50 ressorts à collectionner</h2>
-    <p class="intro">Tous se gagnent en jouant. Touche un ressort pour savoir où le trouver, puis attrape-le et tire dessus</p></div>
-    <div class="grille" id="grille"></div>
-  </div>
-</div></section>
-
-<section class="bande vertige" id="vertige"><div class="dans">
-  <h2>Vertige, le mode qui accélère</h2>
-  <p class="intro">Un escalier différent à chaque partie, et une musique qui s'emballe avec lui. Descends le plus loin possible pour décrocher les sept badges, puis partage ton record</p>
-  <div class="rail" tabindex="0" role="region" aria-label="Les sept badges"><ol class="badges" id="badges"></ol></div>
-</div></section>
-
-<section class="bande jour" id="jour"><div class="dans">
-  <img class="penche" src="img/roue.webp" width="384" height="384" loading="lazy" alt="La roue du jour, dorée, avec ses parts de couleur et son aiguille rouge">
-  <div>
-    <h2>Des cadeaux tous les jours</h2>
-    <dl>
-      <div><dt>Le défi du jour</dt><dd>Le même escalier pour tout le monde, renouvelé à minuit</dd></div>
-      <div><dt>La roue</dt><dd>Un tour offert par jour, avec des pièces ou des gemmes à la clé</dd></div>
-      <div><dt>Le calendrier</dt><dd>30 cadeaux à ouvrir. Si tu sautes un jour, tu reprends à la même case</dd></div>
-      <div><dt>Le ressort du week-end</dt><dd>Descends 1 200 marches entre samedi et dimanche pour le gagner</dd></div>
-    </dl>
-  </div>
-</div></section>
-
-<section class="testeur" id="testeur">
-  <div class="appel">
-    <h2>Joue avant tout le monde</h2>
-    <p class="intro">Avant la sortie, Google nous demande de réunir au moins 12 testeurs pendant 14 jours de suite. Il te faut un téléphone Android et un compte Google. C'est gratuit</p>
-    <div class="boutons">
-      <a class="bouton" href="https://groups.google.com/g/testeurs-ondulo">Rejoindre les testeurs</a>
+<header class="accueil" id="haut">
+  <canvas id="descente" aria-hidden="true"></canvas>
+  <div class="dans">
+    <div class="mot">
+      <p class="pastille"><img src="img/icone-48.png" width="48" height="48" alt="">Gratuit, bientôt sur Android</p>
+      <h1><img src="img/logo.webp" width="1072" height="310" alt="Stairbop"></h1>
+      <p class="accroche">Un ressort descend un escalier au rythme de la musique</p>
+      <p class="regle">Guide-le du doigt, attrape les anneaux pour l'allonger et passe entre les scies</p>
+      <div class="boutons">
+        <a class="bouton" href="#testeur">Jouer avant la sortie</a>
+        <a class="bouton clair" href="#jouer">Voir le jeu</a>
+      </div>
     </div>
   </div>
-  <video muted loop playsinline preload="none" poster="video/tour.jpg" data-src="video/tour.mp4" aria-hidden="true"></video>
-  <ol id="marches">
-    <li style="--i:0"><b aria-hidden="true">1</b>Rejoins le groupe avec le compte Google de ton téléphone</li>
-    <li style="--i:1"><b aria-hidden="true">2</b>Attends le lien d'installation, envoyé à tout le groupe à l'ouverture du test</li>
-    <li style="--i:2"><b aria-hidden="true">3</b>Installe Stairbop depuis le Play Store et garde-le au moins 14 jours</li>
-    <li style="--i:3"><b aria-hidden="true">4</b>Joue quand tu veux et dis-nous ce qui coince</li>
-  </ol>
+  <img class="bonus" style="left:3%;top:67%;--t:56px;--d:0s" src="img/gemme.webp" alt="">
+  <img class="bonus" style="left:50%;top:15%;--t:70px;--d:-1.4s" src="img/piece.webp" alt="">
+  <img class="bonus" style="left:47%;top:58%;--t:58px;--d:-2.6s" src="img/etoile-or.webp" alt="">
+  <p class="indice" id="indice" aria-hidden="true">Glisse pour guider le ressort</p>
+  <ul class="perron">
+    <li style="--k:0"><b>200</b> niveaux</li>
+    <li style="--k:1"><b>20</b> mondes</li>
+    <li style="--k:2"><b>50</b> ressorts</li>
+    <li style="--k:3" aria-hidden="true"></li>
+    <li style="--k:4" aria-hidden="true"></li>
+    <li style="--k:5" aria-hidden="true"></li>
+    <li style="--k:6" aria-hidden="true"></li>
+  </ul>
+</header>
+
+<main>
+
+<section class="bande" id="jouer">
+  <div class="decor" aria-hidden="true">
+    <svg style="--x:3%;--y:14%;--v:-60;--t:250px" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:80%;--y:7%;--v:-110;--t:300px" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:88%;--y:66%;--v:-40;--t:210px" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <i class="dalle" style="--x:-3%;--y:52%;--v:120;--t:210px;--c:#ffc2d9;--r:-9deg"></i>
+    <i class="dalle" style="--x:91%;--y:38%;--v:170;--t:230px;--c:#bfe9ff;--r:8deg"></i>
+    <i class="dalle" style="--x:24%;--y:84%;--v:40;--t:180px;--c:#d6ccff;--r:-4deg"></i>
+    <i class="dalle" style="--x:93%;--y:80%;--v:60;--t:150px;--c:#c6f2dc;--r:6deg"></i>
+  </div>
+  <div class="dans">
+    <h2>Un doigt suffit</h2>
+    <p class="intro">Le ressort descend tout seul, une marche par temps de musique. Une partie dure une minute environ</p>
+    <ol class="etapes">
+      <li style="--i:0;--c:#4fc3ff">
+        <div class="ecran"><video data-src="video/guider.mp4" poster="video/guider.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Le ressort se pose à gauche puis à droite en suivant le doigt"></video><b>1</b></div>
+        <h3>Guide-le</h3>
+        <p>Glisse ton doigt à gauche ou à droite pour choisir où il se pose</p>
+      </li>
+      <li style="--i:1;--c:#ff5fa2">
+        <div class="ecran"><video data-src="video/anneaux.mp4" poster="video/anneaux.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Le ressort s'allonge en attrapant des anneaux"></video><b>2</b></div>
+        <h3>Fais-le grandir</h3>
+        <p>Les anneaux l'allongent, les scies en coupent un morceau. Les portes ajoutent, multiplient ou retirent des spires</p>
+      </li>
+      <li style="--i:2;--c:#ff9a3d">
+        <div class="ecran"><video data-src="video/feu.mp4" poster="video/feu.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Le ressort en feu brise les scies"></video><b>3</b></div>
+        <h3>Prends feu</h3>
+        <p>Enchaîne les bons passages : le ressort s'enflamme et brise les scies</p>
+      </li>
+      <li style="--i:3;--c:#9d8bff">
+        <div class="ecran"><video data-src="video/tour.mp4" poster="video/tour.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Le ressort se dresse le long de la tour des étoiles"></video><b>4</b></div>
+        <h3>Grimpe à la tour</h3>
+        <p>Tout en bas, il se dresse le long d'une tour graduée de ×1 à ×5. Plus il est long, plus tu gagnes d'étoiles</p>
+      </li>
+    </ol>
+  </div>
 </section>
 
-<section class="bande suivre" id="suivre"><div class="dans">
-  <h2>Suis Stairbop</h2>
-  <div class="reseaux" id="reseaux"></div>
-</div></section>
+<section class="bande" id="mondes">
+  <div class="fonds" id="fonds" aria-hidden="true"></div>
+  <div class="dans">
+    <h2>200 niveaux dans 20 mondes</h2>
+    <p class="intro">Chaque monde a son piège : la glace de Lagon, les portails de Nuit, les marches de Cerise qui s'effondrent. Après le niveau 200, l'escalier continue</p>
+    <div class="voyage">
+      <div class="hublot" id="hublot">
+        <div class="cadre"></div>
+        <p class="plaque"><b></b><span></span></p>
+      </div>
+      <div class="chapitres" id="chapitres"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bande" id="album">
+  <div class="decor" aria-hidden="true">
+    <i class="dalle" style="--x:-4%;--y:12%;--v:120;--t:220px;--c:#ffb3cf;--r:-8deg"></i>
+    <i class="dalle" style="--x:92%;--y:20%;--v:150;--t:210px;--c:#cfc3ff;--r:9deg"></i>
+    <i class="dalle" style="--x:74%;--y:92%;--v:60;--t:190px;--c:#ffd9a8;--r:-5deg"></i>
+  </div>
+  <div class="dans">
+    <div class="scene">
+      <div class="vue" id="vue">
+        <img id="grand" src="img/r-arcenciel.webp" width="512" height="430" alt="">
+        <canvas id="vitrine" aria-hidden="true"></canvas>
+      </div>
+      <p class="socle" aria-live="polite"><strong id="nom">Arc-en-ciel</strong><span id="origine">Avec toi dès le départ</span></p>
+    </div>
+    <div class="texte">
+      <h2>50 ressorts à collectionner</h2>
+      <p class="intro">Une partie s'achète avec les pièces et les gemmes ramassées en jouant. Les autres se débloquent en terminant un monde, un chapitre ou un week-end. Choisis-en un, puis tire dessus</p>
+      <div class="filtres" id="filtres" role="group" aria-label="Trier les ressorts"></div>
+      <div class="grille" id="grille"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bande" id="vertige">
+  <div class="decor" aria-hidden="true"><i class="etoiles"></i><i class="vitesse"></i></div>
+  <div class="dans">
+    <h2>Vertige, l'escalier qui accélère</h2>
+    <p class="intro">Ce mode s'ouvre au niveau 8. Tout le monde descend les mêmes 1 500 marches et la musique va de plus en plus vite, jusqu'à presque doubler. Chaque badge rapporte des gemmes</p>
+    <div class="record">
+      <div class="tableau">
+        <h3>Le classement des badges</h3>
+        <ol id="paliers"></ol>
+        <div class="essai">
+          <label for="record">Ton record <output id="marches-record" for="record">260 marches</output></label>
+          <input id="record" type="range" min="0" max="1500" step="10" value="260">
+          <p id="reste" aria-live="polite"></p>
+        </div>
+      </div>
+      <ol class="badges" id="badges" aria-hidden="true"></ol>
+    </div>
+    <p class="prevu">Un classement en ligne entre joueurs est prévu</p>
+  </div>
+</section>
+
+<section class="bande" id="jour">
+  <div class="dans">
+    <h2>Des cadeaux tous les jours</h2>
+    <div class="lots">
+      <article class="lot roue">
+        <h3>La roue</h3>
+        <p>Un tour offert par jour dès le niveau 4, et deux de plus en regardant une vidéo</p>
+        <div class="disque"><img id="roue" src="img/roue.webp" width="384" height="384" alt="Roue à huit parts de pièces et de gemmes" loading="lazy"></div>
+        <button class="bouton" id="tourner" type="button">Faire un essai</button>
+        <p class="gains" id="gain" aria-live="polite"><span class="gain"><img src="img/piece.webp" alt="">150 à 1 000 pièces</span><span class="gain"><img src="img/gemme.webp" alt="">1 à 3 gemmes</span></p>
+      </article>
+      <article class="lot calendrier">
+        <div>
+          <h3>Le calendrier de 30 jours</h3>
+          <p>Un cadeau t'attend à chaque jour de jeu, et deux d'entre eux sont des ressorts introuvables en boutique</p>
+        </div>
+        <div class="coffre" id="coffre" aria-hidden="true"><img src="img/coffre-3.webp" alt="" loading="lazy"><img src="img/coffre-3-ouvert.webp" alt="" loading="lazy"></div>
+        <ul class="jours">
+          <li><img src="img/r-sablier-p.webp" alt="" loading="lazy"><div><b>Jour 15</b>Sablier</div></li>
+          <li><img src="img/piece.webp" alt="" loading="lazy"><div><b>Jour 25</b>2 000 pièces</div></li>
+          <li><img src="img/r-ourse-p.webp" alt="" loading="lazy"><div><b>Jour 30</b>Grande Ourse</div></li>
+        </ul>
+      </article>
+      <article class="lot defi">
+        <img src="img/defi-jour.webp" alt="" loading="lazy">
+        <div>
+          <h3>Le défi du jour</h3>
+          <p>Le même escalier pour tout le monde, une seule journée. Il apparaît au niveau 10</p>
+          <p class="gains"><span class="gain"><img src="img/piece.webp" alt="">400 pièces</span><span class="gain"><img src="img/gemme.webp" alt="">2 gemmes</span></p>
+        </div>
+      </article>
+      <article class="lot fin">
+        <div class="texte">
+          <h3>Le défi du week-end</h3>
+          <p>Descends le plus de marches possible entre samedi et dimanche. À 1 200, tu gagnes l'un des quatre ressorts de l'événement : Manège, Sirène, Disco ou Arcade</p>
+        </div>
+        <ol class="podium">
+          <li style="--i:0"><img src="img/coffre-1.webp" alt="" loading="lazy"><div>300 marches<br><img src="img/piece.webp" alt=""> 500</div></li>
+          <li style="--i:1"><img src="img/coffre-2.webp" alt="" loading="lazy"><div>700 marches<br><span><img src="img/piece.webp" alt=""> 1 000</span> <span><img src="img/gemme.webp" alt=""> 5</span></div></li>
+          <li style="--i:2"><img src="img/r-manege.webp" alt="" loading="lazy"><div>1 200 marches<br>un ressort</div></li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="bande" id="testeur">
+  <div class="dans">
+    <div class="essayer">
+      <div class="duo" aria-hidden="true">
+        <figure><video data-src="video/feu.mp4" poster="video/feu.jpg" width="432" height="768" muted loop playsinline preload="none"></video></figure>
+        <figure><video data-src="video/bulle.mp4" poster="video/bulle.jpg" width="432" height="768" muted loop playsinline preload="none"></video></figure>
+      </div>
+      <div class="appel">
+        <h2>Joue avant tout le monde</h2>
+        <p class="intro">Google demande qu'un groupe de testeurs garde le jeu deux semaines avant d'autoriser sa sortie sur le Play Store. Il reste des places</p>
+        <ul class="faits">
+          <li><b>12</b> testeurs au minimum</li>
+          <li><b>14</b> jours avec le jeu installé</li>
+          <li><b>0 €</b> et rien à acheter</li>
+        </ul>
+        <div class="boutons">
+          <a class="bouton" href="https://groups.google.com/g/testeurs-ondulo" target="_blank" rel="noopener">Rejoindre le groupe</a>
+          <a class="bouton clair" href="https://discord.gg/qhQeKA4CQc" target="_blank" rel="noopener">Poser une question</a>
+        </div>
+        <div class="fondateur"><img src="img/r-fondateur.webp" width="512" height="430" alt="" loading="lazy"><p>Le ressort Fondateur est offert à ceux qui ouvrent le jeu avant le 1er mars 2027</p></div>
+      </div>
+    </div>
+    </div>
+    <ol class="marches" id="marches">
+      <li style="--i:0;--c:#9d8bff">
+        <div class="carte"><span class="ligne"><img src="img/icone-48.png" alt=""><b>Testeurs Stairbop</b></span><span class="faux">Rejoindre le groupe</span></div>
+        <h3><b>1</b>Le groupe</h3>
+        <p>Rejoins-le avec le compte Google de ton téléphone, celui du Play Store</p>
+      </li>
+      <li style="--i:1;--c:#4fc3ff">
+        <div class="carte"><span class="ligne"><img src="img/icone-48.png" alt=""><span><b>Le lien est prêt</b><br>Envoyé à tout le groupe</span></span></div>
+        <h3><b>2</b>Le lien</h3>
+        <p>Il arrive par e-mail dès que Google ouvre le test, et nous le publions aussi sur Discord</p>
+      </li>
+      <li style="--i:2;--c:#3fdcc0">
+        <div class="carte"><b>Installé depuis 14 jours</b><span class="cases"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <h3><b>3</b>L'installation</h3>
+        <p>Installe le jeu depuis le Play Store et garde-le au moins 14 jours, même si tu ne joues pas tous les jours</p>
+      </li>
+      <li style="--i:3;--c:#8be36a">
+        <div class="carte"><span class="bulle">Le niveau 34 est trop dur</span><span class="bulle">Merci, on le corrige</span></div>
+        <h3><b>4</b>Ton avis</h3>
+        <p>Joue et dis-nous ce qui coince, sur Discord ou par la <a href="contact.html">page contact</a></p>
+      </li>
+    </ol>
+  
+</section>
+
+<section class="bande" id="videos">
+  <div class="dans projection">
+    <div class="texte">
+      <h2>Le jeu en vidéo</h2>
+      <p class="intro">Une bulle qui aimante les anneaux, un passage par la boutique, et bientôt les coulisses du jeu sur YouTube</p>
+      <div class="boutons">
+        <a class="bouton" href="https://www.youtube.com/@stairbop" target="_blank" rel="noopener">Voir la chaîne</a>
+        <a class="bouton clair" href="https://www.tiktok.com/@playondulo" target="_blank" rel="noopener">Voir le TikTok</a>
+      </div>
+    </div>
+    <div class="bobines" id="bobines">
+      <figure style="--c:#6c63e8;--r:-4deg;--h:26px"><video data-src="video/bulle.mp4" poster="video/bulle.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Une bulle attire les anneaux dans le monde Nuit"></video><figcaption>La bulle attire les anneaux</figcaption></figure>
+      <figure style="--c:#ff5fa8;--r:2deg;--h:0px"><video data-src="video/boutique.mp4" poster="video/boutique.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Trois ressorts essayés dans la boutique"></video><figcaption>Essayer un ressort en boutique</figcaption></figure>
+      <figure style="--c:#ff9a3d;--r:5deg;--h:14px"><video data-src="video/tour.mp4" poster="video/tour.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Le ressort monte le long de la tour des étoiles"></video><figcaption>L'arrivée à la tour</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bande" id="suivre">
+  <div class="decor" aria-hidden="true">
+    <svg style="--x:42%;--y:13%;--v:-40;--t:240px" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:76%;--y:12%;--v:-50;--t:300px" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:88%;--y:58%;--v:-50;--t:220px" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:-5%;--y:66%;--v:-90;--t:260px" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+  </div>
+  <div class="dans">
+    <h2>Suis le ressort</h2>
+    <div class="reseaux" id="reseaux"></div>
+    <div class="retour">
+      <div>
+        <h3>Un bug, une idée ?</h3>
+        <p>La page contact prépare l'e-mail pour toi, avec le modèle de ton téléphone</p>
+      </div>
+      <a class="bouton" href="contact.html">Écrire un message</a>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer><div class="dans">
-  <img src="img/logo.webp" width="1072" height="310" loading="lazy" alt="">
-  <span>Un jeu de Fromages Mika</span>
-  <a href="confidentialite.html">Politique de confidentialité</a>
-  <a href="mailto:mikawozer2@gmail.com">mikawozer2@gmail.com</a>
-</div></footer>
+<footer>
+  <div class="dans">
+    <img src="img/logo.webp" width="1072" height="310" alt="Stairbop" loading="lazy">
+    <p>Un jeu de Fromages Mika</p>
+    <p><a href="contact.html">Contact</a></p>
+    <p><a href="confidentialite.html">Politique de confidentialité</a></p>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="nuage" viewBox="0 0 200 90"><path fill="#fff" d="M38 84C16 84 4 72 4 57c0-14 11-24 25-25C32 14 47 4 64 4c15 0 27 8 33 19 5-4 12-6 19-6 16 0 28 11 30 25 4-2 8-3 13-3 19 0 33 9 33 23S179 84 160 84Z"/></symbol></svg>
 
 <script src="ressorts.js"></script>
 <script src="ondulo3d.js"></script>
-<script>
-{
-const id = n => document.getElementById(n)
-
-const CHAPITRES = ["L'éveil", 'Les vergers', 'Terres sauvages', "L'horizon"]
-const MONDES = [
-  ['Guimauve', 'Les premières marches', '#ffa9c6'], ['Menthe', 'Canons et trampolines', '#7fe0bf'], ['Lagon', 'Attention, ça glisse', '#45cfe0'],
-  ['Coucher', 'Le vent se lève', '#b9a2ff'], ['Nuit', 'Passe par les portails', '#6c63e8'], ['Cerise', "Les marches s'effondrent", '#ff6f7d'],
-  ['Citron', 'Choisis ton chemin', '#ffd447'], ['Aurore', 'Tout à la fois', '#4fdca8'], ['Pêche', 'Un sentier très étroit', '#ffb08a'],
-  ['Banquise', 'La glace craque', '#5fc8f5'], ['Orage', "Le vent change d'avis", '#ffd23f'], ['Jungle', 'De rebond en rebond', '#5cc95a'],
-  ['Volcan', 'La ronde des scies', '#ff6a3d'], ['Lavande', 'Tapis contraires', '#b79bff'], ['Minuit', "D'un portail à l'autre", '#2fc7e8'],
-  ['Récif', 'Les ponts flottants', '#ff8e72'], ['Caramel', "Deux portes d'affilée", '#d98a4b'], ['Cosmos', 'Le couloir de scies', '#ff5fa8'],
-  ['Sakura', 'Les marches dansent', '#ffa6c6'], ['Prisme', 'Tous les mondes réunis', '#ff7a7a']
-]
-id('chapitres').innerHTML = CHAPITRES.map((c, k) => `<div><h3>${c}</h3><div class="rail" tabindex="0" role="region" aria-label="Chapitre ${c}"><div class="escalier">${
-  MONDES.slice(k * 5, k * 5 + 5).map(([nom, phrase, couleur], i) => `<figure style="--i:${i};--c:${couleur}"><div class="bloc" style="grid-column:${i + 1}"><img src="img/monde-${k * 5 + i}.webp" width="400" height="711" loading="lazy" alt=""><i></i><i></i></div><figcaption style="grid-column:${i + 1}"><b>${nom}</b>${phrase}</figcaption></figure>`).join('')
-}</div></div></div>`).join('')
-
-const nombre = n => n.toLocaleString('fr-FR')
-const origine = r => r.p === 0 ? 'Avec toi dès le départ'
-  : r.p ? `Dans la boutique, contre ${nombre(r.p)} pièces`
-  : r.g ? `Dans la boutique, contre ${r.g} gemmes`
-  : r.m < 100 ? `Gagne les 30 étoiles du monde ${MONDES[r.m][0]}`
-  : r.m < 200 ? `Termine le chapitre « ${CHAPITRES[r.m - 100]} »`
-  : r.m < 210 ? 'Descends 1 200 marches pendant son week-end'
-  : r.m < 220 ? `Ouvre le cadeau du jour ${r.m === 210 ? 15 : 30} du calendrier`
-  : "Complète l'album"
-id('grille').innerHTML = RESSORTS.map((r, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}" aria-label="${r.n}"><img src="img/r-${r.c}-p.webp" width="200" height="168" loading="lazy" alt=""></button>`).join('')
-let vitrine = null
-id('grille').addEventListener('click', e => {
-  const b = e.target.closest('button')
-  if (!b) return
-  const r = RESSORTS[b.dataset.i], grand = id('grand')
-  id('grille').querySelector('[aria-pressed=true]').setAttribute('aria-pressed', 'false')
-  b.setAttribute('aria-pressed', 'true')
-  // la vignette d'abord, puis la grande image dès qu'elle est là
-  grand.src = `img/r-${r.c}-p.webp`
-  const net = new Image()
-  net.onload = () => { if (b.getAttribute('aria-pressed') === 'true') grand.src = net.src }
-  net.src = `img/r-${r.c}.webp`
-  if (vitrine) vitrine.choisir(r)
-  id('nom').textContent = r.n
-  id('origine').textContent = origine(r)
-  grand.classList.remove('saute')
-  void grand.offsetWidth
-  grand.classList.add('saute')
-})
-
-id('badges').innerHTML = [['Bronze', 50], ['Argent', 100], ['Or', 200], ['Rubis', 350], ['Saphir', 500], ['Émeraude', 700], ['Diamant', 1000]]
-  .map(([nom, marches], i) => `<li style="--i:${i}"><img src="img/badge-${i + 1}.webp" width="256" height="256" loading="lazy" alt=""><div class="bloc"><b>${nom}</b>${nombre(marches)} marches<i></i><i></i></div></li>`).join('')
-
-// Un réseau sans adresse reste caché
-const RESEAUX = [
-  ['or', 'discord', 'Discord', 'https://discord.gg/qhQeKA4CQc', 'Signale un bug, propose une idée, montre ton record', 'Rejoindre le serveur',
-    '<svg viewBox="0 2.8 24 18.4" aria-hidden="true"><path fill="#fff" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>'],
-  ['corail', 'youtube', 'YouTube', 'https://www.youtube.com/@stairbop', 'Les vidéos du jeu', 'Voir la chaîne',
-    '<svg viewBox="0 3.5 24 17" aria-hidden="true"><path fill="red" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path fill="#fff" d="M9.545 15.568V8.432L15.818 12z"/></svg>'],
-  ['neon', 'tiktok', 'TikTok', 'https://www.tiktok.com/@playondulo', 'Des parties en vidéo courte', 'Voir le compte',
-    '<svg viewBox="1 -1 22 26" aria-hidden="true"><path fill="#25f4ee" transform="translate(-.9 -.7)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#fe2c55" transform="translate(.9 .7)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#fff" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>']
-]
-id('suivre').hidden = !RESEAUX.some(r => r[3])
-id('reseaux').innerHTML = RESEAUX.filter(r => r[3]).map(([ressort, code, nom, lien, texte, action, logo], i) => `<a class="${code}" href="${lien}" style="--i:${i}"><img src="img/r-${ressort}.webp" width="512" height="430" alt="" loading="lazy">${logo}<h3>${nom}</h3><p>${texte}</p><span>${action}</span></a>`).join('')
-
-// Entre deux sections, un escalier aux couleurs de la suivante, descendu une fois vers la droite, une fois vers la gauche
-const PASSAGES = [
-  ['mondes', '#fff6e6', '#b9e6ff', '#e6f7ff', 'arcenciel'], ['album', '#b9e6ff', '#ffd9e6', '#fff1f6', 'menthe'], ['vertige', '#ffd9e6', '#1b1238', '#6a58e0', 'corail'],
-  ['jour', '#1b1238', '#fff6e6', '#ffffff', 'neon'], ['testeur', '#fff6e6', '#ff4f9a', '#ffa3cb', 'ocean'], ['suivre', 'linear-gradient(90deg, #ace989 25%, #75e7d3 0 50%, #81d5ff 0 75%, #b8abff 0)', '#37a9ff', '#a8dcff', 'flamme']
-].map(([suite, avant, apres, dessus, code], i) => {
-  const cadre = document.createElement('div'), n = innerWidth > 860 ? 9 : 5
-  cadre.className = i % 2 ? 'passage inverse' : 'passage'
-  cadre.setAttribute('aria-hidden', 'true')
-  cadre.style.cssText = `--n:${n};--avant:${avant};--apres:${apres};--dessus:${dessus}`
-  cadre.innerHTML = Array.from({ length: n }, (_, k) => `<i style="--k:${k}"></i>`).join('')
-  id(suite).before(cadre)
-  return { cadre, n, peau: RESSORTS.find(r => r.c === code) }
-})
-
-// Un lien du menu vers une section lointaine y saute derrière un volet en escalier
-const calmeMenu = matchMedia('(prefers-reduced-motion: reduce)')
-document.addEventListener('click', e => {
-  const a = e.target.closest('a[href^="#"]'), but = a && document.querySelector(a.getAttribute('href'))
-  if (!but || calmeMenu.matches || !document.startViewTransition || e.ctrlKey || e.metaKey || e.shiftKey) return
-  if (Math.abs(but.getBoundingClientRect().top) < innerHeight * 1.5) return
-  e.preventDefault()
-  document.startViewTransition(() => { history.pushState(null, '', a.hash); but.scrollIntoView({ behavior: 'instant' }) })
-})
-
-// La 3D : sans WebGL2 ou avec les mouvements réduits, les images restent en place
-const calme = matchMedia('(prefers-reduced-motion: reduce)').matches
-const essayer = f => { try { return f() } catch (e) { console.warn('3D indisponible :', e.message); return null } }
-if (!calme) {
-  const haut = id('haut'), indice = id('indice'), toile = id('descente')
-  essayer(() => Ondulo3D.escalier(haut, toile, {
-    peau: RESSORTS[0],
-    place() {
-      const l = toile.clientWidth, h = toile.clientHeight
-      return l > 860 ? { px: Math.min(h * .17, l * .085), cx: l * .7, cy: h * .55 } : { px: l * .175, cx: l * .5, cy: h - l * .4 }
-    },
-    compteur: n => { indice.textContent = n > 1 ? `${n} anneaux attrapés` : '1 anneau attrapé' }
-  }))
-  // L'album ne crée sa scène qu'à l'approche de l'écran
-  new IntersectionObserver((l, o) => {
-    if (!l[0].isIntersecting) return
-    o.disconnect()
-    const b = id('grille').querySelector('[aria-pressed=true]')
-    vitrine = essayer(() => Ondulo3D.vitrine(id('vue'), id('vitrine'), RESSORTS[b.dataset.i]))
-  }, { rootMargin: '500px' }).observe(id('vue'))
-
-  // Les médailles tournent au-dessus de leurs marches
-  new IntersectionObserver((l, o) => {
-    if (!l[0].isIntersecting) return
-    o.disconnect()
-    const liste = id('badges'), cases = [...liste.children], images = cases.map(c => c.querySelector('img')), toile = document.createElement('canvas')
-    let place = null
-    const mesurer = () => { place = { p: images.map((v, i) => [cases[i].offsetLeft + v.offsetLeft + v.offsetWidth / 2, cases[i].offsetTop + v.offsetTop + v.offsetHeight / 2]), px: images[0].offsetWidth / 2.75 } }
-    toile.setAttribute('aria-hidden', 'true')
-    liste.append(toile)
-    mesurer()
-    new ResizeObserver(mesurer).observe(liste)
-    if (!essayer(() => Ondulo3D.badges(liste, toile, { place: () => place, cases }))) toile.remove()
-  }, { rootMargin: '500px' }).observe(id('badges'))
-
-  // Le ressort suit le défilement d'un escalier à l'autre. Sur les quatre étapes du test, il va aussi à celle que l'on touche
-  const poser = (cadre, peau, mesure) => { const toile = document.createElement('canvas'); toile.setAttribute('aria-hidden', 'true'); cadre.append(toile); return { cadre, toile, peau, mesure: () => mesure(cadre, toile) } }
-  const marches = id('marches')
-  let choisie = -1
-  ;[...marches.children].forEach((c, i) => { c.addEventListener('pointerenter', () => { choisie = i }); c.addEventListener('pointerleave', () => { choisie = -1 }) })
-  const liste = PASSAGES.map(({ cadre, n, peau }) => poser(cadre, peau, (c, t) => {
-    const b = c.getBoundingClientRect(), i = c.firstChild
-    return { n, large: b.width / n, haut: c.children[1].offsetTop - i.offsetTop, marge: t.clientHeight - c.clientHeight + i.offsetTop, part: Math.min(1, Math.max(0, (innerHeight * .92 - b.top) / (innerHeight * .75 + b.height * .5))) }
-  }))
-  if (innerWidth > 860) liste.push(poser(marches, RESSORTS[0], (c, t) => {
-    const b = c.getBoundingClientRect(), pas = choisie < 0 ? Math.min(3, Math.max(0, Math.floor((innerHeight * .8 - b.top) / (innerHeight * .13)))) : choisie
-    return { n: 4, large: b.width / 4, haut: c.children[1].offsetTop - c.children[0].offsetTop, marge: t.clientHeight - c.clientHeight, dessus: 20, px: Math.min(150, b.width * .1), part: (pas + 1.5) / 5.999 }
-  }))
-  essayer(() => Ondulo3D.passages(liste, { touche: ({ cadre }, k) => {
-    const i = cadre.children[k]
-    if (i && i.tagName !== 'CANVAS') i.animate([{ translate: '0 0' }, { translate: '0 7px', offset: .25 }, { translate: '0 -2px', offset: .6 }, { translate: '0 0' }], { duration: 380 })
-  } }))
-
-  // Titres et cartes arrivent en rebondissant
-  const RESSORT = 'linear(0, .42 10%, .95 20%, 1.13 29%, 1.06 40%, .97 54%, 1.01 70%, 1)'
-  const arrivent = new IntersectionObserver(l => {
-    l.filter(e => e.isIntersecting).forEach(({ target: v }, i) => {
-      arrivent.unobserve(v)
-      v.style.opacity = ''
-      v.animate([{ translate: '0 54px', scale: '.92', opacity: 0 }, { opacity: 1, offset: .3 }, { translate: '0 0', scale: '1', opacity: 1 }], { duration: 850, delay: i * 80, easing: CSS.supports('transition-timing-function', 'linear(0, 1)') ? RESSORT : 'ease-out', fill: 'backwards' })
-    })
-  }, { rootMargin: '0px 0px -8% 0px' })
-  document.querySelectorAll('main h2, .etapes li, .jour dl > div, .reseaux a').forEach(v => { v.style.opacity = 0; arrivent.observe(v) })
-
-  // Les marches se posent une par une, puis la vue bouge un peu avec le pointeur ou le défilement
-  const rails = [...document.querySelectorAll('.rail')]
-  const poses = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('attend'); poses.unobserve(e.target) } }), { threshold: .35 })
-  rails.forEach(r => { r.classList.add('attend'); poses.observe(r) })
-  const souris = matchMedia('(hover: hover)').matches
-  let x = .5, y = .5, prevu = false
-  const suivre = () => {
-    prevu = false
-    for (const r of rails) {
-      const b = r.getBoundingClientRect()
-      if (b.bottom < 0 || b.top > innerHeight) continue
-      r.style.setProperty('--px', `${((x - .5) * 260).toFixed(1)}px`)
-      r.style.setProperty('--py', `${(((b.top + b.height / 2) / innerHeight - .5) * 150).toFixed(1)}px`)
-    }
-    for (const v of penches) {
-      const b = v.getBoundingClientRect()
-      if (b.bottom < 0 || b.top > innerHeight) continue
-      v.style.setProperty('--ry', `${(souris ? ((x * innerWidth - b.left - b.width / 2) / innerWidth) * 30 : 10).toFixed(1)}deg`)
-      v.style.setProperty('--rx', `${(((b.top + b.height / 2) / innerHeight - (souris ? y : .5)) * 14).toFixed(1)}deg`)
-    }
-  }
-  const penches = document.querySelectorAll('.etapes video, .penche')
-  const demander = () => { if (!prevu) { prevu = true; requestAnimationFrame(suivre) } }
-  if (souris) addEventListener('pointermove', e => { x = e.clientX / innerWidth; y = e.clientY / innerHeight; demander() }, { passive: true })
-  addEventListener('scroll', demander, { passive: true })
-  demander()
-}
-
-// Les clips se chargent et tournent seulement quand on les voit
-const clips = document.querySelectorAll('video')
-if (calme) {
-  clips.forEach(v => { v.src = v.dataset.src; v.controls = true })
-} else {
-  const vus = new IntersectionObserver(l => l.forEach(({ target: v, isIntersecting: visible }) => {
-    if (!visible) return v.pause()
-    if (!v.src) v.src = v.dataset.src
-    v.play().catch(() => { v.controls = true })
-  }), { threshold: .25 })
-  clips.forEach(v => vus.observe(v))
-}
-}
-</script>
+<script src="page.js"></script>
 </body>
 </html>

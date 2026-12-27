@@ -244,7 +244,7 @@ class Moteur {
     }
   }
   taille(l, h, max = 2) {
-    const d = Math.min(max, devicePixelRatio || 1, Math.sqrt(2.4e6 / Math.max(1, l * h))) * finesse, a = Math.round(l * d), b = Math.round(h * d);
+    const petit = l * h < 5e5, d = Math.min(Math.max(petit ? 1.75 : 1, Math.min(max, devicePixelRatio || 1)), Math.sqrt(3e6 / Math.max(1, l * h))) * (petit ? Math.max(finesse, .85) : finesse), a = Math.round(l * d), b = Math.round(h * d);
     if (this.toile.width !== a || this.toile.height !== b) { this.toile.width = a; this.toile.height = b; }
     this.l = l; this.h = h;
   }
@@ -291,7 +291,8 @@ let finesse = 1, moyenne = 16, mesures = 0;
 function surveiller(ms) {
   if (ms > 150) return;
   moyenne += (ms - moyenne) * .05;
-  if (++mesures > 50 && moyenne > 26 && finesse > .5) { finesse = Math.max(.5, finesse * .8); mesures = 0; }
+  if (++mesures > 50 && moyenne > 26 && finesse > .7) { finesse = Math.max(.7, finesse * .85); mesures = 0; }
+  if (mesures > 240 && moyenne < 18 && finesse < 1) { finesse = Math.min(1, finesse / .85); mesures = 0; }
 }
 // Boucle qui ne tourne que lorsque l'élément est à l'écran
 function boucle(cadre, image) {
@@ -388,7 +389,7 @@ function escalier(cadre, toile, { peau, place, compteur }) {
     souris.vx += (((main ? souris.x / m.l : g.cx / m.l) - .5) * .22 - souris.vx) * (1 - Math.exp(-dt * 3)); souris.vy += (((main ? souris.y / m.h : .5) - .5) * .9 - souris.vy) * (1 - Math.exp(-dt * 3));
     const ay = yaw + souris.vx, co = Math.cos(ay), si = Math.sin(ay), tr = p => [p[0] * co - p[2] * si, p[1], p[0] * si + p[2] * co], lc = local(c);
     const vise = add(lc, [0, .75, 0]), oeil = add(lc, tr([3.9, 4.4 + souris.vy, -9.2]));
-    // Décor
+    // Décor. Sur grand écran, aucun nuage du côté du texte
     for (const s of marches.values()) {
       const p = local(add(s.p, [0, s.dy, 0])), arrive = doux((s.k - (e.temps + 9)) / 3); if (arrive >= 1) continue;
       m.poser('marche', add(p, [0, -1.6 * arrive, 0]), s.L, HAUT, s.d.map(x => -x), 1, s.k & 1 ? A : B, arrive);
@@ -396,7 +397,7 @@ function escalier(cadre, toile, { peau, place, compteur }) {
         const t = s.pris ? (duree - s.pris) / .38 : 0; if (t < 1) { const [x, y, z] = inclinaison(.55 * Math.sin(duree * 1.7 + s.k), .5 * Math.cos(duree * 1.3 + s.k) - .5), o = local(add(add(s.p, s.L, s.anneau), HAUT, .42 + .07 * Math.sin(duree * 2.4 + s.k) + t * .9)); m.poser('anneau', o, x, y, z, (1 + .5 * t) * (1 - t * t), ANNEAUX[((s.k % 6) + 6) % 6], arrive); }
       }
       if (s.k % 2 === 0) {
-        const h = hasard(s.k * 3 + 5), cote = s.k % 4 ? 1 : -1, l = cote * mele(3.6, 7.5, h) , x = [Math.cos(h * 9), 0, Math.sin(h * 9)];
+        const h = hasard(s.k * 3 + 5), cote = toile.clientWidth > 900 ? 1 : s.k % 4 ? 1 : -1, l = cote * mele(3.6, 7.5, h) , x = [Math.cos(h * 9), 0, Math.sin(h * 9)];
         const o = local(add(add(s.p, s.L, l), HAUT, mele(-2.6, .7, hasard(s.k * 7)) + .12 * Math.sin(duree * .5 + s.k))); m.poser('nuage' + ((s.k / 2 % 3) + 3) % 3, o, x, HAUT, [-x[2], 0, x[0]], mele(.42, .8, hasard(s.k * 11)), BLANC, arrive);
       }
     }
@@ -435,7 +436,7 @@ function vitrine(cadre, toile, peau) {
     const P0 = [0, s.y + pied * eB, 0], P3 = add(add(P0, HAUT, H * (1 - .32 * l * l)), b, H * .8), T = norme(add(HAUT, b, 1.7)); q.p = [P0, add(P0, HAUT, H / 3), add(P3, T, -H / 3), P3];
     m.poser('podium', [0, 0, 0], [1, 0, 0], HAUT, [0, 0, 1], 1, ROSE);
     for (let j = grains.length - 1; j >= 0; j--) { const g = grains[j]; g.t += dt; if (g.t > 1.3) { grains.splice(j, 1); continue; } g.v[1] -= 9 * dt; g.p = add(g.p, g.v, dt); g.a += g.w * dt; const c = Math.cos(g.a), n = Math.sin(g.a); m.poser('grain', g.p, [c, n, 0], [-n * .5, c * .5, .866], [.866 * n, -.866 * c, .5], Math.min(1, (1.3 - g.t) * 3), g.c); }
-    m.dessiner([0, 3.5, -9.5], [0, .82, 0], Math.min(m.h / 4.05, m.l / 3.7), m.l / 2, m.h * .53, q, v, [0, .8, 0]);
+    m.dessiner([0, 3.5, -9.5], [0, .82, 0], Math.min(m.h / 3.5, m.l / 3.4), m.l / 2, m.h * .5, q, v, [0, .8, 0]);
     if (!cadre.classList.contains('vivant')) cadre.classList.add('vivant');
   }
   toile.addEventListener('webglcontextlost', () => cadre.classList.remove('vivant'));
@@ -567,7 +568,7 @@ function passages(liste, { touche } = {}) {
     boucle(s.cadre, dt => {
       const g = s.mesure(), but = Math.floor(1 + g.part * (g.n + 1.999)) + 1 - ELAN + 1e-4, reste = but - T, pas = Math.min(Math.abs(reste) * 6 + .4, 3.6) * dt;
       T = Math.abs(reste) <= pas ? but : T + Math.sign(reste) * pas;
-      const l = s.toile.clientWidth, h = s.toile.clientHeight, d = Math.min(2, devicePixelRatio || 1), cle = [T.toFixed(4), l, h, d].join(); if (cle === vu || !l) return; vu = cle;
+      const l = s.toile.clientWidth, h = s.toile.clientHeight, d = Math.min(2, Math.max(1.5, devicePixelRatio || 1)), cle = [T.toFixed(4), l, h, d].join(); if (cle === vu || !l) return; vu = cle;
       if (s.toile.width !== Math.round(l * d) || s.toile.height !== Math.round(h * d)) { s.toile.width = Math.round(l * d); s.toile.height = Math.round(h * d); }
       const px = g.px || g.large / 1.35, P = g.large / px, n = Math.floor(T), x = (n - 2 + .5) * g.large, y = g.marge + (n - 2) * g.haut + (g.dessus ?? g.haut * .25);
       if (n !== pied) { pied = n; if (touche && T !== but) touche(s, n - 2); }
