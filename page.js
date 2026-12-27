@@ -1,5 +1,7 @@
 const id = n => document.getElementById(n)
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches
+// même règle que --u dans style.css : tout grandit sur les écrans larges
+const echelle = () => Math.max(1, Math.min(innerWidth / 1820, innerHeight / 900))
 const { floor, min, max } = Math
 const borne = (v, a, b) => min(b, max(a, v))
 const nombre = n => n.toLocaleString('fr-FR')
@@ -145,13 +147,19 @@ classer()
 
 // La roue du site tourne pour de faux : rien à gagner ici
 const roue = id('roue')
+const PARTS = [[150], [0, 1], [300], [500], [0, 2], [200], [1000], [0, 3]] // les huit parts de Roue.cs, dans le sens des aiguilles
 let tours = 0
 id('tourner').addEventListener('click', e => {
   const bouton = e.currentTarget
   bouton.disabled = true
   tours += 4 + floor(Math.random() * 8) / 8
   roue.style.rotate = `${tours}turn`
-  setTimeout(() => { bouton.disabled = false; bouton.textContent = 'Encore un essai' }, calme ? 0 : 3050)
+  setTimeout(() => {
+    const [pieces, gemmes] = PARTS[(8 - tours * 8 % 8) % 8]
+    id('gain').innerHTML = `<span class="gain"><img src="img/${pieces ? 'piece' : 'gemme'}.webp" alt="">${pieces ? pieces.toLocaleString('fr') + ' pièces' : gemmes > 1 ? gemmes + ' gemmes' : '1 gemme'} dans le jeu</span>`
+    bouton.disabled = false
+    bouton.textContent = 'Encore un essai'
+  }, calme ? 0 : 3050)
 })
 
 // Le coffre du calendrier s'ouvre et se referme tant qu'on le voit
@@ -250,7 +258,7 @@ if (!calme) {
   })
   if (innerWidth > 940) liste.push(poser(marches, RESSORTS[0], (c, t) => {
     const b = c.getBoundingClientRect(), pas = survol < 0 ? borne(floor((innerHeight * .8 - b.top) / (innerHeight * .13)), 0, 3) : survol
-    return { n: 4, large: b.width / 4, haut: c.children[1].offsetTop - c.children[0].offsetTop, marge: t.clientHeight - c.clientHeight, dessus: 20, px: min(100, b.width * .075), part: (pas + 1.5) / 5.999 }
+    return { n: 4, large: b.width / 4, haut: c.children[1].offsetTop - c.children[0].offsetTop, marge: t.clientHeight - c.clientHeight, dessus: 20 * echelle(), px: min(100 * echelle(), b.width * .075), part: (pas + 1.5) / 5.999 }
   }))
   essayer(() => Ondulo3D.passages(liste, {
     touche({ cadre }, k) {

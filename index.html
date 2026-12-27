@@ -54,9 +54,9 @@
       </div>
     </div>
   </div>
-  <img class="bonus" style="left:3%;top:67%;--t:56px;--d:0s" src="img/gemme.webp" alt="">
-  <img class="bonus" style="left:50%;top:15%;--t:70px;--d:-1.4s" src="img/piece.webp" alt="">
-  <img class="bonus" style="left:47%;top:58%;--t:58px;--d:-2.6s" src="img/etoile-or.webp" alt="">
+  <img class="bonus" style="left:3%;top:67%;--t:calc(56 * var(--u));--d:0s" src="img/gemme.webp" alt="">
+  <img class="bonus" style="left:50%;top:15%;--t:calc(70 * var(--u));--d:-1.4s" src="img/piece.webp" alt="">
+  <img class="bonus" style="left:47%;top:58%;--t:calc(58 * var(--u));--d:-2.6s" src="img/etoile-or.webp" alt="">
   <p class="indice" id="indice" aria-hidden="true">Glisse pour guider le ressort</p>
   <ul class="perron">
     <li style="--k:0"><b>200</b> niveaux</li>
@@ -73,13 +73,13 @@
 
 <section class="bande" id="jouer">
   <div class="decor" aria-hidden="true">
-    <svg style="--x:3%;--y:14%;--v:-60;--t:250px" viewBox="0 0 200 90"><use href="#nuage"/></svg>
-    <svg style="--x:80%;--y:7%;--v:-110;--t:300px" viewBox="0 0 200 90"><use href="#nuage"/></svg>
-    <svg style="--x:88%;--y:66%;--v:-40;--t:210px" viewBox="0 0 200 90"><use href="#nuage"/></svg>
-    <i class="dalle" style="--x:-3%;--y:52%;--v:120;--t:210px;--c:#ffc2d9;--r:-9deg"></i>
-    <i class="dalle" style="--x:91%;--y:38%;--v:170;--t:230px;--c:#bfe9ff;--r:8deg"></i>
-    <i class="dalle" style="--x:24%;--y:84%;--v:40;--t:180px;--c:#d6ccff;--r:-4deg"></i>
-    <i class="dalle" style="--x:93%;--y:80%;--v:60;--t:150px;--c:#c6f2dc;--r:6deg"></i>
+    <svg style="--x:3%;--y:14%;--v:-60;--t:calc(250 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:80%;--y:7%;--v:-110;--t:calc(300 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:88%;--y:66%;--v:-40;--t:calc(210 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <i class="dalle" style="--x:-3%;--y:52%;--v:120;--t:calc(210 * var(--u));--c:#ffc2d9;--r:-9deg"></i>
+    <i class="dalle" style="--x:91%;--y:38%;--v:170;--t:calc(230 * var(--u));--c:#bfe9ff;--r:8deg"></i>
+    <i class="dalle" style="--x:24%;--y:84%;--v:40;--t:calc(180 * var(--u));--c:#d6ccff;--r:-4deg"></i>
+    <i class="dalle" style="--x:93%;--y:80%;--v:60;--t:calc(150 * var(--u));--c:#c6f2dc;--r:6deg"></i>
   </div>
   <div class="dans">
     <h2>Un doigt suffit</h2>
@@ -126,9 +126,9 @@
 
 <section class="bande" id="album">
   <div class="decor" aria-hidden="true">
-    <i class="dalle" style="--x:-4%;--y:12%;--v:120;--t:220px;--c:#ffb3cf;--r:-8deg"></i>
-    <i class="dalle" style="--x:92%;--y:20%;--v:150;--t:210px;--c:#cfc3ff;--r:9deg"></i>
-    <i class="dalle" style="--x:74%;--y:92%;--v:60;--t:190px;--c:#ffd9a8;--r:-5deg"></i>
+    <i class="dalle" style="--x:-4%;--y:12%;--v:120;--t:calc(220 * var(--u));--c:#ffb3cf;--r:-8deg"></i>
+    <i class="dalle" style="--x:92%;--y:20%;--v:150;--t:calc(210 * var(--u));--c:#cfc3ff;--r:9deg"></i>
+    <i class="dalle" style="--x:74%;--y:92%;--v:60;--t:calc(190 * var(--u));--c:#ffd9a8;--r:-5deg"></i>
   </div>
   <div class="dans">
     <div class="scene">
@@ -175,7 +175,7 @@
       <article class="lot roue">
         <h3>La roue</h3>
         <p>Un tour offert par jour dès le niveau 4, et deux de plus en regardant une vidéo</p>
-        <div class="disque"><img id="roue" src="img/roue.webp" width="384" height="384" alt="Roue à huit parts de pièces et de gemmes" loading="lazy"></div>
+        <div class="disque"><img id="roue" src="img/roue.webp" width="768" height="768" alt="Roue du jeu à huit parts : 150, 200, 300, 500 et 1 000 pièces, 1, 2 et 3 gemmes" loading="lazy"></div>
         <button class="bouton" id="tourner" type="button">Faire un essai</button>
         <p class="gains" id="gain" aria-live="polite"><span class="gain"><img src="img/piece.webp" alt="">150 à 1 000 pièces</span><span class="gain"><img src="img/gemme.webp" alt="">1 à 3 gemmes</span></p>
       </article>
@@ -273,19 +273,19 @@
       </div>
     </div>
     <div class="bobines" id="bobines">
-      <figure style="--c:#6c63e8;--r:-4deg;--h:26px"><video data-src="video/bulle.mp4" poster="video/bulle.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Une bulle attire les anneaux dans le monde Nuit"></video><figcaption>La bulle attire les anneaux</figcaption></figure>
+      <figure style="--c:#6c63e8;--r:-4deg;--h:calc(26 * var(--u))"><video data-src="video/bulle.mp4" poster="video/bulle.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Une bulle attire les anneaux dans le monde Nuit"></video><figcaption>La bulle attire les anneaux</figcaption></figure>
       <figure style="--c:#ff5fa8;--r:2deg;--h:0px"><video data-src="video/boutique.mp4" poster="video/boutique.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Trois ressorts essayés dans la boutique"></video><figcaption>Essayer un ressort en boutique</figcaption></figure>
-      <figure style="--c:#ff9a3d;--r:5deg;--h:14px"><video data-src="video/tour.mp4" poster="video/tour.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Le ressort monte le long de la tour des étoiles"></video><figcaption>L'arrivée à la tour</figcaption></figure>
+      <figure style="--c:#ff9a3d;--r:5deg;--h:calc(14 * var(--u))"><video data-src="video/tour.mp4" poster="video/tour.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Le ressort monte le long de la tour des étoiles"></video><figcaption>L'arrivée à la tour</figcaption></figure>
     </div>
   </div>
 </section>
 
 <section class="bande" id="suivre">
   <div class="decor" aria-hidden="true">
-    <svg style="--x:42%;--y:13%;--v:-40;--t:240px" viewBox="0 0 200 90"><use href="#nuage"/></svg>
-    <svg style="--x:76%;--y:12%;--v:-50;--t:300px" viewBox="0 0 200 90"><use href="#nuage"/></svg>
-    <svg style="--x:88%;--y:58%;--v:-50;--t:220px" viewBox="0 0 200 90"><use href="#nuage"/></svg>
-    <svg style="--x:-5%;--y:66%;--v:-90;--t:260px" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:42%;--y:13%;--v:-40;--t:calc(240 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:76%;--y:12%;--v:-50;--t:calc(300 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:88%;--y:58%;--v:-50;--t:calc(220 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:-5%;--y:66%;--v:-90;--t:calc(260 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
   </div>
   <div class="dans">
     <h2>Suis le ressort</h2>
