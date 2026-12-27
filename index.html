@@ -31,7 +31,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 64px }
 body { margin: 0; background: var(--blanc); color: var(--encre); font: 400 18px/1.5 ui-rounded, system-ui, 'Segoe UI', Roboto, sans-serif; overflow-x: clip }
 img, video { display: block; max-width: 100% }
 h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0 }
-h2, h3, dt, b, strong, nav a, .bouton, .accueil p, .testeur li::before { font-family: Fredoka, 'Trebuchet MS', sans-serif }
+h2, h3, dt, b, strong, nav a, .bouton, .accueil p, .testeur li b, .reseaux span { font-family: Fredoka, 'Trebuchet MS', sans-serif }
 h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; font-weight: 600; text-wrap: balance }
 h3 { font-size: 24px; line-height: 1.15; font-weight: 600 }
 a { color: inherit }
@@ -109,9 +109,12 @@ nav .droite { margin-left: auto }
 
 .vertige { background: var(--nuit); color: #fff }
 .vertige :focus-visible { outline-color: #fff }
-.badges { display: grid; grid-template-columns: repeat(7, minmax(110px, 1fr)); align-items: end; min-width: 800px; list-style: none; padding-top: 8px }
-.badges img { width: 82%; height: auto; margin: 0 auto 4px; transform: translateZ(calc(var(--fond) * -.45)); animation: berce 5s ease-in-out calc(var(--i) * -.7s) infinite alternate }
-@keyframes berce { from { transform: translateZ(calc(var(--fond) * -.45)) rotateY(-24deg) } to { transform: translateZ(calc(var(--fond) * -.45)) translateY(-8px) rotateY(24deg) } }
+.badges { position: relative; display: grid; grid-template-columns: repeat(7, minmax(110px, 1fr)); align-items: end; min-width: 800px; list-style: none; padding-top: 44px; transform-style: preserve-3d }
+.badges img, .badges canvas { transform: translateZ(calc(var(--fond) * -.45)) }
+.badges img { width: 82%; height: auto; margin: 0 auto 4px }
+.badges canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .3s }
+.badges.vivant canvas { opacity: 1 }
+.badges.vivant img { visibility: hidden }
 .badges li { --c: #6a58e0; transform-style: preserve-3d }
 .badges li:nth-child(even) { --c: #a99cf5 }
 .badges .bloc { height: calc(88px + var(--i) * 30px); background: linear-gradient(color-mix(in srgb, var(--c) 72%, var(--nuit)), color-mix(in srgb, var(--c) 34%, var(--nuit)) 200px); border-top: 14px solid var(--c); text-align: center; padding: 10px 4px; line-height: 1.25; font-size: 16px }
@@ -128,20 +131,41 @@ nav .droite { margin-left: auto }
 .jour dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; margin-top: 32px }
 .jour dt { font-size: 24px; line-height: 1.15; font-weight: 600; margin-bottom: 6px }
 
-.testeur { background: var(--jaune) }
-.testeur .dans { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 40px 72px; align-items: center }
-.testeur ol { list-style: none; counter-reset: n }
-.testeur li { counter-increment: n; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; align-items: center; background: var(--blanc); padding: 16px 20px 16px 16px; border-radius: 20px; box-shadow: 0 6px 0 #dfa90f }
-.testeur li + li { margin-top: 18px }
-.testeur li:nth-child(2) { margin-left: 24px } .testeur li:nth-child(3) { margin-left: 48px } .testeur li:nth-child(4) { margin-left: 72px }
-.testeur li::before { content: counter(n); display: grid; place-items: center; height: 64px; border-radius: 16px; background: var(--rose); font-size: 32px; font-weight: 600 }
+.testeur { position: relative; padding: 24px 0 0; color: #21134a; background: linear-gradient(#ff4f9a, #ff7e6b 52%, #ffc53d); overflow: clip }
+.testeur .appel { position: relative; z-index: 3; width: min(620px, 47%); margin: 0 max(5vw, 20px) 0 auto }
+.testeur .intro { font-weight: 500 }
+.testeur h2 { font-size: clamp(38px, 5.4vw, 68px); color: #fff; text-shadow: 0 4px 0 #b5205f }
+.testeur video { position: absolute; z-index: 0; left: 17%; top: 40px; width: clamp(170px, 18vw, 262px); aspect-ratio: 9 / 16; object-fit: cover; border: 9px solid #21134a; border-radius: 34px; background: #21134a; rotate: -5deg; box-shadow: 0 0 0 3px #ffffff59, 0 30px 50px #b5205f73 }
+.testeur ol { --haut: 84px; position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; margin-top: -70px; list-style: none }
+.testeur li { --c: #9d8bff; position: relative; height: calc(206px + (3 - var(--i)) * var(--haut)); padding: 58px clamp(14px, 2vw, 34px) 24px; background: linear-gradient(var(--c), color-mix(in srgb, var(--c) 72%, #fff)); border-top: 34px solid color-mix(in srgb, var(--c) 52%, #fff); font-size: clamp(17px, 1.45vw, 21px); font-weight: 500; line-height: 1.35 }
+.testeur li:nth-child(2) { --c: #4fc3ff } .testeur li:nth-child(3) { --c: #3fdcc0 } .testeur li:nth-child(4) { --c: #8be36a }
+.testeur li + li::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 16px; background: linear-gradient(90deg, #21134a3d, transparent) }
+.testeur li b { position: absolute; top: -10px; left: clamp(14px, 2vw, 34px); display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; font-size: 32px; font-weight: 600; box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 60%, #21134a) }
+.testeur canvas { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(100% + 260px); pointer-events: none; z-index: 2 }
 
-.suivre { background: var(--rose) }
-.reseaux { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 36px }
-.reseaux a { display: block; background: var(--blanc); border-radius: 24px; padding: 26px 26px 30px; text-decoration: none; box-shadow: 0 7px 0 #e07c9f; transition: transform .12s, box-shadow .12s }
-.reseaux a:hover { transform: translateY(3px); box-shadow: 0 4px 0 #e07c9f }
-.reseaux svg { width: 44px; height: 44px; margin-bottom: 14px; fill: var(--encre) }
-.reseaux h3 { margin-bottom: 4px }
+.suivre { background: linear-gradient(#37a9ff, #7fd3ff) }
+.suivre h2 { color: #fff; font-size: clamp(38px, 5.4vw, 68px); text-shadow: 0 4px 0 #1668b8 }
+.reseaux { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); align-items: start; margin-top: 118px }
+.reseaux a { --bord: #333cb8; position: relative; display: flex; flex-direction: column; min-height: 330px; margin-top: calc(var(--i) * 34px); padding: 30px; border-radius: 34px; color: #fff; background: #5865f2; text-decoration: none; line-height: 1.35; box-shadow: 0 12px 0 var(--bord); transition: transform .3s cubic-bezier(.3, 1.8, .5, 1), box-shadow .3s cubic-bezier(.3, 1.8, .5, 1) }
+.reseaux img { position: absolute; right: 4%; bottom: calc(100% - 38px); width: min(210px, 56%); height: auto; transform-origin: 50% 85%; transition: transform .5s cubic-bezier(.3, 2.4, .5, 1); pointer-events: none }
+.reseaux a:hover img { transform: translateY(-14px) scale(.96, 1.1) }
+.reseaux a:hover { transform: translateY(-8px); box-shadow: 0 20px 0 var(--bord) }
+.reseaux a:active { transform: translateY(10px); box-shadow: 0 2px 0 var(--bord); transition-duration: .08s }
+.reseaux a:focus-visible { outline: 4px solid var(--encre); outline-offset: 4px }
+.reseaux svg { height: 96px; width: auto; align-self: flex-start; overflow: visible; transition: transform .45s cubic-bezier(.3, 2.2, .5, 1) }
+.reseaux a:hover svg { transform: scale(1.12) rotate(-6deg) }
+.reseaux h3 { margin: 24px 0 4px; font-size: 32px }
+.reseaux span { align-self: flex-start; margin-top: auto; padding: 9px 20px; white-space: nowrap; border-radius: 99px; background: #fff; color: #333cb8; font-weight: 600 }
+.reseaux .youtube { --bord: #d9c3c8; background: #fff; color: #21134a }
+.reseaux .youtube span { background: #e00000; color: #fff }
+.reseaux .tiktok { --bord: #3c3c48; background: #000 }
+.reseaux .tiktok span { background: #fe2c55; color: #000 }
+
+.passage { position: relative; z-index: 1; height: calc(var(--marge) + var(--n) * var(--haut)); background: var(--avant); --marge: 40px; --haut: 26px }
+.passage + .bande { padding-top: clamp(28px, 3.4vw, 48px) }
+.passage.inverse { transform: scaleX(-1) }
+.passage i { position: absolute; bottom: -2px; left: calc(var(--k) * 100% / var(--n)); width: calc(100% / var(--n) + 1px); top: calc(var(--marge) + var(--k) * var(--haut)); background: linear-gradient(var(--dessus) 13px, var(--apres) 13px) no-repeat var(--apres) }
+.passage canvas { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(100% + 150px); pointer-events: none }
 
 footer { background: var(--encre); color: #fff; padding: 40px max(5vw, 20px) 48px }
 footer .dans { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px }
@@ -162,7 +186,7 @@ footer :focus-visible { outline-color: #fff }
   .etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 18px }
   .etapes li:nth-child(n) { margin-top: 0 } .etapes li:nth-child(even) { margin-top: 36px }
   .etapes h3 { font-size: 21px }
-  .album .dans, .jour .dans, .testeur .dans { grid-template-columns: minmax(0, 1fr) }
+  .album .dans, .jour .dans { grid-template-columns: minmax(0, 1fr) }
   .album .texte { display: contents }
   .album .tete { order: -1 }
   .scene { top: 72px; z-index: 2; display: grid; grid-template-columns: 44% minmax(0, 1fr); border-radius: 24px; text-align: left; box-shadow: 0 6px 0 #f0a5bf }
@@ -172,7 +196,19 @@ footer :focus-visible { outline-color: #fff }
   .scene strong { font-size: 25px }
   .grille { margin-top: 0; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 9px }
   .jour img { width: 240px }
-  .testeur li:nth-child(n) { margin-left: 0 }
+  .testeur .appel { width: auto; margin-inline: max(5vw, 20px) }
+  .testeur video { display: none }
+  .testeur ol { grid-template-columns: minmax(0, 1fr); margin-top: 40px }
+  .testeur li { height: auto; min-height: 118px; margin-left: calc(var(--i) * 7%); padding: 20px 20px 24px 86px; border-top-width: 18px; border-radius: 0; background: var(--c) }
+  .testeur li + li::after { display: none }
+  .testeur li b { top: 14px; left: 18px }
+  .reseaux { grid-template-columns: minmax(0, 1fr); gap: 34px; margin-top: 34px }
+  .reseaux a { min-height: 0; margin-top: 0; padding: 24px 24px 26px 128px }
+  .reseaux img { width: 104px; right: 10px; bottom: calc(100% - 66px) }
+  .reseaux span { margin-top: 16px }
+  .reseaux svg { position: absolute; left: 24px; top: 28px; height: auto; width: 80px }
+  .reseaux h3 { margin-top: 0; font-size: 28px }
+  .passage { --marge: 24px; --haut: 24px }
 }
 @media (max-width: 480px) {
   .jour dl { grid-template-columns: minmax(0, 1fr); gap: 20px }
@@ -180,10 +216,16 @@ footer :focus-visible { outline-color: #fff }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
-  .saute, .badges img { animation: none }
+  .saute { animation: none }
+  ::view-transition-new(root) { animation: none }
+  .reseaux svg { transition: none }
   .bloc, .etapes video, .jour .penche { transition: none }
   .bouton, .reseaux a { transition: none }
 }
+@view-transition { navigation: auto }
+::view-transition-old(root) { animation: none; mix-blend-mode: normal; z-index: 0 }
+::view-transition-new(root) { animation: volet .75s cubic-bezier(.55, .1, .25, 1) both; mix-blend-mode: normal; z-index: 1 }
+@keyframes volet { from { clip-path: polygon(-2% -400%, 102% -400%, 102.0% -55%, 87.14% -55%, 87.14% -46%, 72.29% -46%, 72.29% -37%, 57.43% -37%, 57.43% -28%, 42.57% -28%, 42.57% -19%, 27.71% -19%, 27.71% -10%, 12.86% -10%, 12.86% -1%, -2.0% -1%) } to { clip-path: polygon(-2% -400%, 102% -400%, 102.0% 102%, 87.14% 102%, 87.14% 111%, 72.29% 111%, 72.29% 120%, 57.43% 120%, 57.43% 129%, 42.57% 129%, 42.57% 138%, 27.71% 138%, 27.71% 147%, 12.86% 147%, 12.86% 156%, -2.0% 156%) } }
 </style>
 </head>
 <body>
@@ -247,7 +289,7 @@ footer :focus-visible { outline-color: #fff }
   <div class="rail" tabindex="0" role="region" aria-label="Les sept badges"><ol class="badges" id="badges"></ol></div>
 </div></section>
 
-<section class="bande jour"><div class="dans">
+<section class="bande jour" id="jour"><div class="dans">
   <img class="penche" src="img/roue.webp" width="384" height="384" loading="lazy" alt="La roue du jour, dorée, avec ses parts de couleur et son aiguille rouge">
   <div>
     <h2>Des cadeaux tous les jours</h2>
@@ -260,21 +302,22 @@ footer :focus-visible { outline-color: #fff }
   </div>
 </div></section>
 
-<section class="bande testeur" id="testeur"><div class="dans">
-  <div>
+<section class="testeur" id="testeur">
+  <div class="appel">
     <h2>Joue avant tout le monde</h2>
     <p class="intro">Avant la sortie, Google nous demande de réunir au moins 12 testeurs pendant 14 jours de suite. Il te faut un téléphone Android et un compte Google. C'est gratuit</p>
     <div class="boutons">
       <a class="bouton" href="https://groups.google.com/g/testeurs-ondulo">Rejoindre les testeurs</a>
     </div>
   </div>
-  <ol>
-    <li>Rejoins le groupe avec le compte Google de ton téléphone</li>
-    <li>Attends le lien d'installation, envoyé à tout le groupe à l'ouverture du test</li>
-    <li>Installe Stairbop depuis le Play Store et garde-le au moins 14 jours</li>
-    <li>Joue quand tu veux et dis-nous ce qui coince</li>
+  <video muted loop playsinline preload="none" poster="video/tour.jpg" data-src="video/tour.mp4" aria-hidden="true"></video>
+  <ol id="marches">
+    <li style="--i:0"><b aria-hidden="true">1</b>Rejoins le groupe avec le compte Google de ton téléphone</li>
+    <li style="--i:1"><b aria-hidden="true">2</b>Attends le lien d'installation, envoyé à tout le groupe à l'ouverture du test</li>
+    <li style="--i:2"><b aria-hidden="true">3</b>Installe Stairbop depuis le Play Store et garde-le au moins 14 jours</li>
+    <li style="--i:3"><b aria-hidden="true">4</b>Joue quand tu veux et dis-nous ce qui coince</li>
   </ol>
-</div></section>
+</section>
 
 <section class="bande suivre" id="suivre"><div class="dans">
   <h2>Suis Stairbop</h2>
@@ -344,12 +387,39 @@ id('badges').innerHTML = [['Bronze', 50], ['Argent', 100], ['Or', 200], ['Rubis'
 
 // Un réseau sans adresse reste caché
 const RESEAUX = [
-  ['Discord', 'https://discord.gg/qhQeKA4CQc', 'Signale un bug, propose une idée, montre ton record', 'M19.6 5.2A17 17 0 0 0 15.3 4l-.5 1.1a15.500 15.500 0 0 0-5.600 0L8.700 4a17 17 0 0 0-4.300 1.300C1.700 9.200 1 13 1.300 16.800A17 17 0 0 0 6.500 19.500l1.100-1.800a11 11 0 0 1-1.700-.8l.4-.3a12 12 0 0 0 11.400 0l.4.3c-.5.3-1.100.6-1.700.8l1.100 1.800a17 17 0 0 0 5.200-2.700c.4-4.400-.8-8.200-3.100-11.600ZM8.600 14.500c-1 0-1.900-1-1.900-2.100s.8-2.100 1.900-2.100 1.900 1 1.900 2.100-.8 2.100-1.900 2.100Zm6.800 0c-1 0-1.900-1-1.900-2.100s.8-2.100 1.900-2.100 1.900 1 1.900 2.100-.8 2.100-1.900 2.100Z'],
-  ['YouTube', 'https://www.youtube.com/@stairbop', 'Les vidéos du jeu', 'M22.500 7.200a2.800 2.800 0 0 0-2-2C18.800 4.700 12 4.700 12 4.700s-6.800 0-8.500.5a2.800 2.800 0 0 0-2 2C1 9 1 12 1 12s0 3 .5 4.800a2.800 2.800 0 0 0 2 2c1.700.5 8.500.5 8.500.5s6.800 0 8.500-.5a2.800 2.800 0 0 0 2-2C23 15 23 12 23 12s0-3-.5-4.800ZM9.800 15.300V8.700l5.700 3.300Z'],
-  ['TikTok', 'https://www.tiktok.com/@playondulo', 'Des parties en vidéo courte', 'M16.500 2h-3.300v13.400a2.700 2.700 0 1 1-2.700-2.700c.3 0 .5 0 .8.1V9.400a6 6 0 1 0 5.200 6V8.600a7.600 7.600 0 0 0 4.400 1.400V6.700a4.500 4.500 0 0 1-4.400-4.700Z']
+  ['or', 'discord', 'Discord', 'https://discord.gg/qhQeKA4CQc', 'Signale un bug, propose une idée, montre ton record', 'Rejoindre le serveur',
+    '<svg viewBox="0 2.8 24 18.4" aria-hidden="true"><path fill="#fff" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>'],
+  ['corail', 'youtube', 'YouTube', 'https://www.youtube.com/@stairbop', 'Les vidéos du jeu', 'Voir la chaîne',
+    '<svg viewBox="0 3.5 24 17" aria-hidden="true"><path fill="red" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path fill="#fff" d="M9.545 15.568V8.432L15.818 12z"/></svg>'],
+  ['neon', 'tiktok', 'TikTok', 'https://www.tiktok.com/@playondulo', 'Des parties en vidéo courte', 'Voir le compte',
+    '<svg viewBox="1 -1 22 26" aria-hidden="true"><path fill="#25f4ee" transform="translate(-.9 -.7)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#fe2c55" transform="translate(.9 .7)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#fff" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>']
 ]
-id('suivre').hidden = !RESEAUX.some(r => r[1])
-id('reseaux').innerHTML = RESEAUX.filter(r => r[1]).map(([nom, lien, texte, trace]) => `<a href="${lien}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${trace}"/></svg><h3>${nom}</h3><p>${texte}</p></a>`).join('')
+id('suivre').hidden = !RESEAUX.some(r => r[3])
+id('reseaux').innerHTML = RESEAUX.filter(r => r[3]).map(([ressort, code, nom, lien, texte, action, logo], i) => `<a class="${code}" href="${lien}" style="--i:${i}"><img src="img/r-${ressort}.webp" width="512" height="430" alt="" loading="lazy">${logo}<h3>${nom}</h3><p>${texte}</p><span>${action}</span></a>`).join('')
+
+// Entre deux sections, un escalier aux couleurs de la suivante, descendu une fois vers la droite, une fois vers la gauche
+const PASSAGES = [
+  ['mondes', '#fff6e6', '#b9e6ff', '#e6f7ff', 'arcenciel'], ['album', '#b9e6ff', '#ffd9e6', '#fff1f6', 'menthe'], ['vertige', '#ffd9e6', '#1b1238', '#6a58e0', 'corail'],
+  ['jour', '#1b1238', '#fff6e6', '#ffffff', 'neon'], ['testeur', '#fff6e6', '#ff4f9a', '#ffa3cb', 'ocean'], ['suivre', 'linear-gradient(90deg, #ace989 25%, #75e7d3 0 50%, #81d5ff 0 75%, #b8abff 0)', '#37a9ff', '#a8dcff', 'flamme']
+].map(([suite, avant, apres, dessus, code], i) => {
+  const cadre = document.createElement('div'), n = innerWidth > 860 ? 9 : 5
+  cadre.className = i % 2 ? 'passage inverse' : 'passage'
+  cadre.setAttribute('aria-hidden', 'true')
+  cadre.style.cssText = `--n:${n};--avant:${avant};--apres:${apres};--dessus:${dessus}`
+  cadre.innerHTML = Array.from({ length: n }, (_, k) => `<i style="--k:${k}"></i>`).join('')
+  id(suite).before(cadre)
+  return { cadre, n, peau: RESSORTS.find(r => r.c === code) }
+})
+
+// Un lien du menu vers une section lointaine y saute derrière un volet en escalier
+const calmeMenu = matchMedia('(prefers-reduced-motion: reduce)')
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'), but = a && document.querySelector(a.getAttribute('href'))
+  if (!but || calmeMenu.matches || !document.startViewTransition || e.ctrlKey || e.metaKey || e.shiftKey) return
+  if (Math.abs(but.getBoundingClientRect().top) < innerHeight * 1.5) return
+  e.preventDefault()
+  document.startViewTransition(() => { history.pushState(null, '', a.hash); but.scrollIntoView({ behavior: 'instant' }) })
+})
 
 // La 3D : sans WebGL2 ou avec les mouvements réduits, les images restent en place
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -371,6 +441,49 @@ if (!calme) {
     const b = id('grille').querySelector('[aria-pressed=true]')
     vitrine = essayer(() => Ondulo3D.vitrine(id('vue'), id('vitrine'), RESSORTS[b.dataset.i]))
   }, { rootMargin: '500px' }).observe(id('vue'))
+
+  // Les médailles tournent au-dessus de leurs marches
+  new IntersectionObserver((l, o) => {
+    if (!l[0].isIntersecting) return
+    o.disconnect()
+    const liste = id('badges'), cases = [...liste.children], images = cases.map(c => c.querySelector('img')), toile = document.createElement('canvas')
+    let place = null
+    const mesurer = () => { place = { p: images.map((v, i) => [cases[i].offsetLeft + v.offsetLeft + v.offsetWidth / 2, cases[i].offsetTop + v.offsetTop + v.offsetHeight / 2]), px: images[0].offsetWidth / 2.75 } }
+    toile.setAttribute('aria-hidden', 'true')
+    liste.append(toile)
+    mesurer()
+    new ResizeObserver(mesurer).observe(liste)
+    if (!essayer(() => Ondulo3D.badges(liste, toile, { place: () => place, cases }))) toile.remove()
+  }, { rootMargin: '500px' }).observe(id('badges'))
+
+  // Le ressort suit le défilement d'un escalier à l'autre. Sur les quatre étapes du test, il va aussi à celle que l'on touche
+  const poser = (cadre, peau, mesure) => { const toile = document.createElement('canvas'); toile.setAttribute('aria-hidden', 'true'); cadre.append(toile); return { cadre, toile, peau, mesure: () => mesure(cadre, toile) } }
+  const marches = id('marches')
+  let choisie = -1
+  ;[...marches.children].forEach((c, i) => { c.addEventListener('pointerenter', () => { choisie = i }); c.addEventListener('pointerleave', () => { choisie = -1 }) })
+  const liste = PASSAGES.map(({ cadre, n, peau }) => poser(cadre, peau, (c, t) => {
+    const b = c.getBoundingClientRect(), i = c.firstChild
+    return { n, large: b.width / n, haut: c.children[1].offsetTop - i.offsetTop, marge: t.clientHeight - c.clientHeight + i.offsetTop, part: Math.min(1, Math.max(0, (innerHeight * .92 - b.top) / (innerHeight * .75 + b.height * .5))) }
+  }))
+  if (innerWidth > 860) liste.push(poser(marches, RESSORTS[0], (c, t) => {
+    const b = c.getBoundingClientRect(), pas = choisie < 0 ? Math.min(3, Math.max(0, Math.floor((innerHeight * .8 - b.top) / (innerHeight * .13)))) : choisie
+    return { n: 4, large: b.width / 4, haut: c.children[1].offsetTop - c.children[0].offsetTop, marge: t.clientHeight - c.clientHeight, dessus: 20, px: Math.min(150, b.width * .1), part: (pas + 1.5) / 5.999 }
+  }))
+  essayer(() => Ondulo3D.passages(liste, { touche: ({ cadre }, k) => {
+    const i = cadre.children[k]
+    if (i && i.tagName !== 'CANVAS') i.animate([{ translate: '0 0' }, { translate: '0 7px', offset: .25 }, { translate: '0 -2px', offset: .6 }, { translate: '0 0' }], { duration: 380 })
+  } }))
+
+  // Titres et cartes arrivent en rebondissant
+  const RESSORT = 'linear(0, .42 10%, .95 20%, 1.13 29%, 1.06 40%, .97 54%, 1.01 70%, 1)'
+  const arrivent = new IntersectionObserver(l => {
+    l.filter(e => e.isIntersecting).forEach(({ target: v }, i) => {
+      arrivent.unobserve(v)
+      v.style.opacity = ''
+      v.animate([{ translate: '0 54px', scale: '.92', opacity: 0 }, { opacity: 1, offset: .3 }, { translate: '0 0', scale: '1', opacity: 1 }], { duration: 850, delay: i * 80, easing: CSS.supports('transition-timing-function', 'linear(0, 1)') ? RESSORT : 'ease-out', fill: 'backwards' })
+    })
+  }, { rootMargin: '0px 0px -8% 0px' })
+  document.querySelectorAll('main h2, .etapes li, .jour dl > div, .reseaux a').forEach(v => { v.style.opacity = 0; arrivent.observe(v) })
 
   // Les marches se posent une par une, puis la vue bouge un peu avec le pointeur ou le défilement
   const rails = [...document.querySelectorAll('.rail')]

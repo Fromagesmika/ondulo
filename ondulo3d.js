@@ -303,13 +303,31 @@ function boucle(cadre, image) {
 }
 const inclinaison = (a, b) => { const y = norme([Math.sin(a) * .5, 1, Math.sin(b) * .5]), x = norme(croix(y, [0, 0, 1])); return [x, y, croix(x, y)]; };
 
+// ---------- L'arche d'une marche à l'autre ----------
+const ELAN = .58, poignee = (p, q, a) => borne(a * .085, .5, 1.4) + .7 * Math.max(0, q[1] - p[1]);
+// Le haut du ressort passe de A à C par-dessus B
+function voler(q, v, a, eB, libre0, A, B, C, f) {
+  const u = borne((f - 1 + ELAN) / ELAN), s = mele(u, doux(u), .55), cs = Math.cos(Math.PI * s), sn = Math.sin(Math.PI * s), P0 = add(B, HAUT, (v - a) * eB), libre = a * libre0, apex = P0[1] + libre * 1.55 + .25, w = sn * sn, P3 = vmele(B, s < .5 ? A : C, Math.abs(cs));
+  P3[1] = mele(A[1], C[1], s) + (apex - (A[1] + C[1]) * .5) * sn; q.d = s < .5 ? horizon(add(A, B, -1)) : horizon(add(C, B, -1));
+  const th = Math.PI * Math.abs(cs) ** .85, T = add([0, Math.cos(th), 0], q.d, Math.sin(th)), dist = Math.hypot(...add(P3, P0, -1)) / 3;
+  q.nB = v - a; q.nArc = a; q.o = B; q.c = C; q.m = mele(.5, 1, w);
+  q.p = [P0, add(P0, HAUT, mele(poignee(P0, P3, a), dist, w)), add(P3, T, -mele(poignee(P3, P0, a), dist, w)), P3];
+  return q;
+}
+// Les spires se vident de B vers C
+function verser(q, v, a, eB, B, C, f) {
+  const t = borne(f / (1 - ELAN)), g = mele(t, doux(t), .5), reste = v - a, nC = reste * g, P0 = add(B, HAUT, (reste - nC) * eB), P3 = add(C, HAUT, nC * eB);
+  q.nB = reste - nC; q.nArc = a; q.o = B; q.d = horizon(add(C, B, -1)); q.c = C; q.p = [P0, add(P0, HAUT, poignee(P0, P3, a)), add(P3, HAUT, poignee(P3, P0, a) + .02), P3];
+  return q;
+}
+
 // ---------- L'escalier de l'accueil ----------
 function escalier(cadre, toile, { peau, place, compteur }) {
   const m = new Moteur(toile, { carte: 1536, rayon: 6.5 });
   m.volume('marche', marcheVolume(), [.25, .45, .2]); m.volume('anneau', tour(forme(), arc(14, 0, TAU, .1, .6), 48), [.8, .6, .35]);
   m.volume('grain', boite(forme(), [.17, .17, .03], .012, 1), [.3, .5, .2]); for (let g = 0; g < 3; g++) m.volume('nuage' + g, nuageVolume(g), [0, .4, .35]);
   m.peindre(peau);
-  const H = .62, P = 1.35, VOIE = 1.35, ELAN = .58, TEMPO = 1.12, A = lin(MONDE.a), B = lin(MONDE.b), BLANC = lin('#FFFFFF');
+  const H = .62, P = 1.35, VOIE = 1.35, TEMPO = 1.12, A = lin(MONDE.a), B = lin(MONDE.b), BLANC = lin('#FFFFFF');
   const marches = new Map();
   const cap = k => .4 * Math.sin(k * .2) + .22 * Math.sin(k * .083 + 1);
   function marche(k) {
@@ -323,7 +341,7 @@ function escalier(cadre, toile, { peau, place, compteur }) {
   const e = { kA: -1, kB: 0, kC: 1, xA: 0, xB: 0, xC: 0, X: 0, but: 0, pont: false, temps: 0, angle: 0, c0: .12, cPas: 1 / (peau.t || 22), sens: 1, n: 11, nVu: 11, ec: 0, ecV: 0, pris: 0 };
   const grains = [], souris = { x: null, y: 0, t: -99, vx: 0, vy: 0 }; let duree = 0, orig = [0, 0, 0], pose = null, premier = true;
   const sol = (k, x) => { const s = marche(k); return add(add(s.p, s.L, x), [0, s.dy, 0]); };
-  const local = p => add(p, orig, -1), poignee = (p, q, a) => borne(a * .085, .5, 1.4) + .7 * Math.max(0, q[1] - p[1]);
+  const local = p => add(p, orig, -1);
 
   cadre.addEventListener('pointermove', ev => { const r = toile.getBoundingClientRect(); souris.x = ev.clientX - r.left; souris.y = ev.clientY - r.top; souris.t = duree; });
   cadre.addEventListener('pointerleave', () => { souris.t = Math.min(souris.t, duree - 3.4); });
@@ -347,17 +365,8 @@ function escalier(cadre, toile, { peau, place, compteur }) {
     const v = dessinees(e.nVu), libre0 = pas(v), eB = libre0 * (1 - e.ec), a = Math.min(v * .72, 17), q = poseDroite(), n = Math.floor(e.temps), f = e.temps - n;
     q.phase = e.angle; q.sens = e.sens; q.c0 = e.c0; q.cPas = e.cPas; q.eB = q.eC = eB;
     const Bs = local(sol(e.kB, e.xB));
-    if (!e.pont) {
-      const u = borne((f - 1 + ELAN) / ELAN), s = mele(u, doux(u), .55), cs = Math.cos(Math.PI * s), sn = Math.sin(Math.PI * s), C = local(sol(e.kC, e.X)), As = local(sol(e.kA, e.xA));
-      const P0 = add(Bs, HAUT, (v - a) * eB), libre = a * libre0, apex = P0[1] + libre * 1.55 + .25, w = sn * sn, P3 = vmele(Bs, s < .5 ? As : C, Math.abs(cs));
-      P3[1] = mele(As[1], C[1], s) + (apex - (As[1] + C[1]) * .5) * sn; q.d = s < .5 ? horizon(add(As, Bs, -1)) : horizon(add(C, Bs, -1));
-      const th = Math.PI * Math.abs(cs) ** .85, T = add([0, Math.cos(th), 0], q.d, Math.sin(th)), dist = Math.hypot(...add(P3, P0, -1)) / 3;
-      q.nB = v - a; q.nArc = a; q.o = Bs; q.c = C; q.m = mele(.5, 1, w);
-      q.p = [P0, add(P0, HAUT, mele(poignee(P0, P3, a), dist, w)), add(P3, T, -mele(poignee(P3, P0, a), dist, w)), P3];
-    } else {
-      const C = local(sol(e.kC, e.xC)), t = borne(f / (1 - ELAN)), g = mele(t, doux(t), .5), reste = v - a, nC = reste * g, P0 = add(Bs, HAUT, (reste - nC) * eB), P3 = add(C, HAUT, nC * eB);
-      q.nB = reste - nC; q.nArc = a; q.o = Bs; q.d = horizon(add(C, Bs, -1)); q.c = C; q.p = [P0, add(P0, HAUT, poignee(P0, P3, a)), add(P3, HAUT, poignee(P3, P0, a) + .02), P3];
-    }
+    if (!e.pont) voler(q, v, a, eB, libre0, local(sol(e.kA, e.xA)), Bs, local(sol(e.kC, e.X)), f);
+    else verser(q, v, a, eB, Bs, local(sol(e.kC, e.xC)), f);
     return [q, v];
   }
   function image(dt) {
@@ -433,5 +442,144 @@ function vitrine(cadre, toile, peau) {
   choisir(peau); boucle(cadre, image);
   return { choisir, image };
 }
-return { escalier, vitrine };
+// ---------- Les médailles des badges ----------
+const joindre = (f, g) => { const b = f.v.length / 8; for (const x of g.v) f.v.push(x); for (const i of g.i) f.i.push(i + b); return f; };
+// Normales tirées des faces, puis tournées vers l'extérieur
+function lisser(f, centre = [0, 0, 0]) {
+  const n = f.v.length / 8, N = new Float32Array(n * 3), P = i => f.v.slice(i * 8, i * 8 + 3); let sens = 0;
+  for (let k = 0; k < f.i.length; k += 3) {
+    const [a, b, c] = [f.i[k], f.i[k + 1], f.i[k + 2]], A = P(a), q = croix(add(P(b), A, -1), add(P(c), A, -1));
+    for (const s of [a, b, c]) for (let j = 0; j < 3; j++) N[s * 3 + j] += q[j];
+  }
+  for (let i = 0; i < n; i++) sens += dot(N.slice(i * 3, i * 3 + 3), add(P(i), centre, -1));
+  for (let i = 0; i < n; i++) { const m = norme([N[i * 3], N[i * 3 + 1], N[i * 3 + 2]]); for (let j = 0; j < 3; j++) f.v[i * 8 + 3 + j] = sens < 0 ? -m[j] : m[j]; }
+  return f;
+}
+function facette(f, a, b, c, t) {
+  let n = norme(croix(add(b, a, -1), add(c, a, -1))); if (dot(n, add(add(a, b), c)) < 0) n = n.map(x => -x);
+  f.i.push(sommet(f, a, n, t), sommet(f, b, n, t), sommet(f, c, n, t));
+}
+// Contours : t fait le tour de 0 à 1, s vaut 1 au bord
+const cercle = t => [Math.sin(t * TAU), Math.cos(t * TAU)];
+const denteler = (n, creux) => (t, s) => { const r = 1 + creux * Math.cos(n * t * TAU) * doux((s - .8) / .2); return cercle(t).map(v => v * r); };
+// Moitié droite en deux courbes, du haut vers la pointe, puis la même en miroir
+function blason(...courbes) {
+  const p = []; for (const [a, b, c] of courbes) for (let i = 0; i < 24; i++) { const t = i / 24, q = 1 - t; p.push([0, 1].map(j => q * q * a[j] + 2 * q * t * b[j] + t * t * c[j])); }
+  const bas = courbes[courbes.length - 1][2], tout = [...p, bas, ...p.slice(1).reverse().map(([x, y]) => [-x, y])];
+  return t => { const u = t * tout.length % tout.length, i = Math.floor(u), a = tout[i], b = tout[(i + 1) % tout.length]; return [mele(a[0], b[0], u - i), mele(a[1], b[1], u - i)]; };
+}
+const ECU = blason([[0, 1], [.36, .74], [.88, .76]], [[.88, .76], [1, -.4], [0, -1.16]]), GOUTTE = blason([[0, 1], [.95, 1], [.95, .1]], [[.95, .1], [.95, -.5], [0, -1.16]]);
+const BORD = [[0, .07], [.74, .07], [.74, .07], [.785, .155], [.82, .18], [.9, .18], [.95, .16], [.985, .11], [1, .04]];
+function plaque(contour, bord = BORD, seg = 96) {
+  const profil = [...bord, ...bord.slice().reverse().map(([s, z]) => [s, -z])], f = forme(), N = profil.length;
+  for (let a = 0; a < seg; a++) for (const [s, z] of profil) { const [x, y] = contour(a / seg, s); sommet(f, [x * s, y * s, z], HAUT); }
+  for (let a = 0; a < seg; a++) for (let j = 0; j < N - 1; j++) { const k = a * N + j, l = (a + 1) % seg * N + j; f.i.push(k, k + 1, l, k + 1, l + 1, l); }
+  return lisser(f);
+}
+function etoileVolume() {
+  const f = forme(), P = Array.from({ length: 10 }, (_, i) => cercle(i / 10).map(v => v * (i % 2 ? .29 : .6)));
+  for (const g of [1, -1]) for (let i = 0; i < 10; i++) facette(f, [...P[i], .06 * g], [...P[(i + 1) % 10], .06 * g], [0, 0, .24 * g], i % 2 ? .8 : 1.08);
+  return f;
+}
+function gemmeVolume(contour, n = 12) {
+  const f = forme(), tour = (s, z, d) => Array.from({ length: n }, (_, i) => [...contour((i + d) / n % 1, 0).map(v => v * s), z]); let k = 0;
+  for (const g of [1, -1]) {
+    const A = tour(.77, .08 * g, 0), B = tour(.47, .3 * g, .5), t = () => mele(.5, 1.5, hasard(++k));
+    for (let i = 0; i < n; i++) { const j = (i + 1) % n; facette(f, A[i], A[j], B[i], t()); facette(f, B[i], A[j], B[j], t()); facette(f, B[i], B[j], [0, 0, .33 * g], t()); }
+  }
+  return f;
+}
+// Plumes d'une paire d'ailes : départ x, y, angle, longueur, largeur
+function ailesVolume() {
+  const f = forme();
+  [[.5, .22, 1.08, 1.02, .17], [.6, .1, .78, 1.02, .17], [.62, -.06, .47, .92, .16], [.6, -.22, .14, .74, .145], [.52, -.38, -.2, .56, .125]].forEach(([x, y, a, l, e], i) => {
+    for (const c of [1, -1]) {
+      const g = boule(forme(), [0, 0, 0], 1, 14), C = Math.cos(a), S = Math.sin(a);
+      for (let k = 0; k < g.v.length; k += 8) {
+        const [u, v, w] = [g.v[k + 1], g.v[k], g.v[k + 2]], le = (u + 1) / 2 * l, la = v * e * (1 + .22 * u);
+        g.v.splice(k, 3, c * (x + C * le - S * la), y + S * le + C * la + .16 * le * le, w * .1); g.v[k + 6] = i % 2 ? .84 : 1;
+      }
+      const m = (l / 2); joindre(f, lisser(g, [c * (x + C * m), y + S * m + .16 * m * m, 0]));
+    }
+  });
+  return f;
+}
+function couronneVolume() {
+  const f = tour(forme(), [[.3, -.02, -1, 0], [.3, -.02, 0, -1], [.36, -.02, 0, -1], [.36, -.02, 1, 0], [.36, .1, 1, 0], [.36, .1, 0, 1], [.3, .1, 0, 1], [.3, .1, -1, 0], [.3, -.02, -1, 0]], 28);
+  for (let j = 0; j < 6; j++) { const a = (j + .5) / 6 * TAU, o = [Math.cos(a) * .33, .08, Math.sin(a) * .33]; tour(f, [[.11, 0, .93, .37], [0, .28, .93, .37]], 10, o); boule(f, add(o, HAUT, .3), .062, 10); }
+  return f;
+}
+// Un seul canevas pour toutes les médailles. place() rend le centre de chacune dans le canevas et px, la taille d'une unité
+function badges(cadre, toile, { place, cases }) {
+  const m = new Moteur(toile, { alpha: true, carte: 2048, rayon: 13 }), METAL = [.95, .62, .5], gl = m.gl;
+  gl.useProgram(m.plast.p); gl.uniform3f(m.plast.u.uBrume, 500, 900, 0);
+  m.volume('rond', plaque(cercle), METAL); m.volume('feston', plaque(denteler(20, .055)), METAL); m.volume('soleil', plaque(denteler(14, .13), [[0, .02], [.8, .1], [.94, .08], [1, .02]], 168), METAL);
+  m.volume('ecu', plaque(ECU), METAL); m.volume('goutte', plaque(GOUTTE), METAL); m.volume('etoile', etoileVolume(), METAL);
+  m.volume('taille', gemmeVolume(ECU), [1.1, .85, .6]); m.volume('perle', gemmeVolume(GOUTTE), [1.1, .85, .6]);
+  m.volume('ailes', ailesVolume(), [.45, .55, .35]); m.volume('couronne', couronneVolume(), METAL);
+  const or = '#FFC23A', MEDAILLES = [
+    [1.24, ['rond', '#D98A5C'], ['etoile', '#F2AE84']],
+    [1.2, ['feston', '#CDD5E3'], ['etoile', '#EEF2FA']],
+    [1.12, ['soleil', '#FFAE1F', 1.16], ['rond', or, .96], ['etoile', '#FFDD6B', .96]],
+    [.98, ['ecu', or], ['taille', '#FF2447'], ['ailes', '#FFCF55']],
+    [.98, ['ecu', '#C9D6EC'], ['taille', '#1F5BFF'], ['ailes', '#4C9DFF']],
+    [.98, ['goutte', or], ['perle', '#12C55A'], ['ailes', '#4FD67E'], ['couronne', or]],
+    [.98, ['goutte', or], ['perle', '#4CC9FF'], ['ailes', '#A66BFF'], ['couronne', or]]
+  ].map(([e, ...pieces]) => ({ e, pieces: pieces.map(([nom, c, k = 1]) => [nom, lin(c), k]), elan: 5, saut: 0, vs: 0 }));
+  MEDAILLES.forEach((d, i) => { d.a = -i * .5; });
+  const lancer = i => { const d = MEDAILLES[i]; d.elan = 9; if (d.saut < .02) d.vs = 2.6; };
+  cases.forEach((c, i) => { c.addEventListener('pointerenter', () => lancer(i)); c.addEventListener('pointerdown', () => lancer(i)); });
+  let duree = 0;
+  function image(dt) {
+    m.taille(toile.clientWidth, toile.clientHeight); if (!m.l || !m.h) return;
+    duree += dt; const g = place();
+    MEDAILLES.forEach((d, i) => {
+      // Elle ralentit de face et file de profil, sans jamais s'arrêter
+      d.a += dt * (1.15 + d.elan); d.elan *= Math.exp(-dt * 1.9);
+      d.vs -= 11 * dt; d.saut += d.vs * dt; if (d.saut < 0) { d.saut = 0; d.vs = d.vs < -1 ? -d.vs * .35 : 0; }
+      const a = d.a - .3 * Math.sin(2 * d.a), C = Math.cos(a), S = Math.sin(a), e = d.e;
+      const p = [(g.p[i][0] - m.l / 2) / g.px, (m.h / 2 - g.p[i][1]) / g.px + d.saut + .035 * Math.sin(duree * 1.8 + i), 0];
+      for (const [nom, c, k] of d.pieces) m.poser(nom, nom === 'couronne' ? add(p, HAUT, 1.0 * e) : p, [C, 0, S], HAUT, [-S, 0, C], e * k, c);
+    });
+    m.dessiner([0, 5, -58], [0, 0, 0], g.px, m.l / 2, m.h / 2, null, 0, [0, 0, 0]);
+    if (!cadre.classList.contains('vivant')) cadre.classList.add('vivant');
+  }
+  toile.addEventListener('webglcontextlost', () => cadre.classList.remove('vivant'));
+  boucle(cadre, image);
+  return { image, lancer };
+}
+
+// ---------- Le ressort qui passe d'une section à la suivante ----------
+// liste : { cadre, toile, peau, mesure() }. mesure() rend n marches, large et haut en pixels, marge au-dessus, part (l'avancée du défilement de 0 à 1), et si besoin px (pixels par unité, le ressort a un diamètre d'une unité) et dessus (hauteur du pied sous le bord de la marche)
+function passages(liste, { touche } = {}) {
+  const m = new Moteur(document.createElement('canvas'), { alpha: true, carte: 1024, rayon: 2.6 }), v = 13, a = v * .72, libre0 = pas(v); let peinte = null, lMax = 0, hMax = 0;
+  m.toile.addEventListener('webglcontextlost', () => liste.forEach(s => s.toile.remove()));
+  function pose(T, H, peau, P) {
+    const n = Math.floor(T), f = T - n, pont = n > 0 && f < 1 - ELAN, q = poseDroite(), sol = j => [(j - n) * P, -(j - n) * H, 0], tourne = (x, k) => x - k * Math.floor(x / k);
+    let angle = 0, c0 = .12, cPas = 1 / (peau.t || 22), sens = 1;
+    for (let j = pont ? n - 1 : n; j > 0; j--) { angle = tourne(Math.PI - angle - TAU * v, TAU); c0 = tourne(c0 + cPas * v, 1); cPas = -cPas; sens = -sens; }
+    const eB = pont ? libre0 * (1 - .3 * Math.sin(Math.PI * f / (1 - ELAN)) ** 2) : libre0;
+    q.phase = angle; q.sens = sens; q.c0 = c0; q.cPas = cPas; q.eB = q.eC = eB;
+    return pont ? verser(q, v, a, eB, sol(n - 1), sol(n), f) : voler(q, v, a, eB, libre0, sol(n - 1), sol(n), sol(n + 1), f);
+  }
+  for (const s of liste) {
+    const ctx = s.toile.getContext('2d'); let T = 1 + 1 - ELAN, vu = '', pied = -9;
+    boucle(s.cadre, dt => {
+      const g = s.mesure(), but = Math.floor(1 + g.part * (g.n + 1.999)) + 1 - ELAN + 1e-4, reste = but - T, pas = Math.min(Math.abs(reste) * 6 + .4, 3.6) * dt;
+      T = Math.abs(reste) <= pas ? but : T + Math.sign(reste) * pas;
+      const l = s.toile.clientWidth, h = s.toile.clientHeight, d = Math.min(2, devicePixelRatio || 1), cle = [T.toFixed(4), l, h, d].join(); if (cle === vu || !l) return; vu = cle;
+      if (s.toile.width !== Math.round(l * d) || s.toile.height !== Math.round(h * d)) { s.toile.width = Math.round(l * d); s.toile.height = Math.round(h * d); }
+      const px = g.px || g.large / 1.35, P = g.large / px, n = Math.floor(T), x = (n - 2 + .5) * g.large, y = g.marge + (n - 2) * g.haut + (g.dessus ?? g.haut * .25);
+      if (n !== pied) { pied = n; if (touche && T !== but) touche(s, n - 2); }
+      ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, l, h);
+      if (n - 2 >= g.n || n < 2 && T === but) return;
+      m.taille(lMax = Math.max(lMax, Math.ceil((2 * P + 1.6) * px)), hMax = Math.max(hMax, Math.ceil(3.6 * px))); if (peinte !== s.peau) m.peindre(peinte = s.peau); m.dessiner([0, 12, -40], [0, 2.4, 0], px, m.l / 2, .7 * px, pose(T, g.haut / px, s.peau, P), v, [0, .5, 0]);
+      // L'ombre du pied, posée sur la marche
+      const f = T - n, vol = f < 1 - ELAN ? f / (1 - ELAN) : 1;
+      for (const [dx, dy, o] of [[-g.large, -g.haut, 1 - vol], [0, 0, 1]]) if (o > .01) { ctx.fillStyle = `rgba(43, 26, 85, ${.22 * o})`; ctx.beginPath(); ctx.ellipse(x + dx, y + dy + 1, px * .62, px * .115, 0, 0, TAU); ctx.fill(); }
+      ctx.drawImage(m.toile, x - m.l / 2, y - 3.04 * px, m.l, m.h);
+    });
+  }
+}
+return { escalier, vitrine, badges, passages };
 })();

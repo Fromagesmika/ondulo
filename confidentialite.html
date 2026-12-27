@@ -12,6 +12,11 @@
   h2 { font-size: 20px; margin: 36px 0 8px }
   .date { color: #6f5fa3; margin: 0 0 32px }
   a { color: #c2245a }
+@view-transition { navigation: auto }
+::view-transition-old(root) { animation: none; mix-blend-mode: normal; z-index: 0 }
+::view-transition-new(root) { animation: volet .75s cubic-bezier(.55, .1, .25, 1) both; mix-blend-mode: normal; z-index: 1 }
+@keyframes volet { from { clip-path: polygon(-2% -400%, 102% -400%, 102.0% -55%, 87.14% -55%, 87.14% -46%, 72.29% -46%, 72.29% -37%, 57.43% -37%, 57.43% -28%, 42.57% -28%, 42.57% -19%, 27.71% -19%, 27.71% -10%, 12.86% -10%, 12.86% -1%, -2.0% -1%) } to { clip-path: polygon(-2% -400%, 102% -400%, 102.0% 102%, 87.14% 102%, 87.14% 111%, 72.29% 111%, 72.29% 120%, 57.43% 120%, 57.43% 129%, 42.57% 129%, 42.57% 138%, 27.71% 138%, 27.71% 147%, 12.86% 147%, 12.86% 156%, -2.0% 156%) } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-new(root) { animation: none } }
 </style>
 </head>
 <body>
