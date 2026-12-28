@@ -46,6 +46,7 @@ button { cursor: pointer; border: 0; background: none }
 .menu .burger { display: none; width: calc(48 * var(--u)); height: calc(48 * var(--u)); border-radius: calc(16 * var(--u)); background: #f2ebff; margin-left: calc(8 * var(--u)); place-items: center }
 .menu .burger i { width: calc(22 * var(--u)); height: calc(4 * var(--u)); border-radius: 2px; background: var(--encre); box-shadow: 0 calc(-7 * var(--u)) 0 var(--encre), 0 calc(7 * var(--u)) 0 var(--encre); transition: .2s }
 .menu.ouvert .burger i { box-shadow: none; rotate: 45deg }
+.menu.ouvert .burger i::after { content: ''; display: block; height: 100%; border-radius: inherit; background: inherit; rotate: 90deg }
 
 /* Accueil */
 .accueil { position: relative; isolation: isolate; overflow: clip; min-height: 100svh; display: grid; background: #3fa6ff url(img/accueil.webp) 100% 60%/cover; --pente: clamp(calc(14 * var(--u)), 2.4svh, calc(24 * var(--u))); --bas: calc(78 * var(--u)) }
@@ -332,15 +333,21 @@ footer a { display: inline-flex; align-items: center; min-height: calc(44 * var(
   .reseaux a { top: 0; min-height: calc(270 * var(--u)) }
 }
 @media (max-width: 860px) {
-  .accueil { background: #3fa6ff url(img/accueil-mobile.webp) 50% 100%/100% auto no-repeat; --bas: calc(70 * var(--u)); --pente: calc(14 * var(--u)); align-items: start; min-height: max(100svh, calc(720 * var(--u))) }
-  .accueil .dans { align-self: start; padding: calc(92 * var(--u)) 0 calc(78vw + calc(90 * var(--u))) }
-  .accueil .mot { width: 100%; text-align: center }
-  .accueil h1 { margin: calc(12 * var(--u)) auto 0; width: min(100%, calc(420 * var(--u))) }
-  .accroche { margin-top: calc(10 * var(--u)) }
-  .accueil .regle { font-size: calc(18 * var(--u)); margin: calc(10 * var(--u)) auto calc(18 * var(--u)) }
-  .accueil .boutons { justify-content: center }
-  .bonus { display: none }
-  .indice { right: auto; left: 50%; translate: -50% 0; bottom: calc(var(--bas) + calc(42 * var(--u))); white-space: nowrap }
+  /* Accueil sur téléphone : le logo, une phrase, le ressort, un bouton. Les chiffres attendent juste sous l'écran */
+  .accueil { --bas: calc(74 * var(--u)); --pente: calc(14 * var(--u)); --marche: calc(var(--bas) + 2 * var(--pente)); background: #3fa6ff url(img/accueil-mobile.webp) 50% calc(100% - var(--marche))/118% auto no-repeat; min-height: calc(max(100svh, 520 * var(--u)) + var(--marche)) }
+  .accueil.vivant { background-image: linear-gradient(#2b8ff2, #56b4ff 60%, #8fd0ff); background-size: 100% 100% }
+  .accueil canvas { height: calc(100% - var(--marche)) }
+  .accueil .dans { align-self: start; height: max(100svh, calc(520 * var(--u))); padding: 0 }
+  .accueil .mot { width: 100%; height: 100%; text-align: center; display: flex; flex-direction: column; align-items: center }
+  .accueil h1 { order: 1; margin: max(calc(64 * var(--u)), 10svh) 0 0; width: min(86vw, 46svh, calc(420 * var(--u))) }
+  .accroche { order: 2; margin-top: calc(8 * var(--u)); font-size: clamp(calc(19 * var(--u)), 5.6vw, calc(28 * var(--u))); -webkit-text-stroke: calc(6 * var(--u)) #2b1a55; paint-order: stroke fill; text-shadow: 0 calc(4 * var(--u)) calc(10 * var(--u)) rgba(27, 60, 140, .35) }
+  .accueil .boutons { order: 3; margin-top: auto }
+  .accueil .boutons .bouton { font-size: calc(21 * var(--u)); min-height: calc(62 * var(--u)); padding: 0 calc(30 * var(--u)); border-radius: calc(24 * var(--u)) }
+  .accueil .pastille { order: 4; margin: calc(18 * var(--u)) 0 max(calc(22 * var(--u)), 3.4svh); padding: calc(6 * var(--u)) calc(14 * var(--u)); font-size: calc(15 * var(--u)) }
+  .accueil .pastille img, .accueil .grand, .bonus, .indice { display: none }
+  .menu.haut:not(.ouvert) .barre { background: none; box-shadow: none }
+  .menu.haut:not(.ouvert) :is(.logo, .bouton) { opacity: 0; visibility: hidden }
+  .menu.haut .burger { background: var(--blanc); box-shadow: 0 calc(4 * var(--u)) 0 rgba(43, 26, 85, .2) }
   .perron { grid-template-columns: repeat(3, 1fr) }
   .perron li { height: calc(var(--bas) + (2 - var(--k)) * var(--pente)); padding: calc(22 * var(--u)) calc(4 * var(--u)) 0 !important; text-align: center; font-size: calc(16 * var(--u)) }
   .perron li:nth-child(n + 4) { display: none }
@@ -353,8 +360,6 @@ footer a { display: inline-flex; align-items: center; min-height: calc(44 * var(
   .intro { font-size: calc(18 * var(--u)) }
   .menu .bouton { font-size: calc(15 * var(--u)); padding: 0 calc(12 * var(--u)); margin-left: 0; white-space: nowrap }
   .menu .logo img { height: calc(30 * var(--u)) }
-  .accueil .boutons { gap: calc(10 * var(--u)) }
-  .accueil .boutons .bouton { font-size: calc(17 * var(--u)); padding: 0 calc(14 * var(--u)); min-height: calc(54 * var(--u)) }
   #jouer .decor .dalle { display: none }
   .etapes { gap: calc(34 * var(--u)) calc(16 * var(--u)) }
   .etapes h3 { font-size: calc(20 * var(--u)); margin-top: calc(30 * var(--u)) }

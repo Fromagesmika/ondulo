@@ -20,6 +20,7 @@ const MONDES = [
 // Le menu se range quand on descend et revient dès qu'on remonte
 const menu = id('menu'), burger = menu.querySelector('.burger'), liensMenu = [...id('liens').querySelectorAll('a[href^="#"]')]
 let hautAvant = scrollY
+menu.classList.toggle('haut', hautAvant < innerHeight * .5)
 const ouvrir = oui => {
   menu.classList.toggle('ouvert', oui)
   burger.setAttribute('aria-expanded', oui)
@@ -30,6 +31,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') ouvrir(false) })
 document.addEventListener('click', e => { if (!menu.contains(e.target) || e.target.closest('.liens a')) ouvrir(false) })
 addEventListener('scroll', () => {
   const y = scrollY
+  menu.classList.toggle('haut', y < innerHeight * .5)
   if (Math.abs(y - hautAvant) < 6) return
   menu.classList.toggle('range', y > hautAvant && y > 160)
   hautAvant = y
@@ -223,7 +225,7 @@ if (!calme) {
     peau: RESSORTS[0],
     place() {
       const l = toile.clientWidth, h = toile.clientHeight
-      return l > 860 ? { px: min(h * .17, l * .085), cx: l * .7, cy: h * .55 } : { px: l * .175, cx: l * .5, cy: h - l * .4 }
+      return l > 860 ? { px: min(h * .17, l * .085), cx: l * .7, cy: h * .55 } : { px: min(l * .2, h * .108), cx: l * .5, cy: h * .55 }
     },
     compteur: n => { indice.textContent = n > 1 ? `${n} anneaux attrapés` : '1 anneau attrapé' }
   }))
