@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="fr" href="https://fromagesmika.github.io/stairbop/contact.html">
+<link rel="alternate" hreflang="en" href="https://fromagesmika.github.io/stairbop/contact-en.html">
+<link rel="alternate" hreflang="es" href="https://fromagesmika.github.io/stairbop/contact-es.html">
+<link rel="alternate" hreflang="de" href="https://fromagesmika.github.io/stairbop/contact-de.html">
+<link rel="alternate" hreflang="pt-BR" href="https://fromagesmika.github.io/stairbop/contact-pt.html">
+<link rel="alternate" hreflang="it" href="https://fromagesmika.github.io/stairbop/contact-it.html">
+<link rel="alternate" hreflang="x-default" href="https://fromagesmika.github.io/stairbop/contact-en.html">
 <title>Contact, Stairbop</title>
 <meta name="description" content="Report a bug, suggest an idea or tell us how your Stairbop test went">
 <link rel="canonical" href="https://fromagesmika.github.io/stairbop/contact-en.html">
@@ -27,7 +34,7 @@
       <a href="en.html#videos"><img src="img/r-disco-p.webp" width="200" height="168" alt="">Videos</a>
       <a href="contact-en.html" aria-current="true"><img src="img/r-coeur-p.webp" width="200" height="168" alt="">Contact</a>
     </div>
-    <a class="langue" href="contact.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+    <details class="langue"><summary aria-label="English, change language">EN</summary><div><a href="contact.html" hreflang="fr" lang="fr">Français</a><a href="contact-en.html" hreflang="en" lang="en" aria-current="true">English</a><a href="contact-es.html" hreflang="es" lang="es">Español</a><a href="contact-de.html" hreflang="de" lang="de">Deutsch</a><a href="contact-pt.html" hreflang="pt-BR" lang="pt-BR">Português</a><a href="contact-it.html" hreflang="it" lang="it">Italiano</a></div></details>
     <a class="bouton" href="en.html#testeur">Become a tester</a>
     <button class="burger" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="liens"><i></i></button>
   </div>
@@ -78,7 +85,7 @@
     <p>A game by Fromages Mika</p>
     <p><a href="en.html">Home</a></p>
     <p><a href="privacy.html">Privacy policy</a></p>
-    <p><a href="contact.html" hreflang="fr" lang="fr">Français</a></p>
+    <p class="langues"><a href="contact.html" hreflang="fr" lang="fr">Français</a> <a href="contact-en.html" hreflang="en" lang="en" aria-current="true">English</a> <a href="contact-es.html" hreflang="es" lang="es">Español</a> <a href="contact-de.html" hreflang="de" lang="de">Deutsch</a> <a href="contact-pt.html" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="contact-it.html" hreflang="it" lang="it">Italiano</a></p>
   </div>
 </footer>
 
@@ -92,6 +99,9 @@ placer(ici);
 addEventListener('resize', () => placer(ici));
 document.fonts.ready.then(() => placer(ici));
 menu.querySelectorAll('#liens a').forEach(a => a.addEventListener('click', () => { placer(a); a.classList.add('bond'); }));
+const langues = menu.querySelector('.langue');
+addEventListener('keydown', e => { if (e.key === 'Escape') langues.open = false; });
+document.addEventListener('click', e => { if (!langues.contains(e.target)) langues.open = false; });
 let avant = 0;
 addEventListener('scroll', () => { menu.classList.toggle('range', scrollY > avant && scrollY > 160); avant = scrollY; }, { passive: true });
 
@@ -100,7 +110,7 @@ document.getElementById('fiche').onsubmit = e => {
   const f = new FormData(e.target), corps = [f.get('message'), ''];
   if (f.get('tel')) corps.push('Phone: ' + f.get('tel'));
   if (f.get('ou')) corps.push('Where: ' + f.get('ou'));
-  location.href = 'mailto:mikawozer2@gmail.com?subject=' + encodeURIComponent('Stairbop, ' + f.get('sujet').toLowerCase()) + '&body=' + encodeURIComponent(corps.join('\r\n'));
+  location.href = 'mailto:mikawozer2@gmail.com?subject=' + encodeURIComponent('Stairbop : ' + f.get('sujet')) + '&body=' + encodeURIComponent(corps.join('\r\n'));
   document.getElementById('suite').textContent = "If nothing opened, write directly to mikawozer2@gmail.com";
 };
 </script>

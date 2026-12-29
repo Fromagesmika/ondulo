@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="fr" href="https://fromagesmika.github.io/stairbop/">
+<link rel="alternate" hreflang="en" href="https://fromagesmika.github.io/stairbop/en.html">
+<link rel="alternate" hreflang="es" href="https://fromagesmika.github.io/stairbop/es.html">
+<link rel="alternate" hreflang="de" href="https://fromagesmika.github.io/stairbop/de.html">
+<link rel="alternate" hreflang="pt-BR" href="https://fromagesmika.github.io/stairbop/pt.html">
+<link rel="alternate" hreflang="it" href="https://fromagesmika.github.io/stairbop/it.html">
+<link rel="alternate" hreflang="x-default" href="https://fromagesmika.github.io/stairbop/en.html">
+<title>Stairbop, die Feder, die im Takt der Musik die Treppe hinabsteigt</title>
+<meta name="description" content="Führe eine Regenbogenfeder im Takt der Musik über eine riesige Treppe. Kostenloses Spiel, bald für Android: 200 Level, 20 Welten und 50 Federn zum Sammeln">
+<link rel="canonical" href="https://fromagesmika.github.io/stairbop/de.html">
+<link rel="icon" type="image/png" sizes="48x48" href="img/icone-48.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<meta name="theme-color" content="#3a9fff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://fromagesmika.github.io/stairbop/de.html">
+<meta property="og:title" content="Stairbop, die Feder, die im Takt der Musik die Treppe hinabsteigt">
+<meta property="og:description" content="Kostenloses Spiel, bald für Android: 200 Level, 20 Welten und 50 Federn zum Sammeln">
+<meta property="og:image" content="https://fromagesmika.github.io/stairbop/img/partage.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="menu haut" id="menu" aria-label="Menü der Website">
+  <div class="barre">
+    <a class="logo" href="#haut" aria-label="Stairbop, nach oben"><img src="img/logo.webp" width="1072" height="310" alt="Stairbop"></a>
+    <div class="liens" id="liens">
+      <i class="curseur" aria-hidden="true"></i>
+      <a href="#jouer"><img src="img/r-arcenciel-p.webp" width="200" height="168" alt="">Spielen</a>
+      <a href="#mondes"><img src="img/etoile-or.webp" width="256" height="256" alt="">Welten</a>
+      <a href="#album"><img src="img/r-menthe-p.webp" width="200" height="168" alt="">Federn</a>
+      <a href="#vertige"><img src="img/badge-3.webp" width="384" height="384" alt="">Vertigo</a>
+      <a href="#jour"><img src="img/coffre-1.webp" width="320" height="320" alt="">Geschenke</a>
+      <a href="#videos"><img src="img/r-disco-p.webp" width="200" height="168" alt="">Videos</a>
+      <a href="contact-de.html"><img src="img/r-coeur-p.webp" width="200" height="168" alt="">Kontakt</a>
+    </div>
+    <details class="langue"><summary aria-label="Deutsch, Sprache ändern">DE</summary><div><a href="index.html" hreflang="fr" lang="fr">Français</a><a href="en.html" hreflang="en" lang="en">English</a><a href="es.html" hreflang="es" lang="es">Español</a><a href="de.html" hreflang="de" lang="de" aria-current="true">Deutsch</a><a href="pt.html" hreflang="pt-BR" lang="pt-BR">Português</a><a href="it.html" hreflang="it" lang="it">Italiano</a></div></details>
+    <a class="bouton" href="#testeur">Tester werden</a>
+    <button class="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="liens"><i></i></button>
+  </div>
+</nav>
+
+<header class="accueil" id="haut">
+  <canvas id="descente" aria-hidden="true"></canvas>
+  <div class="dans">
+    <div class="mot">
+      <p class="pastille"><img src="img/icone-180.png" width="48" height="48" alt="">Kostenlos, bald für Android</p>
+      <h1><img src="img/logo.webp" width="1072" height="310" alt="Stairbop"></h1>
+      <p class="accroche">Eine Feder steigt im Takt der Musik eine Treppe hinab</p>
+      <p class="regle grand">Führe sie mit dem Finger, fang Ringe, damit sie länger wird, und weiche den Sägen aus</p>
+      <div class="boutons">
+        <a class="bouton" href="#testeur">Vor dem Start spielen</a>
+        <a class="bouton clair grand" href="#jouer">Das Spiel ansehen</a>
+      </div>
+    </div>
+  </div>
+  <img class="bonus" style="left:38%;top:70%;--t:calc(50 * var(--u));--d:0s" src="img/gemme.webp" alt="">
+  <img class="bonus" style="left:44.5%;top:13%;--t:calc(70 * var(--u));--d:-1.4s" src="img/piece.webp" alt="">
+  <img class="bonus" style="left:47%;top:58%;--t:calc(58 * var(--u));--d:-2.6s" src="img/etoile-or.webp" alt="">
+  <p class="indice" id="indice" aria-hidden="true">Wische, um die Feder zu führen</p>
+  <ul class="perron">
+    <li style="--k:0"><b>200</b> Level</li>
+    <li style="--k:1"><b>20</b> Welten</li>
+    <li style="--k:2"><b>50</b> Federn</li>
+    <li style="--k:3" aria-hidden="true"></li>
+    <li style="--k:4" aria-hidden="true"></li>
+    <li style="--k:5" aria-hidden="true"></li>
+    <li style="--k:6" aria-hidden="true"></li>
+  </ul>
+</header>
+
+<main>
+
+<section class="bande" id="jouer">
+  <div class="decor" aria-hidden="true">
+    <svg style="--x:3%;--y:14%;--v:-60;--t:calc(250 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:80%;--y:7%;--v:-110;--t:calc(300 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:88%;--y:66%;--v:-40;--t:calc(210 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <i class="dalle" style="--x:-3%;--y:52%;--v:120;--t:calc(210 * var(--u));--c:#ffc2d9;--r:-9deg"></i>
+    <i class="dalle" style="--x:91%;--y:38%;--v:170;--t:calc(230 * var(--u));--c:#bfe9ff;--r:8deg"></i>
+    <i class="dalle" style="--x:24%;--y:84%;--v:40;--t:calc(180 * var(--u));--c:#d6ccff;--r:-4deg"></i>
+    <i class="dalle" style="--x:93%;--y:80%;--v:60;--t:calc(150 * var(--u));--c:#c6f2dc;--r:6deg"></i>
+  </div>
+  <div class="dans">
+    <h2>Ein Finger genügt</h2>
+    <p class="intro">Die Feder steigt von allein hinab, eine Stufe pro Taktschlag. Eine Runde dauert etwa eine Minute</p>
+    <ol class="etapes">
+      <li style="--i:0;--c:#4fc3ff">
+        <div class="ecran"><video data-src="video/guider.mp4" poster="video/guider.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Die Feder landet links und dann rechts und folgt dabei dem Finger"></video><b>1</b></div>
+        <h3>Führe sie</h3>
+        <p>Wische nach links oder rechts und bestimme, wo sie landet</p>
+      </li>
+      <li style="--i:1;--c:#ff5fa2">
+        <div class="ecran"><video data-src="video/anneaux.mp4" poster="video/anneaux.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Die Feder wird länger, wenn sie Ringe fängt"></video><b>2</b></div>
+        <h3>Lass sie wachsen</h3>
+        <p>Ringe machen sie länger, Sägen schneiden ein Stück ab. Die Tore addieren, multiplizieren oder nehmen Ringe weg</p>
+      </li>
+      <li style="--i:2;--c:#ff9a3d">
+        <div class="ecran"><video data-src="video/feu.mp4" poster="video/feu.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Die brennende Feder zerbricht die Sägen"></video><b>3</b></div>
+        <h3>Fang Feuer</h3>
+        <p>Schaffst du mehrere gute Sprünge in Folge, geht die Feder in Flammen auf und zerbricht die Sägen</p>
+      </li>
+      <li style="--i:3;--c:#9d8bff">
+        <div class="ecran"><video data-src="video/tour.mp4" poster="video/tour.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Die Feder richtet sich am Sternenturm auf"></video><b>4</b></div>
+        <h3>Erklimme den Turm</h3>
+        <p>Ganz unten richtet sie sich an einem Turm mit Marken von ×1 bis ×5 auf. Je länger sie ist, desto mehr Sterne bekommst du</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="bande" id="mondes">
+  <div class="fonds" id="fonds" aria-hidden="true"></div>
+  <div class="dans">
+    <h2>200 Level in 20 Welten</h2>
+    <p class="intro">Jede Welt hat ihre Falle: das Eis in Lagune, die Portale in Nacht, die einstürzenden Stufen in Kirsche. Nach Level 200 geht die Treppe weiter</p>
+    <div class="voyage">
+      <div class="hublot" id="hublot">
+        <div class="cadre"></div>
+        <p class="plaque"><b></b><span></span></p>
+      </div>
+      <div class="chapitres" id="chapitres"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bande" id="album">
+  <div class="decor" aria-hidden="true">
+    <i class="dalle" style="--x:-4%;--y:12%;--v:120;--t:calc(220 * var(--u));--c:#ffb3cf;--r:-8deg"></i>
+    <i class="dalle" style="--x:92%;--y:20%;--v:150;--t:calc(210 * var(--u));--c:#cfc3ff;--r:9deg"></i>
+    <i class="dalle" style="--x:74%;--y:92%;--v:60;--t:calc(190 * var(--u));--c:#ffd9a8;--r:-5deg"></i>
+  </div>
+  <div class="dans">
+    <div class="scene">
+      <div class="vue" id="vue">
+        <img id="grand" src="img/r-arcenciel.webp" width="512" height="430" alt="">
+        <canvas id="vitrine" aria-hidden="true"></canvas>
+      </div>
+      <p class="socle" aria-live="polite"><strong id="nom">Regenbogen</strong><span id="origine">Von Anfang an dabei</span></p>
+    </div>
+    <div class="texte">
+      <h2>50 Federn zum Sammeln</h2>
+      <p class="intro">Einen Teil kaufst du mit den Münzen und Juwelen, die du beim Spielen sammelst. Die anderen bekommst du, wenn du eine Welt, ein Kapitel oder ein Wochenende schaffst. Such dir eine aus und zieh daran</p>
+      <div class="filtres" id="filtres" role="group" aria-label="Federn sortieren"></div>
+      <div class="grille" id="grille"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bande" id="vertige">
+  <div class="decor" aria-hidden="true"><i class="etoiles"></i><i class="vitesse"></i></div>
+  <div class="dans">
+    <h2>Vertigo, die Treppe, die schneller wird</h2>
+    <p class="intro">Dieser Modus öffnet sich ab Level 8. Alle steigen dieselben 1.500 Stufen hinab, und die Musik wird immer schneller, bis fast zum doppelten Tempo. Jedes Abzeichen bringt Juwelen</p>
+    <div class="record">
+      <div class="tableau">
+        <h3>Die Rangliste der Abzeichen</h3>
+        <ol id="paliers"></ol>
+        <div class="essai">
+          <label for="record">Dein Rekord <output id="marches-record" for="record">260 Stufen</output></label>
+          <input id="record" type="range" min="0" max="1500" step="10" value="260">
+          <p id="reste" aria-live="polite"></p>
+        </div>
+      </div>
+      <ol class="badges" id="badges" aria-hidden="true"></ol>
+    </div>
+    <p class="prevu">Eine Online-Rangliste für alle Spieler ist geplant</p>
+  </div>
+</section>
+
+<section class="bande" id="jour">
+  <div class="dans">
+    <h2>Jeden Tag Geschenke</h2>
+    <div class="lots">
+      <article class="lot roue">
+        <h3>Das Rad</h3>
+        <p>Ab Level 4 einmal täglich gratis drehen, und zwei weitere Male, wenn du ein Video ansiehst</p>
+        <div class="disque"><img id="roue" src="img/roue.webp" width="768" height="768" alt="Glücksrad mit acht Feldern: 150, 200, 300, 500 und 1.000 Münzen, 1, 2 und 3 Juwelen" loading="lazy"></div>
+        <button class="bouton" id="tourner" type="button">Probe drehen</button>
+        <p class="gains" id="gain" aria-live="polite"><span class="gain"><img src="img/piece.webp" alt="">150 bis 1.000 Münzen</span><span class="gain"><img src="img/gemme.webp" alt="">1 bis 3 Juwelen</span></p>
+      </article>
+      <article class="lot calendrier">
+        <div>
+          <h3>Der 30-Tage-Kalender</h3>
+          <p>An jedem Tag, an dem du spielst, wartet ein Geschenk, darunter zwei Federn, die es im Shop nicht gibt</p>
+        </div>
+        <div class="coffre" id="coffre" aria-hidden="true"><img src="img/coffre-3.webp" alt="" loading="lazy"><img src="img/coffre-3-ouvert.webp" alt="" loading="lazy"></div>
+        <ul class="jours">
+          <li><img src="img/r-sablier-p.webp" alt="" loading="lazy"><div><b>Tag 15</b>Sanduhr</div></li>
+          <li><img src="img/piece.webp" alt="" loading="lazy"><div><b>Tag 25</b>2.000 Münzen</div></li>
+          <li><img src="img/r-ourse-p.webp" alt="" loading="lazy"><div><b>Tag 30</b>Großer Bär</div></li>
+        </ul>
+      </article>
+      <article class="lot defi">
+        <img src="img/defi-jour.webp" alt="" loading="lazy">
+        <div>
+          <h3>Die Tagesaufgabe</h3>
+          <p>Dieselbe Treppe für alle, nur einen Tag lang. Sie erscheint ab Level 10</p>
+          <p class="gains"><span class="gain"><img src="img/piece.webp" alt="">400 Münzen</span><span class="gain"><img src="img/gemme.webp" alt="">2 Juwelen</span></p>
+        </div>
+      </article>
+      <article class="lot fin">
+        <div class="texte">
+          <h3>Die Wochenendaufgabe</h3>
+          <p>Steig von Samstag bis Sonntag so viele Stufen wie möglich hinab. Bei 1.200 gewinnst du eine der vier Eventfedern: Karussell, Meerjungfrau, Disco oder Arcade</p>
+        </div>
+        <ol class="podium">
+          <li style="--i:0"><img src="img/coffre-1.webp" alt="" loading="lazy"><div>300 Stufen<br><img src="img/piece.webp" alt=""> 500</div></li>
+          <li style="--i:1"><img src="img/coffre-2.webp" alt="" loading="lazy"><div>700 Stufen<br><span><img src="img/piece.webp" alt=""> 1.000</span> <span><img src="img/gemme.webp" alt=""> 5</span></div></li>
+          <li style="--i:2"><img src="img/r-manege.webp" alt="" loading="lazy"><div>1.200 Stufen<br>eine Feder</div></li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="bande" id="testeur">
+  <div class="dans">
+    <div class="essayer">
+      <div class="duo" aria-hidden="true">
+        <figure><video data-src="video/feu.mp4" poster="video/feu.jpg" width="432" height="768" muted loop playsinline preload="none"></video></figure>
+        <figure><video data-src="video/bulle.mp4" poster="video/bulle.jpg" width="432" height="768" muted loop playsinline preload="none"></video></figure>
+      </div>
+      <div class="appel">
+        <h2>Spiel vor allen anderen</h2>
+        <p class="intro">Google verlangt, dass eine Gruppe von Testern das Spiel zwei Wochen lang behält, bevor es im Play Store erscheinen darf. Es sind noch Plätze frei</p>
+        <ul class="faits">
+          <li><b>12</b> Tester mindestens</li>
+          <li><b>14</b> Tage mit installiertem Spiel</li>
+          <li><b>0 €</b> und nichts zu kaufen</li>
+        </ul>
+        <div class="boutons">
+          <a class="bouton" href="https://groups.google.com/g/testeurs-ondulo" target="_blank" rel="noopener">1. Der Gruppe beitreten</a>
+          <a class="bouton" href="https://play.google.com/apps/testing/com.stairbop.jeu" target="_blank" rel="noopener">2. Zum Test anmelden</a>
+          <a class="bouton clair" href="https://discord.gg/qhQeKA4CQc" target="_blank" rel="noopener">Eine Frage stellen</a>
+        </div>
+        <div class="fondateur"><img src="img/r-fondateur.webp" width="512" height="430" alt="" loading="lazy"><p>Die Feder Gründer bekommen alle geschenkt, die das Spiel vor dem 1. März 2027 öffnen</p></div>
+      </div>
+    </div>
+    </div>
+    <ol class="marches" id="marches">
+      <li style="--i:0;--c:#9d8bff">
+        <div class="carte"><span class="ligne"><img src="img/icone-180.png" alt=""><b>Testeurs Stairbop</b></span><span class="faux">Der Gruppe beitreten</span></div>
+        <h3><b>1</b>Die Gruppe</h3>
+        <p>Tritt mit dem Google-Konto deines Handys bei, dem aus dem Play Store</p>
+      </li>
+      <li style="--i:1;--c:#4fc3ff">
+        <div class="carte"><span class="ligne"><img src="img/icone-180.png" alt=""><span><b>Der Link ist bereit</b><br>Der Test ist offen</span></span></div>
+        <h3><b>2</b>Der Link</h3>
+        <p>Sobald du in der Gruppe bist, öffne <a href="https://play.google.com/apps/testing/com.stairbop.jeu" target="_blank" rel="noopener">die Testseite</a> mit demselben Konto und nimm die Einladung an</p>
+      </li>
+      <li style="--i:2;--c:#3fdcc0">
+        <div class="carte"><b>Seit 14 Tagen installiert</b><span class="cases"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <h3><b>3</b>Die Installation</h3>
+        <p>Installiere das Spiel aus dem Play Store und behalte es mindestens 14 Tage, auch wenn du nicht jeden Tag spielst</p>
+      </li>
+      <li style="--i:3;--c:#8be36a">
+        <div class="carte"><span class="bulle">Level 34 ist zu schwer</span><span class="bulle">Danke, wir ändern das</span></div>
+        <h3><b>4</b>Deine Meinung</h3>
+        <p>Spiel und sag uns, wo es hakt, auf Discord oder über die <a href="contact-de.html">Kontaktseite</a></p>
+      </li>
+    </ol>
+  
+</section>
+
+<section class="bande" id="videos">
+  <div class="dans projection">
+    <div class="texte">
+      <h2>Das Spiel im Video</h2>
+      <p class="intro">Klick auf das Bild, um die Vorstellung des Spiels auf Französisch zu starten. Direkt darunter laufen drei Ausschnitte aus dem Spiel</p>
+      <div class="boutons">
+        <a class="bouton" href="https://www.youtube.com/@stairbop" target="_blank" rel="noopener">Zum Kanal</a>
+        <a class="bouton clair" href="https://www.tiktok.com/@playondulo" target="_blank" rel="noopener">Zum TikTok</a>
+      </div>
+    </div>
+    <div class="toile" id="toile">
+      <button type="button" aria-label="Vorstellung des Spiels auf Französisch abspielen, YouTube-Video"><img src="img/presentation.webp" width="1280" height="720" alt="" loading="lazy"><i aria-hidden="true"></i></button>
+      <p>Die Vorstellung des Spiels <small>Auf Französisch, der YouTube-Player lädt erst beim Klick</small></p>
+    </div>
+    <div class="bobines" id="bobines">
+      <figure style="--c:#6c63e8;--r:-4deg;--h:calc(26 * var(--u))"><video data-src="video/bulle.mp4" poster="video/bulle.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Eine Blase zieht in der Welt Nacht die Ringe an"></video><figcaption>Die Blase zieht Ringe an</figcaption></figure>
+      <figure style="--c:#ff5fa8;--r:2deg;--h:0px"><video data-src="video/boutique.mp4" poster="video/boutique.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Drei Federn, im Shop ausprobiert"></video><figcaption>Eine Feder im Shop ausprobieren</figcaption></figure>
+      <figure style="--c:#ff9a3d;--r:5deg;--h:calc(14 * var(--u))"><video data-src="video/tour.mp4" poster="video/tour.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Die Feder steigt am Sternenturm hinauf"></video><figcaption>Die Ankunft am Turm</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bande" id="suivre">
+  <div class="decor" aria-hidden="true">
+    <svg style="--x:42%;--y:13%;--v:-40;--t:calc(240 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:76%;--y:12%;--v:-50;--t:calc(300 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:88%;--y:58%;--v:-50;--t:calc(220 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:-5%;--y:66%;--v:-90;--t:calc(260 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+  </div>
+  <div class="dans">
+    <h2>Folge der Feder</h2>
+    <div class="reseaux" id="reseaux"></div>
+    <div class="retour">
+      <div>
+        <h3>Ein Fehler, eine Idee?</h3>
+        <p>Die Kontaktseite bereitet die E-Mail für dich vor, samt Modell deines Handys</p>
+      </div>
+      <a class="bouton" href="contact-de.html">Nachricht schreiben</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="dans">
+    <img src="img/logo.webp" width="1072" height="310" alt="Stairbop" loading="lazy">
+    <p>Ein Spiel von Fromages Mika</p>
+    <p><a href="contact-de.html">Kontakt</a></p>
+    <p><a href="confidentialite-de.html">Datenschutzerklärung</a></p>
+    <p class="langues"><a href="index.html" hreflang="fr" lang="fr">Français</a> <a href="en.html" hreflang="en" lang="en">English</a> <a href="es.html" hreflang="es" lang="es">Español</a> <a href="de.html" hreflang="de" lang="de" aria-current="true">Deutsch</a> <a href="pt.html" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="it.html" hreflang="it" lang="it">Italiano</a></p>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="nuage" viewBox="0 0 200 90"><path fill="#fff" d="M38 84C16 84 4 72 4 57c0-14 11-24 25-25C32 14 47 4 64 4c15 0 27 8 33 19 5-4 12-6 19-6 16 0 28 11 30 25 4-2 8-3 13-3 19 0 33 9 33 23S179 84 160 84Z"/></symbol></svg>
+
+<script src="mots-de.js"></script>
+<script src="ressorts.js"></script>
+<script src="ondulo3d.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

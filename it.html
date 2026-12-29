@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="fr" href="https://fromagesmika.github.io/stairbop/">
+<link rel="alternate" hreflang="en" href="https://fromagesmika.github.io/stairbop/en.html">
+<link rel="alternate" hreflang="es" href="https://fromagesmika.github.io/stairbop/es.html">
+<link rel="alternate" hreflang="de" href="https://fromagesmika.github.io/stairbop/de.html">
+<link rel="alternate" hreflang="pt-BR" href="https://fromagesmika.github.io/stairbop/pt.html">
+<link rel="alternate" hreflang="it" href="https://fromagesmika.github.io/stairbop/it.html">
+<link rel="alternate" hreflang="x-default" href="https://fromagesmika.github.io/stairbop/en.html">
+<title>Stairbop, la molla che scende la scala a ritmo di musica</title>
+<meta name="description" content="Guida una molla arcobaleno su una scala gigante, a ritmo di musica. Gioco gratuito, presto su Android: 200 livelli, 20 mondi e 50 molle da collezionare">
+<link rel="canonical" href="https://fromagesmika.github.io/stairbop/it.html">
+<link rel="icon" type="image/png" sizes="48x48" href="img/icone-48.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<meta name="theme-color" content="#3a9fff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://fromagesmika.github.io/stairbop/it.html">
+<meta property="og:title" content="Stairbop, la molla che scende la scala a ritmo di musica">
+<meta property="og:description" content="Gioco gratuito, presto su Android: 200 livelli, 20 mondi e 50 molle da collezionare">
+<meta property="og:image" content="https://fromagesmika.github.io/stairbop/img/partage.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="menu haut" id="menu" aria-label="Menu del sito">
+  <div class="barre">
+    <a class="logo" href="#haut" aria-label="Stairbop, torna su"><img src="img/logo.webp" width="1072" height="310" alt="Stairbop"></a>
+    <div class="liens" id="liens">
+      <i class="curseur" aria-hidden="true"></i>
+      <a href="#jouer"><img src="img/r-arcenciel-p.webp" width="200" height="168" alt="">Gioca</a>
+      <a href="#mondes"><img src="img/etoile-or.webp" width="256" height="256" alt="">Mondi</a>
+      <a href="#album"><img src="img/r-menthe-p.webp" width="200" height="168" alt="">Molle</a>
+      <a href="#vertige"><img src="img/badge-3.webp" width="384" height="384" alt="">Vertigine</a>
+      <a href="#jour"><img src="img/coffre-1.webp" width="320" height="320" alt="">Regali</a>
+      <a href="#videos"><img src="img/r-disco-p.webp" width="200" height="168" alt="">Video</a>
+      <a href="contact-it.html"><img src="img/r-coeur-p.webp" width="200" height="168" alt="">Contatti</a>
+    </div>
+    <details class="langue"><summary aria-label="Italiano, cambia lingua">IT</summary><div><a href="index.html" hreflang="fr" lang="fr">Français</a><a href="en.html" hreflang="en" lang="en">English</a><a href="es.html" hreflang="es" lang="es">Español</a><a href="de.html" hreflang="de" lang="de">Deutsch</a><a href="pt.html" hreflang="pt-BR" lang="pt-BR">Português</a><a href="it.html" hreflang="it" lang="it" aria-current="true">Italiano</a></div></details>
+    <a class="bouton" href="#testeur">Diventa tester</a>
+    <button class="burger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="liens"><i></i></button>
+  </div>
+</nav>
+
+<header class="accueil" id="haut">
+  <canvas id="descente" aria-hidden="true"></canvas>
+  <div class="dans">
+    <div class="mot">
+      <p class="pastille"><img src="img/icone-180.png" width="48" height="48" alt="">Gratis, presto su Android</p>
+      <h1><img src="img/logo.webp" width="1072" height="310" alt="Stairbop"></h1>
+      <p class="accroche">Una molla scende una scala a ritmo di musica</p>
+      <p class="regle grand">Guidala con il dito, prendi gli anelli per allungarla e passa tra le seghe</p>
+      <div class="boutons">
+        <a class="bouton" href="#testeur">Gioca prima dell'uscita</a>
+        <a class="bouton clair grand" href="#jouer">Guarda il gioco</a>
+      </div>
+    </div>
+  </div>
+  <img class="bonus" style="left:38%;top:70%;--t:calc(50 * var(--u));--d:0s" src="img/gemme.webp" alt="">
+  <img class="bonus" style="left:44.5%;top:13%;--t:calc(70 * var(--u));--d:-1.4s" src="img/piece.webp" alt="">
+  <img class="bonus" style="left:47%;top:58%;--t:calc(58 * var(--u));--d:-2.6s" src="img/etoile-or.webp" alt="">
+  <p class="indice" id="indice" aria-hidden="true">Scorri per guidare la molla</p>
+  <ul class="perron">
+    <li style="--k:0"><b>200</b> livelli</li>
+    <li style="--k:1"><b>20</b> mondi</li>
+    <li style="--k:2"><b>50</b> molle</li>
+    <li style="--k:3" aria-hidden="true"></li>
+    <li style="--k:4" aria-hidden="true"></li>
+    <li style="--k:5" aria-hidden="true"></li>
+    <li style="--k:6" aria-hidden="true"></li>
+  </ul>
+</header>
+
+<main>
+
+<section class="bande" id="jouer">
+  <div class="decor" aria-hidden="true">
+    <svg style="--x:3%;--y:14%;--v:-60;--t:calc(250 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:80%;--y:7%;--v:-110;--t:calc(300 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:88%;--y:66%;--v:-40;--t:calc(210 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <i class="dalle" style="--x:-3%;--y:52%;--v:120;--t:calc(210 * var(--u));--c:#ffc2d9;--r:-9deg"></i>
+    <i class="dalle" style="--x:91%;--y:38%;--v:170;--t:calc(230 * var(--u));--c:#bfe9ff;--r:8deg"></i>
+    <i class="dalle" style="--x:24%;--y:84%;--v:40;--t:calc(180 * var(--u));--c:#d6ccff;--r:-4deg"></i>
+    <i class="dalle" style="--x:93%;--y:80%;--v:60;--t:calc(150 * var(--u));--c:#c6f2dc;--r:6deg"></i>
+  </div>
+  <div class="dans">
+    <h2>Basta un dito</h2>
+    <p class="intro">La molla scende da sola, un gradino a ogni battito della musica. Una partita dura circa un minuto</p>
+    <ol class="etapes">
+      <li style="--i:0;--c:#4fc3ff">
+        <div class="ecran"><video data-src="video/guider.mp4" poster="video/guider.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="La molla cade a sinistra e poi a destra seguendo il dito"></video><b>1</b></div>
+        <h3>Guidala</h3>
+        <p>Scorri il dito a sinistra o a destra per scegliere dove cade</p>
+      </li>
+      <li style="--i:1;--c:#ff5fa2">
+        <div class="ecran"><video data-src="video/anneaux.mp4" poster="video/anneaux.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="La molla si allunga prendendo gli anelli"></video><b>2</b></div>
+        <h3>Falla crescere</h3>
+        <p>Gli anelli la allungano, le seghe ne tagliano un pezzo. Le porte aggiungono, moltiplicano o tolgono anelli</p>
+      </li>
+      <li style="--i:2;--c:#ff9a3d">
+        <div class="ecran"><video data-src="video/feu.mp4" poster="video/feu.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="La molla in fiamme rompe le seghe"></video><b>3</b></div>
+        <h3>Prendi fuoco</h3>
+        <p>Fai una serie di passaggi riusciti: la molla prende fuoco e rompe le seghe</p>
+      </li>
+      <li style="--i:3;--c:#9d8bff">
+        <div class="ecran"><video data-src="video/tour.mp4" poster="video/tour.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="La molla si alza lungo la torre delle stelle"></video><b>4</b></div>
+        <h3>Scala la torre</h3>
+        <p>In fondo si alza lungo una torre segnata da ×1 a ×5. Più è lunga, più stelle guadagni</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="bande" id="mondes">
+  <div class="fonds" id="fonds" aria-hidden="true"></div>
+  <div class="dans">
+    <h2>200 livelli in 20 mondi</h2>
+    <p class="intro">Ogni mondo ha la sua trappola: il ghiaccio di Laguna, i portali di Notte, i gradini di Ciliegia che crollano. Dopo il livello 200 la scala continua</p>
+    <div class="voyage">
+      <div class="hublot" id="hublot">
+        <div class="cadre"></div>
+        <p class="plaque"><b></b><span></span></p>
+      </div>
+      <div class="chapitres" id="chapitres"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bande" id="album">
+  <div class="decor" aria-hidden="true">
+    <i class="dalle" style="--x:-4%;--y:12%;--v:120;--t:calc(220 * var(--u));--c:#ffb3cf;--r:-8deg"></i>
+    <i class="dalle" style="--x:92%;--y:20%;--v:150;--t:calc(210 * var(--u));--c:#cfc3ff;--r:9deg"></i>
+    <i class="dalle" style="--x:74%;--y:92%;--v:60;--t:calc(190 * var(--u));--c:#ffd9a8;--r:-5deg"></i>
+  </div>
+  <div class="dans">
+    <div class="scene">
+      <div class="vue" id="vue">
+        <img id="grand" src="img/r-arcenciel.webp" width="512" height="430" alt="">
+        <canvas id="vitrine" aria-hidden="true"></canvas>
+      </div>
+      <p class="socle" aria-live="polite"><strong id="nom">Arcobaleno</strong><span id="origine">Con te dall'inizio</span></p>
+    </div>
+    <div class="texte">
+      <h2>50 molle da collezionare</h2>
+      <p class="intro">Alcune si comprano con le monete e le gemme raccolte giocando. Le altre si sbloccano finendo un mondo, un capitolo o un weekend. Scegline una e tirala</p>
+      <div class="filtres" id="filtres" role="group" aria-label="Filtra le molle"></div>
+      <div class="grille" id="grille"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bande" id="vertige">
+  <div class="decor" aria-hidden="true"><i class="etoiles"></i><i class="vitesse"></i></div>
+  <div class="dans">
+    <h2>Vertigine, la scala che accelera</h2>
+    <p class="intro">Questa modalità si apre al livello 8. Tutti scendono gli stessi 1500 gradini e la musica va sempre più veloce, fin quasi al doppio. Ogni medaglia dà delle gemme</p>
+    <div class="record">
+      <div class="tableau">
+        <h3>La classifica delle medaglie</h3>
+        <ol id="paliers"></ol>
+        <div class="essai">
+          <label for="record">Il tuo record <output id="marches-record" for="record">260 gradini</output></label>
+          <input id="record" type="range" min="0" max="1500" step="10" value="260">
+          <p id="reste" aria-live="polite"></p>
+        </div>
+      </div>
+      <ol class="badges" id="badges" aria-hidden="true"></ol>
+    </div>
+    <p class="prevu">È prevista una classifica online tra giocatori</p>
+  </div>
+</section>
+
+<section class="bande" id="jour">
+  <div class="dans">
+    <h2>Regali ogni giorno</h2>
+    <div class="lots">
+      <article class="lot roue">
+        <h3>La ruota</h3>
+        <p>Un giro gratis al giorno dal livello 4, e altri due guardando un video</p>
+        <div class="disque"><img id="roue" src="img/roue.webp" width="768" height="768" alt="Ruota del gioco con otto spicchi: 150, 200, 300, 500 e 1000 monete, 1, 2 e 3 gemme" loading="lazy"></div>
+        <button class="bouton" id="tourner" type="button">Fai una prova</button>
+        <p class="gains" id="gain" aria-live="polite"><span class="gain"><img src="img/piece.webp" alt="">Da 150 a 1000 monete</span><span class="gain"><img src="img/gemme.webp" alt="">Da 1 a 3 gemme</span></p>
+      </article>
+      <article class="lot calendrier">
+        <div>
+          <h3>Il calendario di 30 giorni</h3>
+          <p>Ti aspetta un regalo per ogni giorno di gioco, e due di questi sono molle che non trovi nel negozio</p>
+        </div>
+        <div class="coffre" id="coffre" aria-hidden="true"><img src="img/coffre-3.webp" alt="" loading="lazy"><img src="img/coffre-3-ouvert.webp" alt="" loading="lazy"></div>
+        <ul class="jours">
+          <li><img src="img/r-sablier-p.webp" alt="" loading="lazy"><div><b>Giorno 15</b>Clessidra</div></li>
+          <li><img src="img/piece.webp" alt="" loading="lazy"><div><b>Giorno 25</b>2000 monete</div></li>
+          <li><img src="img/r-ourse-p.webp" alt="" loading="lazy"><div><b>Giorno 30</b>Orsa Maggiore</div></li>
+        </ul>
+      </article>
+      <article class="lot defi">
+        <img src="img/defi-jour.webp" alt="" loading="lazy">
+        <div>
+          <h3>La sfida del giorno</h3>
+          <p>La stessa scala per tutti, per un solo giorno. Appare al livello 10</p>
+          <p class="gains"><span class="gain"><img src="img/piece.webp" alt="">400 monete</span><span class="gain"><img src="img/gemme.webp" alt="">2 gemme</span></p>
+        </div>
+      </article>
+      <article class="lot fin">
+        <div class="texte">
+          <h3>La sfida del weekend</h3>
+          <p>Scendi più gradini che puoi tra sabato e domenica. A 1200 vinci una delle quattro molle dell'evento: Giostra, Sirena, Disco o Arcade</p>
+        </div>
+        <ol class="podium">
+          <li style="--i:0"><img src="img/coffre-1.webp" alt="" loading="lazy"><div>300 gradini<br><img src="img/piece.webp" alt=""> 500</div></li>
+          <li style="--i:1"><img src="img/coffre-2.webp" alt="" loading="lazy"><div>700 gradini<br><span><img src="img/piece.webp" alt=""> 1000</span> <span><img src="img/gemme.webp" alt=""> 5</span></div></li>
+          <li style="--i:2"><img src="img/r-manege.webp" alt="" loading="lazy"><div>1200 gradini<br>una molla</div></li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="bande" id="testeur">
+  <div class="dans">
+    <div class="essayer">
+      <div class="duo" aria-hidden="true">
+        <figure><video data-src="video/feu.mp4" poster="video/feu.jpg" width="432" height="768" muted loop playsinline preload="none"></video></figure>
+        <figure><video data-src="video/bulle.mp4" poster="video/bulle.jpg" width="432" height="768" muted loop playsinline preload="none"></video></figure>
+      </div>
+      <div class="appel">
+        <h2>Gioca prima di tutti</h2>
+        <p class="intro">Google chiede che un gruppo di tester tenga il gioco per due settimane prima di autorizzarne l'uscita sul Play Store. Ci sono ancora posti</p>
+        <ul class="faits">
+          <li><b>12</b> tester come minimo</li>
+          <li><b>14</b> giorni con il gioco installato</li>
+          <li><b>0 €</b> e niente da comprare</li>
+        </ul>
+        <div class="boutons">
+          <a class="bouton" href="https://groups.google.com/g/testeurs-ondulo" target="_blank" rel="noopener">1. Entra nel gruppo</a>
+          <a class="bouton" href="https://play.google.com/apps/testing/com.stairbop.jeu" target="_blank" rel="noopener">2. Iscriviti al test</a>
+          <a class="bouton clair" href="https://discord.gg/qhQeKA4CQc" target="_blank" rel="noopener">Fai una domanda</a>
+        </div>
+        <div class="fondateur"><img src="img/r-fondateur.webp" width="512" height="430" alt="" loading="lazy"><p>La molla Fondatore è in regalo per chi apre il gioco prima del 1º marzo 2027</p></div>
+      </div>
+    </div>
+    </div>
+    <ol class="marches" id="marches">
+      <li style="--i:0;--c:#9d8bff">
+        <div class="carte"><span class="ligne"><img src="img/icone-180.png" alt=""><b>Testeurs Stairbop</b></span><span class="faux">Entra nel gruppo</span></div>
+        <h3><b>1</b>Il gruppo</h3>
+        <p>Entra con l'account Google del tuo telefono, quello del Play Store</p>
+      </li>
+      <li style="--i:1;--c:#4fc3ff">
+        <div class="carte"><span class="ligne"><img src="img/icone-180.png" alt=""><span><b>Il link è pronto</b><br>Il test è aperto</span></span></div>
+        <h3><b>2</b>Il link</h3>
+        <p>Quando sei nel gruppo, apri <a href="https://play.google.com/apps/testing/com.stairbop.jeu" target="_blank" rel="noopener">la pagina del test</a> con lo stesso account e accetta l'invito</p>
+      </li>
+      <li style="--i:2;--c:#3fdcc0">
+        <div class="carte"><b>Installato da 14 giorni</b><span class="cases"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <h3><b>3</b>L'installazione</h3>
+        <p>Installa il gioco dal Play Store e tienilo per almeno 14 giorni, anche se non giochi tutti i giorni</p>
+      </li>
+      <li style="--i:3;--c:#8be36a">
+        <div class="carte"><span class="bulle">Il livello 34 è troppo difficile</span><span class="bulle">Grazie, lo sistemiamo</span></div>
+        <h3><b>4</b>Il tuo parere</h3>
+        <p>Gioca e dicci cosa non va, su Discord o dalla <a href="contact-it.html">pagina dei contatti</a></p>
+      </li>
+    </ol>
+  
+</section>
+
+<section class="bande" id="videos">
+  <div class="dans projection">
+    <div class="texte">
+      <h2>Il gioco in video</h2>
+      <p class="intro">Clicca sull'immagine per avviare la presentazione del gioco, in francese. Subito sotto scorrono tre spezzoni di partite</p>
+      <div class="boutons">
+        <a class="bouton" href="https://www.youtube.com/@stairbop" target="_blank" rel="noopener">Vai al canale</a>
+        <a class="bouton clair" href="https://www.tiktok.com/@playondulo" target="_blank" rel="noopener">Vai al TikTok</a>
+      </div>
+    </div>
+    <div class="toile" id="toile">
+      <button type="button" aria-label="Guarda la presentazione del gioco in francese, video YouTube"><img src="img/presentation.webp" width="1280" height="720" alt="" loading="lazy"><i aria-hidden="true"></i></button>
+      <p>La presentazione del gioco <small>In francese, il lettore YouTube si carica al clic</small></p>
+    </div>
+    <div class="bobines" id="bobines">
+      <figure style="--c:#6c63e8;--r:-4deg;--h:calc(26 * var(--u))"><video data-src="video/bulle.mp4" poster="video/bulle.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Una bolla attira gli anelli nel mondo Notte"></video><figcaption>La bolla attira gli anelli</figcaption></figure>
+      <figure style="--c:#ff5fa8;--r:2deg;--h:0px"><video data-src="video/boutique.mp4" poster="video/boutique.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Tre molle provate nel negozio"></video><figcaption>Prova una molla nel negozio</figcaption></figure>
+      <figure style="--c:#ff9a3d;--r:5deg;--h:calc(14 * var(--u))"><video data-src="video/tour.mp4" poster="video/tour.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="La molla sale lungo la torre delle stelle"></video><figcaption>L'arrivo alla torre</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bande" id="suivre">
+  <div class="decor" aria-hidden="true">
+    <svg style="--x:42%;--y:13%;--v:-40;--t:calc(240 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:76%;--y:12%;--v:-50;--t:calc(300 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:88%;--y:58%;--v:-50;--t:calc(220 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+    <svg style="--x:-5%;--y:66%;--v:-90;--t:calc(260 * var(--u))" viewBox="0 0 200 90"><use href="#nuage"/></svg>
+  </div>
+  <div class="dans">
+    <h2>Segui la molla</h2>
+    <div class="reseaux" id="reseaux"></div>
+    <div class="retour">
+      <div>
+        <h3>Un bug, un'idea?</h3>
+        <p>La pagina dei contatti prepara l'email per te, con il modello del tuo telefono</p>
+      </div>
+      <a class="bouton" href="contact-it.html">Scrivi un messaggio</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="dans">
+    <img src="img/logo.webp" width="1072" height="310" alt="Stairbop" loading="lazy">
+    <p>Un gioco di Fromages Mika</p>
+    <p><a href="contact-it.html">Contatti</a></p>
+    <p><a href="confidentialite-it.html">Informativa sulla privacy</a></p>
+    <p class="langues"><a href="index.html" hreflang="fr" lang="fr">Français</a> <a href="en.html" hreflang="en" lang="en">English</a> <a href="es.html" hreflang="es" lang="es">Español</a> <a href="de.html" hreflang="de" lang="de">Deutsch</a> <a href="pt.html" hreflang="pt-BR" lang="pt-BR">Português</a> <a href="it.html" hreflang="it" lang="it" aria-current="true">Italiano</a></p>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="nuage" viewBox="0 0 200 90"><path fill="#fff" d="M38 84C16 84 4 72 4 57c0-14 11-24 25-25C32 14 47 4 64 4c15 0 27 8 33 19 5-4 12-6 19-6 16 0 28 11 30 25 4-2 8-3 13-3 19 0 33 9 33 23S179 84 160 84Z"/></symbol></svg>
+
+<script src="mots-it.js"></script>
+<script src="ressorts.js"></script>
+<script src="ondulo3d.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
