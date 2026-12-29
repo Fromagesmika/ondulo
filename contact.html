@@ -18,14 +18,16 @@
   <div class="barre">
     <a class="logo" href="index.html" aria-label="Stairbop, retour à l'accueil"><img src="img/logo.webp" width="1072" height="310" alt="Stairbop"></a>
     <div class="liens" id="liens">
+      <i class="curseur" aria-hidden="true"></i>
       <a href="index.html#jouer"><img src="img/r-arcenciel-p.webp" width="200" height="168" alt="">Jouer</a>
       <a href="index.html#mondes"><img src="img/etoile-or.webp" width="256" height="256" alt="">Mondes</a>
       <a href="index.html#album"><img src="img/r-menthe-p.webp" width="200" height="168" alt="">Ressorts</a>
       <a href="index.html#vertige"><img src="img/badge-3.webp" width="384" height="384" alt="">Vertige</a>
       <a href="index.html#jour"><img src="img/coffre-1.webp" width="320" height="320" alt="">Cadeaux</a>
-      <a href="index.html#videos">Vidéos</a>
-      <a href="contact.html" aria-current="true">Contact</a>
+      <a href="index.html#videos"><img src="img/r-disco-p.webp" width="200" height="168" alt="">Vidéos</a>
+      <a href="contact.html" aria-current="true"><img src="img/r-coeur-p.webp" width="200" height="168" alt="">Contact</a>
     </div>
+    <a class="langue" href="contact-en.html" hreflang="en" lang="en" aria-label="English version">EN</a>
     <a class="bouton" href="index.html#testeur">Devenir testeur</a>
     <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="liens"><i></i></button>
   </div>
@@ -76,12 +78,20 @@
     <p>Un jeu de Fromages Mika</p>
     <p><a href="index.html">Accueil</a></p>
     <p><a href="confidentialite.html">Politique de confidentialité</a></p>
+    <p><a href="contact-en.html" hreflang="en" lang="en">English</a></p>
   </div>
 </footer>
 
 <script>
 const menu = document.getElementById('menu'), burger = menu.querySelector('.burger');
 burger.onclick = () => burger.setAttribute('aria-expanded', menu.classList.toggle('ouvert'));
+// la pastille rose glisse au clic vers le lien choisi
+const curseur = menu.querySelector('.curseur'), ici = menu.querySelector('[aria-current]');
+const placer = a => { curseur.style.setProperty('--x', a.offsetLeft + 'px'); curseur.style.setProperty('--l', a.offsetWidth + 'px'); curseur.classList.toggle('la', a.offsetWidth > 0); };
+placer(ici);
+addEventListener('resize', () => placer(ici));
+document.fonts.ready.then(() => placer(ici));
+menu.querySelectorAll('#liens a').forEach(a => a.addEventListener('click', () => { placer(a); a.classList.add('bond'); }));
 let avant = 0;
 addEventListener('scroll', () => { menu.classList.toggle('range', scrollY > avant && scrollY > 160); avant = scrollY; }, { passive: true });
 

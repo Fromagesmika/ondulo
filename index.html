@@ -6,6 +6,8 @@
 <title>Stairbop, le ressort qui descend l'escalier en musique</title>
 <meta name="description" content="Guide un ressort arc-en-ciel sur un escalier géant, au rythme de la musique. Jeu gratuit, bientôt sur Android : 200 niveaux, 20 mondes et 50 ressorts à collectionner">
 <link rel="canonical" href="https://fromagesmika.github.io/stairbop/">
+<link rel="alternate" hreflang="fr" href="https://fromagesmika.github.io/stairbop/">
+<link rel="alternate" hreflang="en" href="https://fromagesmika.github.io/stairbop/en.html">
 <link rel="icon" type="image/png" sizes="48x48" href="img/icone-48.png">
 <link rel="apple-touch-icon" href="img/icone-180.png">
 <meta name="theme-color" content="#3a9fff">
@@ -27,14 +29,16 @@
   <div class="barre">
     <a class="logo" href="#haut" aria-label="Stairbop, retour en haut"><img src="img/logo.webp" width="1072" height="310" alt="Stairbop"></a>
     <div class="liens" id="liens">
+      <i class="curseur" aria-hidden="true"></i>
       <a href="#jouer"><img src="img/r-arcenciel-p.webp" width="200" height="168" alt="">Jouer</a>
       <a href="#mondes"><img src="img/etoile-or.webp" width="256" height="256" alt="">Mondes</a>
       <a href="#album"><img src="img/r-menthe-p.webp" width="200" height="168" alt="">Ressorts</a>
       <a href="#vertige"><img src="img/badge-3.webp" width="384" height="384" alt="">Vertige</a>
       <a href="#jour"><img src="img/coffre-1.webp" width="320" height="320" alt="">Cadeaux</a>
-      <a href="#videos">Vidéos</a>
-      <a href="contact.html">Contact</a>
+      <a href="#videos"><img src="img/r-disco-p.webp" width="200" height="168" alt="">Vidéos</a>
+      <a href="contact.html"><img src="img/r-coeur-p.webp" width="200" height="168" alt="">Contact</a>
     </div>
+    <a class="langue" href="en.html" hreflang="en" lang="en" aria-label="English version">EN</a>
     <a class="bouton" href="#testeur">Devenir testeur</a>
     <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="liens"><i></i></button>
   </div>
@@ -55,7 +59,7 @@
     </div>
   </div>
   <img class="bonus" style="left:38%;top:70%;--t:calc(50 * var(--u));--d:0s" src="img/gemme.webp" alt="">
-  <img class="bonus" style="left:54%;top:15%;--t:calc(70 * var(--u));--d:-1.4s" src="img/piece.webp" alt="">
+  <img class="bonus" style="left:44.5%;top:13%;--t:calc(70 * var(--u));--d:-1.4s" src="img/piece.webp" alt="">
   <img class="bonus" style="left:47%;top:58%;--t:calc(58 * var(--u));--d:-2.6s" src="img/etoile-or.webp" alt="">
   <p class="indice" id="indice" aria-hidden="true">Glisse pour guider le ressort</p>
   <ul class="perron">
@@ -266,11 +270,15 @@
   <div class="dans projection">
     <div class="texte">
       <h2>Le jeu en vidéo</h2>
-      <p class="intro">Une bulle qui aimante les anneaux, un passage par la boutique, et la présentation complète du jeu sur YouTube</p>
+      <p class="intro">Clique sur l'image pour lancer la présentation du jeu. Trois extraits de parties tournent juste en dessous</p>
       <div class="boutons">
         <a class="bouton" href="https://www.youtube.com/@stairbop" target="_blank" rel="noopener">Voir la chaîne</a>
         <a class="bouton clair" href="https://www.tiktok.com/@playondulo" target="_blank" rel="noopener">Voir le TikTok</a>
       </div>
+    </div>
+    <div class="toile" id="toile">
+      <button type="button" aria-label="Lire la présentation du jeu, vidéo YouTube"><img src="img/presentation.webp" width="1280" height="720" alt="" loading="lazy"><i aria-hidden="true"></i></button>
+      <p>La présentation du jeu <small>Lecteur YouTube, chargé au clic</small></p>
     </div>
     <div class="bobines" id="bobines">
       <figure style="--c:#6c63e8;--r:-4deg;--h:calc(26 * var(--u))"><video data-src="video/bulle.mp4" poster="video/bulle.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Une bulle attire les anneaux dans le monde Nuit"></video><figcaption>La bulle attire les anneaux</figcaption></figure>
@@ -308,6 +316,7 @@
     <p>Un jeu de Fromages Mika</p>
     <p><a href="contact.html">Contact</a></p>
     <p><a href="confidentialite.html">Politique de confidentialité</a></p>
+    <p><a href="en.html" hreflang="en" lang="en">English</a></p>
   </div>
 </footer>
 
