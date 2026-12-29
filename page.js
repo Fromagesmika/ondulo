@@ -207,10 +207,12 @@ let coffreVu = false
 new IntersectionObserver(l => { coffreVu = l.at(-1).isIntersecting }, { threshold: .4 }).observe(coffre)
 if (!calme) setInterval(() => { if (coffreVu && !document.hidden) coffre.classList.toggle('ouvre') }, 1700)
 
-// La présentation est sur YouTube : rien n'est chargé de là-bas avant le clic sur l'image
+// Une présentation par langue sur YouTube, l'anglaise pour les langues qui n'ont pas la leur
+// Rien n'est chargé de là-bas avant le clic sur l'image
+const PRESENTATIONS = { fr: 'vUC0nRDaU1s', en: 'WkDRLIwXwts', es: 'GpdeGnzBXzA' }
 id('toile').querySelector('button').addEventListener('click', e => {
   const cadre = document.createElement('iframe')
-  cadre.src = 'https://www.youtube-nocookie.com/embed/vUC0nRDaU1s?autoplay=1&rel=0&hl=' + LANGUE
+  cadre.src = `https://www.youtube-nocookie.com/embed/${PRESENTATIONS[LANGUE] || PRESENTATIONS.en}?autoplay=1&rel=0&hl=${LANGUE}`
   cadre.title = T('Présentation de Stairbop en vidéo')
   cadre.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'
   cadre.allowFullscreen = true
