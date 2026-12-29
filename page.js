@@ -234,17 +234,17 @@ id('reseaux').innerHTML = RESEAUX.map(([ressort, code, nom, lien, texte, action,
 
 // Entre deux sections, un escalier aux couleurs de la suivante, descendu une fois vers la droite, une fois vers la gauche
 const PASSAGES = [
-  ['mondes', 'arcenciel'], ['album', 'menthe'], ['vertige', 'corail'], ['jour', 'neon'], ['testeur', 'ocean'], ['videos', 'or'], ['suivre', 'flamme']
+  ['jouer', 'ocean'], ['mondes', 'arcenciel'], ['album', 'menthe'], ['vertige', 'corail'], ['jour', 'neon'], ['videos', 'or'], ['suivre', 'flamme']
 ]
 const TEINTES = {
   mondes: ['#ffc9de', '#b9e6ff', '#e6f7ff'], album: ['#b9e6ff', '#ffd9e6', '#fff1f6'], vertige: ['#ffd9e6', '#1b1238', '#6a58e0'], jour: ['#1b1238', '#ffe39a', '#ffffff'],
-  testeur: ['#ffe39a', '#ff4f9a', '#ffa3cb'], videos: ['linear-gradient(90deg, #9d8bff 25%, #4fc3ff 0 50%, #3fdcc0 0 75%, #8be36a 0)', '#4a2fb8', '#6a58e0'], suivre: ['#3a2494', '#37a9ff', '#a8dcff']
+  jouer: ['linear-gradient(90deg, #9d8bff 25%, #4fc3ff 0 50%, #3fdcc0 0 75%, #8be36a 0)', '#fff6e6', '#ffffff'], videos: ['#ffe39a', '#4a2fb8', '#6a58e0'], suivre: ['#3a2494', '#37a9ff', '#a8dcff']
 }
 const passages = PASSAGES.map(([suite, code], i) => {
   const cadre = document.createElement('div'), n = innerWidth > 1180 ? 12 : innerWidth > 860 ? 9 : 5, [avant, apres, dessus] = TEINTES[suite]
   cadre.className = i % 2 ? 'passage inverse' : 'passage'
   cadre.setAttribute('aria-hidden', 'true')
-  cadre.style.cssText = `--n:${n};--avant:${i % 2 && suite === 'videos' ? avant.replace('90deg', '-90deg') : avant};--apres:${apres};--dessus:${dessus}`
+  cadre.style.cssText = `--n:${n};--avant:${avant};--apres:${apres};--dessus:${dessus}`
   cadre.innerHTML = Array.from({ length: n }, (_, k) => `<i style="--k:${k}"></i>`).join('')
   id(suite).before(cadre)
   return { cadre, n, peau: RESSORTS.find(r => r.c === code) }
