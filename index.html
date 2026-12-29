@@ -144,6 +144,15 @@
   <div class="dans">
     <h2>Un doigt suffit</h2>
     <p class="intro">Le ressort descend tout seul, une marche par temps de musique. Une partie dure une minute environ</p>
+    <div class="essai" id="essai" hidden>
+      <canvas id="niveau" role="img" aria-label="Petit niveau de Stairbop à jouer dans la page"></canvas>
+      <div class="suivi" aria-hidden="true"><b id="essai-spires"></b><i><u id="essai-avance"></u></i><b id="essai-anneaux"></b></div>
+      <div class="volet" id="essai-carte">
+        <h3 id="essai-titre" aria-live="polite">Essaie une descente ici</h3>
+        <p id="essai-texte">Glisse à gauche ou à droite pour attraper les anneaux et éviter les scies. Il y a quarante marches</p>
+        <p class="choix"><button type="button" class="bouton" id="essai-jouer">Lancer la descente</button> <a class="bouton bleu" id="essai-suite" href="#testeur" hidden>Devenir testeur</a></p>
+      </div>
+    </div>
     <ol class="etapes">
       <li style="--i:0;--c:#4fc3ff">
         <div class="ecran"><video data-src="video/guider.mp4" poster="video/guider.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="Le ressort se pose à gauche puis à droite en suivant le doigt"></video><b>1</b></div>

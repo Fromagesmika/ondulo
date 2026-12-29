@@ -144,6 +144,15 @@
   <div class="dans">
     <h2>Basta um dedo</h2>
     <p class="intro">A mola desce sozinha, um degrau a cada batida da música. Uma partida dura mais ou menos um minuto</p>
+    <div class="essai" id="essai" hidden>
+      <canvas id="niveau" role="img" aria-label="Uma fase curta de Stairbop para jogar na página"></canvas>
+      <div class="suivi" aria-hidden="true"><b id="essai-spires"></b><i><u id="essai-avance"></u></i><b id="essai-anneaux"></b></div>
+      <div class="volet" id="essai-carte">
+        <h3 id="essai-titre" aria-live="polite">Teste uma descida aqui</h3>
+        <p id="essai-texte">Deslize para a esquerda ou para a direita para pegar os anéis e evitar as serras. São quarenta degraus</p>
+        <p class="choix"><button type="button" class="bouton" id="essai-jouer">Começar a descida</button> <a class="bouton bleu" id="essai-suite" href="#testeur" hidden>Virar testador</a></p>
+      </div>
+    </div>
     <ol class="etapes">
       <li style="--i:0;--c:#4fc3ff">
         <div class="ecran"><video data-src="video/guider.mp4" poster="video/guider.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="A mola cai à esquerda e depois à direita, seguindo o dedo"></video><b>1</b></div>

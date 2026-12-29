@@ -323,20 +323,36 @@ function verser(q, v, a, eB, B, C, f) {
 }
 
 // ---------- L'escalier de l'accueil ----------
-function escalier(cadre, toile, { peau, place, compteur }) {
+// Avec « jeu », il devient un niveau : jouer() lance la descente, et « jeu » reçoit l'état à chaque marche
+function scieVolume() {
+  const dents = (t, s) => { const r = 1 - .2 * (t * 12 % 1) * doux((s - .7) / .3); return cercle(t).map(v => v * r); };
+  return plaque(dents, [[0, .1], [.2, .1], [.24, .05], [.7, .05], [1, .02]], 144);
+}
+const LONGUEUR = 40;
+function escalier(cadre, toile, { peau, place, compteur, jeu }) {
   const m = new Moteur(toile, { carte: 1536, rayon: 6.5 });
   m.volume('marche', marcheVolume(), [.25, .45, .2]); m.volume('anneau', tour(forme(), arc(14, 0, TAU, .1, .6), 48), [.8, .6, .35]);
   m.volume('grain', boite(forme(), [.17, .17, .03], .012, 1), [.3, .5, .2]); for (let g = 0; g < 3; g++) m.volume('nuage' + g, nuageVolume(g), [0, .4, .35]);
+  if (jeu) m.volume('scie', scieVolume(), [.9, .7, .4]);
   m.peindre(peau);
-  const H = .62, P = 1.35, VOIE = 1.35, TEMPO = 1.12, A = lin(MONDE.a), B = lin(MONDE.b), BLANC = lin('#FFFFFF');
+  const H = .62, P = 1.35, VOIE = 1.35, TEMPO = 1.12, A = lin(MONDE.a), B = lin(MONDE.b), BLANC = lin('#FFFFFF'), OR = lin('#FFC62E'), ACIER = lin('#C3CCE4'), ROUGE = lin('#FF5A5F');
+  const J = { actif: false, debut: 0, graine: 0, anneaux: 0, touche: 0 };
   const marches = new Map();
   const cap = k => .4 * Math.sin(k * .2) + .22 * Math.sin(k * .083 + 1);
   function marche(k) {
     let s = marches.get(k); if (s) return s;
     const d = c => [Math.sin(c), 0, -Math.cos(c)], a = cap(k); let p = [0, 0, 0];
     if (marches.has(k - 1)) { const q = marches.get(k - 1); p = add(add(q.p, q.d, P), HAUT, -H); } else if (marches.has(k + 1)) { const q = marches.get(k + 1); p = add(add(q.p, d(a), -P), HAUT, H); }
-    s = { k, p, d: d(a), L: [Math.cos(a), 0, Math.sin(a)], dy: 0, vy: 0, pris: 0, anneau: k > 2 && hasard(k) > .3 ? 1.02 * Math.sin(k * 1.07 + 2 * Math.sin(k * .31)) : null };
-    marches.set(k, s); return s;
+    s = { k, p, d: d(a), L: [Math.cos(a), 0, Math.sin(a)], dy: 0, vy: 0, pris: 0, anneau: null, scie: null };
+    garnir(s); marches.set(k, s); return s;
+  }
+  function garnir(s) {
+    const k = s.k, i = k - J.debut, h = hasard(k * 5 + J.graine), x = 1.02 * Math.sin(k * 1.07 + 2 * Math.sin(k * .31)); s.scie = null;
+    if (!J.actif) { s.anneau = k > 2 && hasard(k) > .3 ? x : null; return; }
+    // Trois marches libres au départ, puis des scies de plus en plus fréquentes, jamais deux de suite
+    const libre = i < 3 || i >= LONGUEUR, coupe = !libre && i > 5 && i % 2 === 0 && h < mele(.5, .95, i / LONGUEUR);
+    s.anneau = libre || (!coupe && h > .86) ? null : x;
+    if (coupe) { s.scie = x > 0 ? mele(-.95, -.35, h) : mele(.35, .95, h); s.anneau = i % 4 ? borne(s.scie - Math.sign(s.scie) * 1.35, -1.1, 1.1) : null; }
   }
   for (let k = 0; k < 14; k++) marche(k); for (let k = -1; k > -12; k--) marche(k);
   const e = { kA: -1, kB: 0, kC: 1, xA: 0, xB: 0, xC: 0, X: 0, but: 0, pont: false, temps: 0, angle: 0, c0: .12, cPas: 1 / (peau.t || 22), sens: 1, n: 11, nVu: 11, ec: 0, ecV: 0, pris: 0 };
@@ -347,6 +363,14 @@ function escalier(cadre, toile, { peau, place, compteur }) {
   cadre.addEventListener('pointermove', ev => { const r = toile.getBoundingClientRect(); souris.x = ev.clientX - r.left; souris.y = ev.clientY - r.top; souris.t = duree; });
   cadre.addEventListener('pointerleave', () => { souris.t = Math.min(souris.t, duree - 3.4); });
 
+  const total = () => { let n = 0; const s = {}; for (let i = 0; i < LONGUEUR; i++) { s.k = J.debut + i; garnir(s); if (s.anneau !== null) n++; } return n; };
+  function dire(fin) { jeu({ fin, spires: e.n < 2 ? 0 : e.n, anneaux: J.anneaux, total: J.total, marche: Math.max(0, Math.min(LONGUEUR, e.kC - J.debut)), longueur: LONGUEUR }); }
+  function gerbe(o, n, c) { for (let j = 0; j < n; j++) { const a = j / n * TAU + hasard(j), v = 1.6 + 2.4 * hasard(j * 3); grains.push({ p: o, v: [Math.cos(a) * v, 3 + 3 * hasard(j + 5), Math.sin(a) * v], a: a * 3, w: 5 + 8 * hasard(j), t: 0, c: c || ANNEAUX[j % 6] }); } }
+  function finir(fin) { dire(fin); J.actif = false; J.touche = 0; e.n = Math.max(e.n, 8); for (const s of marches.values()) if (s.k > e.kC) garnir(s); }
+  function jouer() {
+    J.actif = true; J.debut = e.kC + 1; J.graine = Math.floor(Math.random() * 997); J.anneaux = 0; J.touche = 0; J.total = total(); e.n = 8; souris.x = null; e.but = 0;
+    for (const s of marches.values()) if (s.k >= e.kC) garnir(s); dire();
+  }
   function poserMarche() {
     const s = marche(e.kC); e.xC = e.X; e.pont = true; e.ecV += 5; s.vy = -1.5;
     if (s.anneau !== null && !s.pris && Math.abs(e.X - s.anneau) < .68) {
@@ -354,7 +378,15 @@ function escalier(cadre, toile, { peau, place, compteur }) {
       const c = ANNEAUX[((s.k % 6) + 6) % 6], o = add(add(s.p, s.L, s.anneau), HAUT, .5);
       for (let j = 0; j < 14; j++) { const a = j / 14 * TAU + hasard(s.k + j), v = 1.6 + 1.8 * hasard(j * 3 + s.k); grains.push({ p: o, v: [Math.cos(a) * v, 3 + 2.4 * hasard(j + s.k * 5), Math.sin(a) * v], a: a * 3, w: 5 + 8 * hasard(j * 9), c: j % 3 ? c : j % 2 ? BLANC : ANNEAUX[j % 6], t: 0 }); }
       if (compteur && duree - souris.t < 4) compteur(e.pris);
+      if (J.actif) J.anneaux++;
     }
+    if (!J.actif) return;
+    if (s.scie !== null && Math.abs(e.X - s.scie) < .6) {
+      gerbe(add(add(s.p, s.L, s.scie), HAUT, .5), 18, ROUGE); s.scie = null; e.n -= 3; e.ecV += 9;
+      if (e.n < 2) return finir('perdu');
+    }
+    if (s.k - J.debut >= LONGUEUR) { gerbe(add(s.p, HAUT, 1), 48); return finir('gagne'); }
+    dire();
   }
   function echanger() {
     const v = dessinees(e.nVu), d = horizon(add(sol(e.kC, e.xC), sol(e.kB, e.xB), -1)), k = croix(d, HAUT), tourne = (x, m) => x - m * Math.floor(x / m);
@@ -372,16 +404,17 @@ function escalier(cadre, toile, { peau, place, compteur }) {
   }
   function image(dt) {
     const g = place(); m.taille(toile.clientWidth, toile.clientHeight); if (!m.l || !m.h) return;
-    duree += dt; const avant = Math.floor(e.temps); e.temps += dt * TEMPO;
+    duree += dt; const avant = Math.floor(e.temps); e.temps += dt * (J.actif ? mele(1.45, 2.1, borne((e.kC - J.debut) / LONGUEUR)) : TEMPO);
     if (Math.floor(e.temps) > avant) { if (e.pont) echanger(); poserMarche(); }
     if (e.pont && e.temps % 1 >= 1 - ELAN) echanger();
     for (let r = dt; r > 0; r -= .008) { const h = Math.min(r, .008); e.ecV += (-e.ec * 420 - e.ecV * 17) * h; e.ec = borne(e.ec + e.ecV * h, -.5, .45); }
     for (const s of marches.values()) { s.vy += (-s.dy * 190 - s.vy * 15) * dt; s.dy += s.vy * dt; }
     // Le pointeur guide le ressort, sinon il vise tout seul le prochain anneau
-    const main = souris.x !== null && duree - souris.t < 4, cible = marche(e.kC);
-    if (main && m.VP) { const p0 = m.ecran(local(cible.p)), p1 = m.ecran(local(add(cible.p, cible.L))); e.but = borne((souris.x - p0[0]) / Math.max(20, p1[0] - p0[0]), -VOIE, VOIE); }
-    else e.but = cible.anneau ?? e.but * .98;
-    e.X += (e.but - e.X) * (1 - Math.exp(-dt * (main ? 9 : 5)));
+    const main = souris.x !== null && (J.actif || duree - souris.t < 4), cible = marche(e.kC);
+    if (J.touche && m.VP) { const p0 = m.ecran(local(cible.p)), p1 = m.ecran(local(add(cible.p, cible.L))); e.but = borne(e.but + Math.sign(p1[0] - p0[0]) * J.touche * dt * 4.5, -VOIE, VOIE); }
+    else if (main && m.VP) { const p0 = m.ecran(local(cible.p)), p1 = m.ecran(local(add(cible.p, cible.L))); e.but = borne((souris.x - p0[0]) / Math.max(20, p1[0] - p0[0]), -VOIE, VOIE); }
+    else if (!J.actif) e.but = cible.anneau ?? e.but * .98;
+    e.X += (e.but - e.X) * (1 - Math.exp(-dt * (J.actif ? 13 : main ? 9 : 5)));
     if (premier) for (let j = 0; j < 1; j++) e.X = 0;
     // Caméra : elle glisse à vitesse constante pendant que le ressort avance par bonds
     const tc = e.temps - .15, k0 = Math.floor(tc), fr = tc - k0, c = vmele(marche(k0).p, marche(k0 + 1).p, fr), yaw = mele(cap(k0), cap(k0 + 1), fr) * .55;
@@ -392,7 +425,8 @@ function escalier(cadre, toile, { peau, place, compteur }) {
     // Décor. Sur grand écran, aucun nuage du côté du texte
     for (const s of marches.values()) {
       const p = local(add(s.p, [0, s.dy, 0])), arrive = doux((s.k - (e.temps + 9)) / 3); if (arrive >= 1) continue;
-      m.poser('marche', add(p, [0, -1.6 * arrive, 0]), s.L, HAUT, s.d.map(x => -x), 1, s.k & 1 ? A : B, arrive);
+      m.poser('marche', add(p, [0, -1.6 * arrive, 0]), s.L, HAUT, s.d.map(x => -x), 1, J.actif && s.k - J.debut === LONGUEUR ? OR : s.k & 1 ? A : B, arrive);
+      if (s.scie !== null) { const a = duree * 6 + s.k, c = Math.cos(a), n = Math.sin(a), ec = v => vmele(v, [0, 0, 0], arrive); m.poser('scie', local(add(add(s.p, s.L, s.scie), HAUT, .4)), ec(add(s.L.map(v => v * c), HAUT, n)), ec(add(s.L.map(v => -v * n), HAUT, c)), ec(s.d), .56, ACIER, arrive); }
       if (s.anneau !== null) {
         const t = s.pris ? (duree - s.pris) / .38 : 0; if (t < 1) { const [x, y, z] = inclinaison(.55 * Math.sin(duree * 1.7 + s.k), .5 * Math.cos(duree * 1.3 + s.k) - .5), o = local(add(add(s.p, s.L, s.anneau), HAUT, .42 + .07 * Math.sin(duree * 2.4 + s.k) + t * .9)); m.poser('anneau', o, x, y, z, (1 + .5 * t) * (1 - t * t), ANNEAUX[((s.k % 6) + 6) % 6], arrive); }
       }
@@ -406,8 +440,15 @@ function escalier(cadre, toile, { peau, place, compteur }) {
     if (premier) { premier = false; cadre.classList.add('vivant'); }
   }
   toile.addEventListener('webglcontextlost', () => cadre.classList.remove('vivant'));
+  if (jeu) {
+    const viser = ev => { const r = toile.getBoundingClientRect(); souris.x = ev.clientX - r.left; souris.y = ev.clientY - r.top; souris.t = duree; J.touche = 0; };
+    cadre.addEventListener('pointerdown', viser); cadre.addEventListener('pointermove', viser);
+    const TOUCHES = { ArrowLeft: -1, ArrowRight: 1 };
+    addEventListener('keydown', ev => { if (J.actif && TOUCHES[ev.key]) { ev.preventDefault(); souris.x = null; J.touche = TOUCHES[ev.key]; } });
+    addEventListener('keyup', ev => { if (TOUCHES[ev.key] === J.touche) J.touche = 0; });
+  }
   boucle(cadre, image);
-  return { image, etat: e };
+  return { image, etat: e, jouer, partie: J, marche };
 }
 
 // ---------- Le ressort choisi dans l'album ----------

@@ -260,6 +260,7 @@ const clips = new IntersectionObserver(l => l.forEach(({ target: v, isIntersecti
 }), { threshold: .25 })
 document.querySelectorAll('video[data-src]').forEach(v => clips.observe(v))
 
+let niveau = null
 if (!calme) {
   const essayer = f => { try { return f() } catch (e) { console.warn('3D indisponible :', e.message); return null } }
   const toile = id('descente'), indice = id('indice')
@@ -278,6 +279,35 @@ if (!calme) {
     vitrine = essayer(() => Ondulo3D.vitrine(vue, id('vitrine'), RESSORTS[pris]))
   }, { rootMargin: '500px' })
   veille.observe(vue)
+
+  // Le petit niveau : créé à l'approche, il se joue sans rien installer
+  const essai = id('essai'), scene = id('niveau')
+  essai.hidden = false
+  const approche = new IntersectionObserver(l => {
+    if (!l.some(e => e.isIntersecting)) return
+    approche.disconnect()
+    niveau = essayer(() => Ondulo3D.escalier(essai, scene, {
+      peau: RESSORTS[0],
+      place() {
+        const l = scene.clientWidth, h = scene.clientHeight
+        return { px: min(l * .2, h * .125), cx: l * .5, cy: h * .42 }
+      },
+      jeu({ fin, spires, anneaux, total, marche, longueur }) {
+        id('essai-spires').textContent = T('{0} spires', spires)
+        id('essai-anneaux').textContent = `${anneaux} / ${total}`
+        id('essai-avance').style.width = `${marche / longueur * 100}%`
+        if (!fin) return
+        essai.classList.remove('joue')
+        id('essai-titre').textContent = fin === 'gagne' ? T('Tu es en bas') : T('Le ressort est trop court')
+        id('essai-texte').textContent = fin === 'gagne' ? T('{0} anneaux sur {1}. Le jeu complet a 200 niveaux, avec la musique', anneaux, total) : T('Les scies t\'ont arrêté à la marche {0} sur {1}', marche, longueur)
+        id('essai-jouer').textContent = T('Rejouer')
+        id('essai-suite').hidden = false
+      }
+    }))
+    if (!niveau) essai.hidden = true
+  }, { rootMargin: '500px' })
+  approche.observe(essai)
+  id('essai-jouer').addEventListener('click', () => { if (niveau) { essai.classList.add('joue'); id('essai-jouer').blur(); niveau.jouer() } })
 
   const poser = (cadre, peau, mesure) => {
     const t = document.createElement('canvas')

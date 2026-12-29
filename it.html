@@ -144,6 +144,15 @@
   <div class="dans">
     <h2>Basta un dito</h2>
     <p class="intro">La molla scende da sola, un gradino a ogni battito della musica. Una partita dura circa un minuto</p>
+    <div class="essai" id="essai" hidden>
+      <canvas id="niveau" role="img" aria-label="Un breve livello di Stairbop da giocare nella pagina"></canvas>
+      <div class="suivi" aria-hidden="true"><b id="essai-spires"></b><i><u id="essai-avance"></u></i><b id="essai-anneaux"></b></div>
+      <div class="volet" id="essai-carte">
+        <h3 id="essai-titre" aria-live="polite">Prova una discesa qui</h3>
+        <p id="essai-texte">Scorri a sinistra o a destra per prendere gli anelli ed evitare le seghe. Ci sono quaranta gradini</p>
+        <p class="choix"><button type="button" class="bouton" id="essai-jouer">Inizia la discesa</button> <a class="bouton bleu" id="essai-suite" href="#testeur" hidden>Diventa tester</a></p>
+      </div>
+    </div>
     <ol class="etapes">
       <li style="--i:0;--c:#4fc3ff">
         <div class="ecran"><video data-src="video/guider.mp4" poster="video/guider.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="La molla cade a sinistra e poi a destra seguendo il dito"></video><b>1</b></div>

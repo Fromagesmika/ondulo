@@ -119,6 +119,19 @@ button { cursor: pointer; border: 0; background: none }
 
 /* Comment on joue */
 #jouer { background: linear-gradient(var(--creme), #ffeaf0 38%, #ffc9de) }
+.essai { position: relative; height: min(calc(640 * var(--u)), 78svh); margin-top: calc(40 * var(--u)); border: calc(9 * var(--u)) solid #fff; border-radius: calc(36 * var(--u)); overflow: hidden; background: #7fc5f5; box-shadow: 0 calc(14 * var(--u)) calc(34 * var(--u)) rgba(120, 40, 90, .2) }
+.essai[hidden], .essai [hidden] { display: none }
+.essai canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y }
+.essai.joue canvas { touch-action: none; cursor: ew-resize }
+.essai .suivi { position: absolute; inset: calc(18 * var(--u)) calc(18 * var(--u)) auto; display: flex; align-items: center; gap: calc(14 * var(--u)); opacity: 0; transition: opacity .3s; pointer-events: none }
+.essai.joue .suivi { opacity: 1 }
+.essai .suivi b { padding: calc(6 * var(--u)) calc(14 * var(--u)); border-radius: calc(999 * var(--u)); background: #fff; color: #1d1240; white-space: nowrap; font-variant-numeric: tabular-nums }
+.essai .suivi i { flex: 1; height: calc(14 * var(--u)); border-radius: calc(999 * var(--u)); background: rgba(255, 255, 255, .55); overflow: hidden }
+.essai .suivi u { display: block; width: 0; height: 100%; border-radius: inherit; background: #ffc62e; transition: width .3s }
+.essai .volet { position: absolute; left: 50%; bottom: calc(26 * var(--u)); translate: -50% 0; width: min(calc(560 * var(--u)), 100% - calc(32 * var(--u))); padding: calc(22 * var(--u)) calc(26 * var(--u)); border-radius: calc(28 * var(--u)); background: rgba(255, 255, 255, .94); text-align: center }
+.essai.joue .volet { display: none }
+.essai .volet p { margin: calc(6 * var(--u)) auto 0 }
+.essai .volet .choix { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(12 * var(--u)); margin-top: calc(16 * var(--u)) }
 .etapes { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(26 * var(--u)); margin-top: calc(52 * var(--u)); padding-bottom: calc(132 * var(--u)) }
 .etapes li { position: relative; top: calc(var(--i) * calc(44 * var(--u))); perspective: calc(900 * var(--u)) }
 .etapes .ecran { position: relative; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); border-radius: calc(32 * var(--u)); background: var(--c); padding: calc(9 * var(--u)); box-shadow: 0 calc(14 * var(--u)) 0 color-mix(in srgb, var(--c), #2b1a55 30%), 0 calc(34 * var(--u)) calc(40 * var(--u)) rgba(59, 42, 102, .28) }

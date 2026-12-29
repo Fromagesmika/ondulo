@@ -144,6 +144,15 @@
   <div class="dans">
     <h2>Basta con un dedo</h2>
     <p class="intro">El muelle baja solo, un escalón por cada tiempo de la música. Una partida dura más o menos un minuto</p>
+    <div class="essai" id="essai" hidden>
+      <canvas id="niveau" role="img" aria-label="Un nivel corto de Stairbop para jugar en la página"></canvas>
+      <div class="suivi" aria-hidden="true"><b id="essai-spires"></b><i><u id="essai-avance"></u></i><b id="essai-anneaux"></b></div>
+      <div class="volet" id="essai-carte">
+        <h3 id="essai-titre" aria-live="polite">Prueba una bajada aquí</h3>
+        <p id="essai-texte">Desliza a la izquierda o a la derecha para atrapar los aros y evitar las sierras. Hay cuarenta escalones</p>
+        <p class="choix"><button type="button" class="bouton" id="essai-jouer">Empezar la bajada</button> <a class="bouton bleu" id="essai-suite" href="#testeur" hidden>Ser tester</a></p>
+      </div>
+    </div>
     <ol class="etapes">
       <li style="--i:0;--c:#4fc3ff">
         <div class="ecran"><video data-src="video/guider.mp4" poster="video/guider.jpg" width="432" height="768" muted loop playsinline preload="none" aria-label="El muelle cae a la izquierda y luego a la derecha siguiendo el dedo"></video><b>1</b></div>
