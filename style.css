@@ -31,7 +31,7 @@ button { cursor: pointer; border: 0; background: none }
 .gain img { width: calc(26 * var(--u)); height: calc(26 * var(--u)); object-fit: contain }
 
 /* Le menu flotte, se range quand on descend et revient quand on remonte */
-.menu { position: fixed; z-index: 20; top: calc(14 * var(--u)); left: 50%; width: min(calc(1240 * var(--u)), 94vw); translate: -50% 0; transition: translate .4s cubic-bezier(.3, 1.3, .5, 1); font-size: calc(17 * var(--u)) }
+.menu { position: fixed; z-index: 20; top: calc(8 * var(--u)); left: 50%; width: min(calc(1600 * var(--u)), 94vw); translate: -50% 0; transition: translate .4s cubic-bezier(.3, 1.3, .5, 1); font-size: calc(17 * var(--u)) }
 .menu.range:not(:focus-within, .ouvert) { translate: -50% calc(-130 * var(--u)) }
 .menu .barre { display: flex; align-items: center; gap: calc(4 * var(--u)); padding: calc(7 * var(--u)) calc(8 * var(--u)) calc(7 * var(--u)) calc(20 * var(--u)); border-radius: calc(26 * var(--u)); background: var(--blanc); box-shadow: 0 calc(7 * var(--u)) 0 #d9c9f4, 0 calc(18 * var(--u)) calc(34 * var(--u)) rgba(43, 26, 85, .22) }
 .menu .logo { margin-right: auto; flex: none }
@@ -52,9 +52,9 @@ button { cursor: pointer; border: 0; background: none }
 .accueil { position: relative; isolation: isolate; overflow: clip; min-height: 100svh; display: grid; background: #3fa6ff url(img/accueil.webp) 100% 60%/cover; --pente: clamp(calc(14 * var(--u)), 2.4svh, calc(24 * var(--u))); --bas: calc(78 * var(--u)) }
 .accueil canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; touch-action: pan-y; z-index: -1 }
 .accueil.vivant canvas { opacity: 1 }
-.accueil .dans { width: 90vw; align-self: center; padding: calc(104 * var(--u)) 0 calc(var(--bas) + 6 * var(--pente) + calc(28 * var(--u))); pointer-events: none }
+.accueil .dans { width: 90vw; max-width: calc(1600 * var(--u)); align-self: center; padding: calc(88 * var(--u)) 0 calc(var(--bas) + 6 * var(--pente) + calc(28 * var(--u))); pointer-events: none }
 .accueil .dans a { pointer-events: auto }
-.accueil .mot { width: min(calc(600 * var(--u)), 47vw) }
+.accueil .mot { width: min(calc(660 * var(--u)), 47vw) }
 .pastille { display: inline-flex; align-items: center; gap: calc(10 * var(--u)); padding: calc(8 * var(--u)) calc(16 * var(--u)) calc(8 * var(--u)) calc(10 * var(--u)); border-radius: calc(999 * var(--u)); background: var(--blanc); font: 600 calc(17 * var(--u))/1.2 Fredoka, sans-serif; box-shadow: 0 calc(4 * var(--u)) 0 rgba(43, 26, 85, .16) }
 .pastille img { width: calc(28 * var(--u)); height: calc(28 * var(--u)); border-radius: calc(8 * var(--u)) }
 .accueil h1 { margin: calc(18 * var(--u)) 0 0 calc(-10 * var(--u)); width: 104% }
@@ -67,7 +67,7 @@ button { cursor: pointer; border: 0; background: none }
 /* Les marches crème ferment l'accueil et portent les trois chiffres du jeu */
 .perron { position: absolute; inset: auto 0 -1px 0; display: grid; grid-template-columns: repeat(7, 1fr); align-items: end; pointer-events: none }
 .perron li { height: calc(var(--bas) + (6 - var(--k)) * var(--pente)); padding: calc(24 * var(--u)) calc(6 * var(--u)) 0 calc(22 * var(--u)); background: linear-gradient(#fff calc(14 * var(--u)), #ecd8b6 calc(14 * var(--u)) calc(17 * var(--u)), var(--creme) calc(17 * var(--u))); font: 600 calc(18 * var(--u))/1.1 Fredoka, sans-serif; animation: monte .9s calc(var(--k) * 70ms) var(--rebond) backwards }
-.perron li:first-child { padding-left: max(5vw, calc((100vw - calc(1240 * var(--u))) / 2)) }
+.perron li:first-child { padding-left: max(5vw, calc((100vw - calc(1600 * var(--u))) / 2)) }
 .perron b { font-size: clamp(calc(30 * var(--u)), 3vw, calc(46 * var(--u))); font-weight: 700; line-height: 1; color: var(--bouton); margin-right: calc(6 * var(--u)) }
 @keyframes monte { from { transform: translateY(110%) } }
 

@@ -214,7 +214,8 @@ const clips = new IntersectionObserver(l => l.forEach(({ target: v, isIntersecti
   if (!isIntersecting) return v.pause()
   if (!v.getAttribute('src')) v.src = v.dataset.src
   if (calme) v.controls = true
-  else v.play().catch(() => { v.controls = true })
+  // un défilement rapide interrompt la lecture (AbortError) : les commandes ne servent que si le navigateur la refuse
+  else v.play().catch(e => { if (e.name === 'NotAllowedError') v.controls = true })
 }), { threshold: .25 })
 document.querySelectorAll('video[data-src]').forEach(v => clips.observe(v))
 
