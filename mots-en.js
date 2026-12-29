@@ -133,5 +133,11 @@ globalThis.MOTS = {
 "Des parties en vidéo courte": "Short clips of the game",
 "Voir le compte": "See the account",
 "{0} anneaux attrapés": "{0} rings caught",
-"1 anneau attrapé": "1 ring caught"
+"1 anneau attrapé": "1 ring caught",
+"{0} spires": "{0} coils",
+"Tu es en bas": "You made it down",
+"Le ressort est trop court": "The spring is too short",
+"{0} anneaux sur {1}. Le jeu complet a 200 niveaux, avec la musique": "{0} rings out of {1}. The full game has 200 levels, with music",
+"Les scies t'ont arrêté à la marche {0} sur {1}": "The saws stopped you on step {0} of {1}",
+"Rejouer": "Play again"
 }

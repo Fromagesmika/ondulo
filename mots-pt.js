@@ -133,5 +133,11 @@ globalThis.MOTS = {
 "Des parties en vidéo courte": "Partidas em vídeos curtos",
 "Voir le compte": "Ver a conta",
 "{0} anneaux attrapés": "{0} anéis pegos",
-"1 anneau attrapé": "1 anel pego"
+"1 anneau attrapé": "1 anel pego",
+"{0} spires": "{0} espiras",
+"Tu es en bas": "Você chegou lá embaixo",
+"Le ressort est trop court": "A mola ficou curta demais",
+"{0} anneaux sur {1}. Le jeu complet a 200 niveaux, avec la musique": "{0} anéis de {1}. O jogo completo tem 200 fases, com música",
+"Les scies t'ont arrêté à la marche {0} sur {1}": "As serras pararam você no degrau {0} de {1}",
+"Rejouer": "Jogar de novo"
 }

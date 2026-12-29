@@ -133,5 +133,11 @@ globalThis.MOTS = {
 "Des parties en vidéo courte": "Kurze Videos aus dem Spiel",
 "Voir le compte": "Zum Konto",
 "{0} anneaux attrapés": "{0} Ringe gefangen",
-"1 anneau attrapé": "1 Ring gefangen"
+"1 anneau attrapé": "1 Ring gefangen",
+"{0} spires": "{0} Windungen",
+"Tu es en bas": "Du bist unten",
+"Le ressort est trop court": "Die Feder ist zu kurz",
+"{0} anneaux sur {1}. Le jeu complet a 200 niveaux, avec la musique": "{0} von {1} Ringen. Das ganze Spiel hat 200 Level, mit Musik",
+"Les scies t'ont arrêté à la marche {0} sur {1}": "Die Sägen haben dich auf Stufe {0} von {1} gestoppt",
+"Rejouer": "Nochmal spielen"
 }
