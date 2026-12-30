@@ -191,6 +191,7 @@ class Moteur {
     const gl = this.gl = toile.getContext('webgl2', { alpha, antialias: true, powerPreference: 'low-power' });
     if (!gl) throw new Error('WebGL2 absent');
     Object.assign(this, { toile, alpha, carte, rayon });
+    this.para = gl.getExtension('KHR_parallel_shader_compile');
     this.fil = this.programme(S_FIL); this.plast = this.programme(S_PLAST); this.ciel = alpha ? null : this.programme(S_CIEL);
     this.filO = this.programme([S_FIL[0], VIDE]); this.plastO = this.programme([S_PLAST[0], VIDE]);
     this.vide = gl.createVertexArray(); this.volumes = {}; this.maille();
@@ -200,14 +201,26 @@ class Moteur {
     this.fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, t, 0); gl.drawBuffers([gl.NONE]);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.enable(gl.DEPTH_TEST);
-    this.degrade = gl.createTexture(); this.monde();
+    this.degrade = gl.createTexture();
   }
   programme(src) {
     const gl = this.gl, p = gl.createProgram();
-    src.forEach((s, i) => { const o = gl.createShader(i ? gl.FRAGMENT_SHADER : gl.VERTEX_SHADER); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); });
-    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
-    const u = {}; for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) - 1; i >= 0; i--) { const n = gl.getActiveUniform(p, i).name; u[n.replace('[0]', '')] = gl.getUniformLocation(p, n); }
-    return { p, u };
+    src.forEach((s, i) => { const o = gl.createShader(i ? gl.FRAGMENT_SHADER : gl.VERTEX_SHADER); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(p, o); });
+    gl.linkProgram(p); return { p, u: {} };
+  }
+  // La carte graphique compile en parallèle : la page ne l'attend pas, la scène commence quand tout est prêt
+  pret() {
+    if (this.ok || this.perdu) return !!this.ok;
+    const gl = this.gl, tous = [this.fil, this.plast, this.ciel, this.filO, this.plastO].filter(Boolean);
+    if (this.para && !tous.every(q => gl.getProgramParameter(q.p, this.para.COMPLETION_STATUS_KHR))) return false;
+    for (const { p, u } of tous) {
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+        this.perdu = true; console.warn('3D indisponible :', gl.getProgramInfoLog(p) || gl.getAttachedShaders(p)?.map(s => gl.getShaderInfoLog(s)).join());
+        this.toile.dispatchEvent(new Event('webglcontextlost')); return false;
+      }
+      for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) - 1; i >= 0; i--) { const n = gl.getActiveUniform(p, i).name; u[n.replace('[0]', '')] = gl.getUniformLocation(p, n); }
+    }
+    this.monde(); return this.ok = true;
   }
   maille() {
     const gl = this.gl, n = SPIRES * SEG + 1, v = new Float32Array(n * COTE * 3), t = new Uint16Array((n - 1) * COTE * 6), arrondi = x => Math.sign(x) * Math.abs(x) ** .6;
@@ -224,10 +237,14 @@ class Moteur {
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(f.i), gl.STATIC_DRAW);
     gl.bindBuffer(gl.ARRAY_BUFFER, inst); gl.bufferData(gl.ARRAY_BUFFER, 64 * 80, gl.DYNAMIC_DRAW);
     for (let a = 3; a < 7; a++) { gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 4, gl.FLOAT, false, 64, (a - 3) * 16); gl.vertexAttribDivisor(a, 1); }
-    gl.bindVertexArray(null); this.volumes[nom] = { vao, inst, mat, n: f.i.length, d: [] };
+    gl.bindVertexArray(null); this.volumes[nom] = { vao, inst, mat, n: f.i.length, t: new Float32Array(256), k: 0 };
   }
   // Une copie d'un volume : position, trois axes, échelle, couleur linéaire, fondu
-  poser(nom, p, x, y, z, e, c, fondu = 0) { this.volumes[nom].d.push(x[0] * e, y[0] * e, z[0] * e, p[0], x[1] * e, y[1] * e, z[1] * e, p[1], x[2] * e, y[2] * e, z[2] * e, p[2], c[0], c[1], c[2], fondu); }
+  poser(nom, p, x, y, z, e, c, fondu = 0) {
+    const o = this.volumes[nom]; if (o.k + 16 > o.t.length) { const g = new Float32Array(o.t.length * 2); g.set(o.t); o.t = g; }
+    const t = o.t; let k = o.k; for (let i = 0; i < 3; i++) { t[k++] = x[i] * e; t[k++] = y[i] * e; t[k++] = z[i] * e; t[k++] = p[i]; }
+    t[k++] = c[0]; t[k++] = c[1]; t[k++] = c[2]; t[k++] = fondu; o.k = k;
+  }
   peindre(peau) {
     const gl = this.gl; gl.bindTexture(gl.TEXTURE_2D, this.degrade);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, 256, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, degrade(peau));
@@ -244,7 +261,7 @@ class Moteur {
     }
   }
   taille(l, h, max = 2) {
-    const petit = l * h < 5e5, d = Math.min(Math.max(petit ? 1.75 : 1, Math.min(max, devicePixelRatio || 1)), Math.sqrt(3e6 / Math.max(1, l * h))) * (petit ? Math.max(finesse, .85) : finesse), a = Math.round(l * d), b = Math.round(h * d);
+    const petit = l * h < 5e5, d = Math.min(Math.max(petit ? 1.75 : 1, Math.min(max, devicePixelRatio || 1)), Math.sqrt(2.2e6 / Math.max(1, l * h))) * (petit ? Math.max(finesse, .85) : finesse), a = Math.round(l * d), b = Math.round(h * d);
     if (this.toile.width !== a || this.toile.height !== b) { this.toile.width = a; this.toile.height = b; }
     this.l = l; this.h = h;
   }
@@ -258,7 +275,7 @@ class Moteur {
     const lf = LUM.map(a => -a), lr = norme(croix(HAUT, lf)), lu = croix(lf, lr), k = 1 / this.rayon, c = ombreCentre || cible;
     const LO = [[...lr.map(a => a * k), -dot(lr, c) * k], [...lu.map(a => a * k), -dot(lu, c) * k], [...lf.map(a => a * .05), -dot(lf, c) * .05], [0, 0, 0, 1]];
     const LV = colonnes(LO), LB = colonnes(LO.map((l, i) => i < 3 ? l.map((a, j) => a * .5 + (j === 3 ? .5 : 0)) : l));
-    for (const o of Object.values(this.volumes)) { o.c = o.d.length / 16; if (o.c) { gl.bindBuffer(gl.ARRAY_BUFFER, o.inst); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(o.d), gl.DYNAMIC_DRAW); } o.d.length = 0; }
+    for (const o of Object.values(this.volumes)) { o.c = o.k / 16; if (o.c) { gl.bindBuffer(gl.ARRAY_BUFFER, o.inst); gl.bufferData(gl.ARRAY_BUFFER, o.t, gl.DYNAMIC_DRAW, 0, o.k); } o.k = 0; }
     // Carte d'ombre
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, null);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb); gl.viewport(0, 0, this.carte, this.carte); gl.clear(gl.DEPTH_BUFFER_BIT); this.passe(this.plastO, this.filO, LV, pose, v);
@@ -286,13 +303,19 @@ class Moteur {
 }
 const colonnes = l => new Float32Array([0, 1, 2, 3].flatMap(j => l.map(r => r[j])));
 
-// Sur un appareil trop lent, la résolution baisse par paliers jusqu'à la moitié
-let finesse = 1, moyenne = 16, mesures = 0;
+// Sur un appareil trop lent, la moitié des pixels. Si la cadence ne monte pas, la lenteur vient d'ailleurs et la netteté revient
+let finesse = 1, moyenne = 16, mesures = 0, avantEssai = 0, bloque = 0, remonter = true;
 function surveiller(ms) {
   if (ms > 150) return;
-  moyenne += (ms - moyenne) * .05;
-  if (++mesures > 50 && moyenne > 26 && finesse > .7) { finesse = Math.max(.7, finesse * .85); mesures = 0; }
-  if (mesures > 240 && moyenne < 18 && finesse < 1) { finesse = Math.min(1, finesse / .85); mesures = 0; }
+  moyenne += (ms - moyenne) * .05; mesures++;
+  if (avantEssai) {
+    if (mesures < 60) return;
+    if (moyenne > avantEssai * .92) { finesse = 1; bloque = 1500; }
+    avantEssai = mesures = 0;
+  }
+  if (bloque > 0) { bloque--; return; }
+  if (mesures > 50 && moyenne > 26 && finesse > .7) { if (finesse < 1) remonter = false; avantEssai = moyenne; finesse = .7; mesures = 0; }
+  if (remonter && mesures > 240 && moyenne < 18 && finesse < 1) { finesse = Math.min(1, finesse / .85); mesures = 0; }
 }
 // Boucle qui ne tourne que lorsque l'élément est à l'écran
 function boucle(cadre, image) {
@@ -324,18 +347,31 @@ function verser(q, v, a, eB, B, C, f) {
 
 // ---------- L'escalier de l'accueil ----------
 // Avec « jeu », il devient un niveau : jouer() lance la descente, et « jeu » reçoit l'état à chaque marche
-function scieVolume() {
-  const dents = (t, s) => { const r = 1 - .2 * (t * 12 % 1) * doux((s - .7) / .3); return cercle(t).map(v => v * r); };
-  return plaque(dents, [[0, .1], [.2, .1], [.24, .05], [.7, .05], [1, .02]], 144);
+// La scie du jeu : lame à facettes de Formes.Lame, moyeu rouge des deux côtés, fente sombre dans la marche
+function lameVolume(r = .58, dents = 12, ep = .09) {
+  const f = forme(), r1 = r * .78, pas = TAU / dents, P = (l, a, z) => [Math.cos(a) * l, Math.sin(a) * l, z];
+  const face = (a, b, c, n, t) => { for (const p of [a, b, c]) f.i.push(sommet(f, p, n, t)); };
+  for (const s of [1, -1]) for (let i = 0; i < dents; i++) {
+    const a0 = i * pas, a1 = a0 + pas, z = ep * .5 * s, A = P(r1, a0, z), B = P(r1, a1, z), pointe = P(r, a0 + pas * .85, 0);
+    face([0, 0, z], A, B, [0, 0, s], .84); face(A, B, pointe, norme(add([0, 0, s], P(1, a0 + pas / 2, 0), .5)), 1.26);
+    if (s > 0) { face(A, P(r1, a0, -z), pointe, P(1, a0 - .6, 0), 1.26); face(B, P(r1, a1, -z), pointe, P(1, a1 + .9, 0), 1.26); }
+  }
+  return f;
+}
+function moyeuVolume() {
+  const f = forme(), profil = [[.2, -.09, 1, 0], [.2, .06, 1, 0], [.2, .06, .6, .8], [.16, .09, .6, .8], [.16, .09, 0, 1], [0, .09, 0, 1]];
+  tour(f, profil, 20, [0, 0, 0], 1.15); const n = f.v.length; tour(f, profil, 20, [0, 0, 0], 1.15);
+  for (let k = 0; k < f.v.length; k += 8) { const s = k < n ? 1 : -1; for (const j of [k, k + 3]) { const y = f.v[j + 1]; f.v[j + 1] = f.v[j + 2]; f.v[j + 2] = y * s; } }
+  return f;
 }
 const LONGUEUR = 40;
-function escalier(cadre, toile, { peau, place, compteur, jeu }) {
-  const m = new Moteur(toile, { carte: 1536, rayon: 6.5 });
+function escalier(cadre, toile, { peau, place, compteur, jeu, son }) {
+  const m = new Moteur(toile, { carte: innerWidth < 700 ? 1024 : 1536, rayon: 6.5 });
   m.volume('marche', marcheVolume(), [.25, .45, .2]); m.volume('anneau', tour(forme(), arc(14, 0, TAU, .1, .6), 48), [.8, .6, .35]);
   m.volume('grain', boite(forme(), [.17, .17, .03], .012, 1), [.3, .5, .2]); for (let g = 0; g < 3; g++) m.volume('nuage' + g, nuageVolume(g), [0, .4, .35]);
-  if (jeu) m.volume('scie', scieVolume(), [.9, .7, .4]);
+  if (jeu) { m.volume('scie', lameVolume(), [.8, .7, .3]); m.volume('nmoyeu', moyeuVolume(), [.7, .6, .3]); m.volume('nfente', boite(forme(), [1.25, .03, .2], .014, 2), [.1, .3, 0]); }
   m.peindre(peau);
-  const H = .62, P = 1.35, VOIE = 1.35, TEMPO = 1.12, A = lin(MONDE.a), B = lin(MONDE.b), BLANC = lin('#FFFFFF'), OR = lin('#FFC62E'), ACIER = lin('#C3CCE4'), ROUGE = lin('#FF5A5F');
+  const H = .62, P = 1.35, VOIE = 1.35, TEMPO = 1.12, A = lin(MONDE.a), B = lin(MONDE.b), BLANC = lin('#FFFFFF'), OR = lin('#FFC62E'), ACIER = lin('#D3DBEC'), ROUGE = lin('#FF3B4E'), FENTE = lin('#4A3F66');
   const J = { actif: false, debut: 0, graine: 0, anneaux: 0, touche: 0 };
   const marches = new Map();
   const cap = k => .4 * Math.sin(k * .2) + .22 * Math.sin(k * .083 + 1);
@@ -343,11 +379,11 @@ function escalier(cadre, toile, { peau, place, compteur, jeu }) {
     let s = marches.get(k); if (s) return s;
     const d = c => [Math.sin(c), 0, -Math.cos(c)], a = cap(k); let p = [0, 0, 0];
     if (marches.has(k - 1)) { const q = marches.get(k - 1); p = add(add(q.p, q.d, P), HAUT, -H); } else if (marches.has(k + 1)) { const q = marches.get(k + 1); p = add(add(q.p, d(a), -P), HAUT, H); }
-    s = { k, p, d: d(a), L: [Math.cos(a), 0, Math.sin(a)], dy: 0, vy: 0, pris: 0, anneau: null, scie: null };
+    s = { k, p, d: d(a), L: [Math.cos(a), 0, Math.sin(a)], dy: 0, vy: 0, pris: 0, anneau: null, scie: null, casse: null };
     garnir(s); marches.set(k, s); return s;
   }
   function garnir(s) {
-    const k = s.k, i = k - J.debut, h = hasard(k * 5 + J.graine), x = 1.02 * Math.sin(k * 1.07 + 2 * Math.sin(k * .31)); s.scie = null;
+    const k = s.k, i = k - J.debut, h = hasard(k * 5 + J.graine), x = 1.02 * Math.sin(k * 1.07 + 2 * Math.sin(k * .31)); s.scie = s.casse = null;
     if (!J.actif) { s.anneau = k > 2 && hasard(k) > .3 ? x : null; return; }
     // Trois marches libres au départ, puis des scies de plus en plus fréquentes, jamais deux de suite
     const libre = i < 3 || i >= LONGUEUR, coupe = !libre && i > 5 && i % 2 === 0 && h < mele(.5, .95, i / LONGUEUR);
@@ -366,23 +402,25 @@ function escalier(cadre, toile, { peau, place, compteur, jeu }) {
   const total = () => { let n = 0; const s = {}; for (let i = 0; i < LONGUEUR; i++) { s.k = J.debut + i; garnir(s); if (s.anneau !== null) n++; } return n; };
   function dire(fin) { jeu({ fin, spires: e.n < 2 ? 0 : e.n, anneaux: J.anneaux, total: J.total, marche: Math.max(0, Math.min(LONGUEUR, e.kC - J.debut)), longueur: LONGUEUR }); }
   function gerbe(o, n, c) { for (let j = 0; j < n; j++) { const a = j / n * TAU + hasard(j), v = 1.6 + 2.4 * hasard(j * 3); grains.push({ p: o, v: [Math.cos(a) * v, 3 + 3 * hasard(j + 5), Math.sin(a) * v], a: a * 3, w: 5 + 8 * hasard(j), t: 0, c: c || ANNEAUX[j % 6] }); } }
-  function finir(fin) { dire(fin); J.actif = false; J.touche = 0; e.n = Math.max(e.n, 8); for (const s of marches.values()) if (s.k > e.kC) garnir(s); }
+  const allure = () => mele(.85, 1, borne((e.kC - J.debut) / LONGUEUR));
+  function finir(fin) { dire(fin); if (son) son.fin(fin === 'gagne'); J.actif = false; J.touche = 0; e.n = Math.max(e.n, 8); for (const s of marches.values()) if (s.k > e.kC) garnir(s); }
   function jouer() {
     J.actif = true; J.debut = e.kC + 1; J.graine = Math.floor(Math.random() * 997); J.anneaux = 0; J.touche = 0; J.total = total(); e.n = 8; souris.x = null; e.but = 0;
-    for (const s of marches.values()) if (s.k >= e.kC) garnir(s); dire();
+    for (const s of marches.values()) if (s.k >= e.kC) garnir(s); dire(); if (son) son.debut(e.temps);
   }
   function poserMarche() {
+    if (J.actif && son) son.marche(e.temps, allure());
     const s = marche(e.kC); e.xC = e.X; e.pont = true; e.ecV += 5; s.vy = -1.5;
     if (s.anneau !== null && !s.pris && Math.abs(e.X - s.anneau) < .68) {
       s.pris = duree; e.n = Math.min(20, e.n + 1); e.pris++; e.ecV -= 7;
       const c = ANNEAUX[((s.k % 6) + 6) % 6], o = add(add(s.p, s.L, s.anneau), HAUT, .5);
       for (let j = 0; j < 14; j++) { const a = j / 14 * TAU + hasard(s.k + j), v = 1.6 + 1.8 * hasard(j * 3 + s.k); grains.push({ p: o, v: [Math.cos(a) * v, 3 + 2.4 * hasard(j + s.k * 5), Math.sin(a) * v], a: a * 3, w: 5 + 8 * hasard(j * 9), c: j % 3 ? c : j % 2 ? BLANC : ANNEAUX[j % 6], t: 0 }); }
       if (compteur && duree - souris.t < 4) compteur(e.pris);
-      if (J.actif) J.anneaux++;
+      if (J.actif) { J.anneaux++; if (son) son.anneau(e.temps, allure()); }
     }
     if (!J.actif) return;
     if (s.scie !== null && Math.abs(e.X - s.scie) < .6) {
-      gerbe(add(add(s.p, s.L, s.scie), HAUT, .5), 18, ROUGE); s.scie = null; e.n -= 3; e.ecV += 9;
+      gerbe(add(add(s.p, s.L, s.scie), HAUT, .5), 18, ROUGE); s.casse = { x: s.scie, t: duree }; s.scie = null; if (son) son.scie(e.temps, allure()); e.n -= 3; e.ecV += 9;
       if (e.n < 2) return finir('perdu');
     }
     if (s.k - J.debut >= LONGUEUR) { gerbe(add(s.p, HAUT, 1), 48); return finir('gagne'); }
@@ -403,8 +441,9 @@ function escalier(cadre, toile, { peau, place, compteur, jeu }) {
     return [q, v];
   }
   function image(dt) {
+    if (!m.pret()) return;
     const g = place(); m.taille(toile.clientWidth, toile.clientHeight); if (!m.l || !m.h) return;
-    duree += dt; const avant = Math.floor(e.temps); e.temps += dt * (J.actif ? mele(1.45, 2.1, borne((e.kC - J.debut) / LONGUEUR)) : TEMPO);
+    duree += dt; const avant = Math.floor(e.temps); e.temps += dt * (J.actif ? allure() * 140 / 60 : TEMPO); if (J.actif && son) son.suivre(e.temps, allure());
     if (Math.floor(e.temps) > avant) { if (e.pont) echanger(); poserMarche(); }
     if (e.pont && e.temps % 1 >= 1 - ELAN) echanger();
     for (let r = dt; r > 0; r -= .008) { const h = Math.min(r, .008); e.ecV += (-e.ec * 420 - e.ecV * 17) * h; e.ec = borne(e.ec + e.ecV * h, -.5, .45); }
@@ -426,7 +465,13 @@ function escalier(cadre, toile, { peau, place, compteur, jeu }) {
     for (const s of marches.values()) {
       const p = local(add(s.p, [0, s.dy, 0])), arrive = doux((s.k - (e.temps + 9)) / 3); if (arrive >= 1) continue;
       m.poser('marche', add(p, [0, -1.6 * arrive, 0]), s.L, HAUT, s.d.map(x => -x), 1, J.actif && s.k - J.debut === LONGUEUR ? OR : s.k & 1 ? A : B, arrive);
-      if (s.scie !== null) { const a = duree * 6 + s.k, c = Math.cos(a), n = Math.sin(a), ec = v => vmele(v, [0, 0, 0], arrive); m.poser('scie', local(add(add(s.p, s.L, s.scie), HAUT, .4)), ec(add(s.L.map(v => v * c), HAUT, n)), ec(add(s.L.map(v => -v * n), HAUT, c)), ec(s.d), .56, ACIER, arrive); }
+      if (s.scie !== null || s.casse) {
+        const t = s.casse ? (duree - s.casse.t) / .5 : 0, x = s.casse ? s.casse.x : s.scie, a = duree * 9.08 + s.k, c = Math.cos(a), n = Math.sin(a), e = (1 - arrive) * (1 - t * t);
+        if (t < 1) {
+          const o = add(add(p, s.L, x), HAUT, .16 + 2.2 * t); m.poser('scie', o, add(s.L.map(v => v * c), HAUT, n), add(s.L.map(v => -v * n), HAUT, c), s.d, e, ACIER, arrive); m.poser('nmoyeu', o, s.L, HAUT, s.d, e, ROUGE, arrive);
+          if (!s.casse) m.poser('nfente', add(add(p, s.L, x), HAUT, .012), s.L, HAUT, s.d, e, FENTE, arrive);
+        } else s.casse = null;
+      }
       if (s.anneau !== null) {
         const t = s.pris ? (duree - s.pris) / .38 : 0; if (t < 1) { const [x, y, z] = inclinaison(.55 * Math.sin(duree * 1.7 + s.k), .5 * Math.cos(duree * 1.3 + s.k) - .5), o = local(add(add(s.p, s.L, s.anneau), HAUT, .42 + .07 * Math.sin(duree * 2.4 + s.k) + t * .9)); m.poser('anneau', o, x, y, z, (1 + .5 * t) * (1 - t * t), ANNEAUX[((s.k % 6) + 6) % 6], arrive); }
       }
@@ -448,7 +493,7 @@ function escalier(cadre, toile, { peau, place, compteur, jeu }) {
     addEventListener('keyup', ev => { if (TOUCHES[ev.key] === J.touche) J.touche = 0; });
   }
   boucle(cadre, image);
-  return { image, etat: e, jouer, partie: J, marche };
+  return { image, etat: e, moteur: m, jouer, partie: J, marche };
 }
 
 // ---------- Le ressort choisi dans l'album ----------
@@ -464,6 +509,7 @@ function vitrine(cadre, toile, peau) {
   toile.addEventListener('pointermove', ev => { if (!s.prise) return; const k = 150, x = (ev.clientX - s.prise[0]) / k, y = (ev.clientY - s.prise[1]) / k; s.but = [borne(x, -1.25, 1.25), 0]; s.tire = borne(y, -.8, .42); s.va = mele(s.va, x * 3, .2); });
   const lacher = () => { s.prise = null; s.but = [0, 0]; s.tire = 0; }; toile.addEventListener('pointerup', lacher); toile.addEventListener('pointercancel', lacher);
   function image(dt) {
+    if (!m.pret()) return;
     m.taille(toile.clientWidth, toile.clientHeight); if (!m.l || !m.h) return;
     for (let r = dt; r > 0; r -= .008) {
       const h = Math.min(r, .008); s.vy -= 26 * h; s.y += s.vy * h;
@@ -554,7 +600,6 @@ function couronneVolume() {
 // Un seul canevas pour toutes les médailles. place() rend le centre de chacune dans le canevas et px, la taille d'une unité
 function badges(cadre, toile, { place, cases }) {
   const m = new Moteur(toile, { alpha: true, carte: 2048, rayon: 13 }), METAL = [.95, .62, .5], gl = m.gl;
-  gl.useProgram(m.plast.p); gl.uniform3f(m.plast.u.uBrume, 500, 900, 0);
   m.volume('rond', plaque(cercle), METAL); m.volume('feston', plaque(denteler(20, .055)), METAL); m.volume('soleil', plaque(denteler(14, .13), [[0, .02], [.8, .1], [.94, .08], [1, .02]], 168), METAL);
   m.volume('ecu', plaque(ECU), METAL); m.volume('goutte', plaque(GOUTTE), METAL); m.volume('etoile', etoileVolume(), METAL);
   m.volume('taille', gemmeVolume(ECU), [1.1, .85, .6]); m.volume('perle', gemmeVolume(GOUTTE), [1.1, .85, .6]);
@@ -571,8 +616,10 @@ function badges(cadre, toile, { place, cases }) {
   MEDAILLES.forEach((d, i) => { d.a = -i * .5; });
   const lancer = i => { const d = MEDAILLES[i]; d.elan = 9; if (d.saut < .02) d.vs = 2.6; };
   cases.forEach((c, i) => { c.addEventListener('pointerenter', () => lancer(i)); c.addEventListener('pointerdown', () => lancer(i)); });
-  let duree = 0;
+  let duree = 0, net = false;
   function image(dt) {
+    if (!m.pret()) return;
+    if (!net) { net = true; gl.useProgram(m.plast.p); gl.uniform3f(m.plast.u.uBrume, 500, 900, 0); }
     m.taille(toile.clientWidth, toile.clientHeight); if (!m.l || !m.h) return;
     duree += dt; const g = place();
     MEDAILLES.forEach((d, i) => {
@@ -607,6 +654,7 @@ function passages(liste, { touche } = {}) {
   for (const s of liste) {
     const ctx = s.toile.getContext('2d'); let T = 1 + 1 - ELAN, vu = '', pied = -9;
     boucle(s.cadre, dt => {
+      if (!m.pret()) return;
       const g = s.mesure(), but = Math.floor(1 + g.part * (g.n + 1.999)) + 1 - ELAN + 1e-4, reste = but - T, pas = Math.min(Math.abs(reste) * 6 + .4, 3.6) * dt;
       T = Math.abs(reste) <= pas ? but : T + Math.sign(reste) * pas;
       const l = s.toile.clientWidth, h = s.toile.clientHeight, d = Math.min(2, Math.max(1.5, devicePixelRatio || 1)), cle = [T.toFixed(4), l, h, d].join(); if (cle === vu || !l) return; vu = cle;

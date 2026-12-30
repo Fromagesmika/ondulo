@@ -137,7 +137,9 @@ globalThis.MOTS = {
 "{0} spires": "{0} espiras",
 "Tu es en bas": "Has llegado abajo",
 "Le ressort est trop court": "El muelle es demasiado corto",
-"{0} anneaux sur {1}. Le jeu complet a 200 niveaux, avec la musique": "{0} aros de {1}. El juego completo tiene 200 niveles, con música",
+"{0} anneaux sur {1}. Le jeu complet a 200 niveaux": "{0} aros de {1}. El juego completo tiene 200 niveles",
+"Couper le son": "Quitar el sonido",
+"Remettre le son": "Activar el sonido",
 "Les scies t'ont arrêté à la marche {0} sur {1}": "Las sierras te pararon en el escalón {0} de {1}",
 "Rejouer": "Volver a jugar"
 }

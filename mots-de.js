@@ -137,7 +137,9 @@ globalThis.MOTS = {
 "{0} spires": "{0} Windungen",
 "Tu es en bas": "Du bist unten",
 "Le ressort est trop court": "Die Feder ist zu kurz",
-"{0} anneaux sur {1}. Le jeu complet a 200 niveaux, avec la musique": "{0} von {1} Ringen. Das ganze Spiel hat 200 Level, mit Musik",
+"{0} anneaux sur {1}. Le jeu complet a 200 niveaux": "{0} von {1} Ringen. Das ganze Spiel hat 200 Level",
+"Couper le son": "Ton aus",
+"Remettre le son": "Ton an",
 "Les scies t'ont arrêté à la marche {0} sur {1}": "Die Sägen haben dich auf Stufe {0} von {1} gestoppt",
 "Rejouer": "Nochmal spielen"
 }

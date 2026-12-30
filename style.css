@@ -72,6 +72,10 @@ button { cursor: pointer; border: 0; background: none }
 .menu .langue a { display: flex; align-items: center; min-height: calc(46 * var(--u)); padding: 0 calc(16 * var(--u)); border-radius: calc(14 * var(--u)); text-decoration: none; color: var(--encre) }
 .menu .langue a:hover { background: #f2ebff }
 .menu .langue a[aria-current] { background: #ffe3ee }
+.son { flex: none; width: calc(48 * var(--u)); height: calc(48 * var(--u)); padding: calc(10 * var(--u)); border: 0; color: #1d1240; cursor: pointer }
+.menu .son { margin-left: calc(8 * var(--u)); border-radius: calc(16 * var(--u)); background: #f2ebff; transition: transform .2s }
+.menu .son:hover { transform: translateY(-2px) }
+.menu .son:active { transform: scale(.9) }
 .menu .salon { flex: none; display: grid; place-items: center; width: calc(48 * var(--u)); height: calc(48 * var(--u)); margin-left: calc(8 * var(--u)); border-radius: calc(16 * var(--u)); background: #5865f2; color: #fff; transition: transform .2s }
 .menu .salon svg { width: calc(27 * var(--u)) }
 .menu .salon:hover { transform: translateY(-2px) }
@@ -119,19 +123,23 @@ button { cursor: pointer; border: 0; background: none }
 
 /* Comment on joue */
 #jouer { background: linear-gradient(var(--creme), #ffeaf0 38%, #ffc9de) }
-.essai { position: relative; height: min(calc(640 * var(--u)), 78svh); margin-top: calc(40 * var(--u)); border: calc(9 * var(--u)) solid #fff; border-radius: calc(36 * var(--u)); overflow: hidden; background: #7fc5f5; box-shadow: 0 calc(14 * var(--u)) calc(34 * var(--u)) rgba(120, 40, 90, .2) }
-.essai[hidden], .essai [hidden] { display: none }
-.essai canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y }
-.essai.joue canvas { touch-action: none; cursor: ew-resize }
-.essai .suivi { position: absolute; inset: calc(18 * var(--u)) calc(18 * var(--u)) auto; display: flex; align-items: center; gap: calc(14 * var(--u)); opacity: 0; transition: opacity .3s; pointer-events: none }
-.essai.joue .suivi { opacity: 1 }
-.essai .suivi b { padding: calc(6 * var(--u)) calc(14 * var(--u)); border-radius: calc(999 * var(--u)); background: #fff; color: #1d1240; white-space: nowrap; font-variant-numeric: tabular-nums }
-.essai .suivi i { flex: 1; height: calc(14 * var(--u)); border-radius: calc(999 * var(--u)); background: rgba(255, 255, 255, .55); overflow: hidden }
-.essai .suivi u { display: block; width: 0; height: 100%; border-radius: inherit; background: #ffc62e; transition: width .3s }
-.essai .volet { position: absolute; left: 50%; bottom: calc(26 * var(--u)); translate: -50% 0; width: min(calc(560 * var(--u)), 100% - calc(32 * var(--u))); padding: calc(22 * var(--u)) calc(26 * var(--u)); border-radius: calc(28 * var(--u)); background: rgba(255, 255, 255, .94); text-align: center }
-.essai.joue .volet { display: none }
-.essai .volet p { margin: calc(6 * var(--u)) auto 0 }
-.essai .volet .choix { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(12 * var(--u)); margin-top: calc(16 * var(--u)) }
+#essai { position: relative; height: min(calc(640 * var(--u)), 78svh); margin-top: calc(40 * var(--u)); border: calc(9 * var(--u)) solid #fff; border-radius: calc(36 * var(--u)); overflow: hidden; background: #7fc5f5; box-shadow: 0 calc(14 * var(--u)) calc(34 * var(--u)) rgba(120, 40, 90, .2) }
+#essai[hidden], #essai [hidden] { display: none }
+#essai canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y }
+#essai.joue canvas { touch-action: none; cursor: ew-resize }
+#essai .suivi { position: absolute; inset: calc(18 * var(--u)) calc(18 * var(--u)) auto; display: flex; align-items: center; gap: calc(14 * var(--u)); opacity: 0; transition: opacity .3s; pointer-events: none }
+#essai.joue .suivi { opacity: 1 }
+#essai .suivi b { padding: calc(6 * var(--u)) calc(14 * var(--u)); border-radius: calc(999 * var(--u)); background: #fff; color: #1d1240; white-space: nowrap; font-variant-numeric: tabular-nums }
+#essai .suivi i { flex: 1; height: calc(14 * var(--u)); border-radius: calc(999 * var(--u)); background: rgba(255, 255, 255, .55); overflow: hidden }
+#essai .suivi u { display: block; width: 0; height: 100%; border-radius: inherit; background: #ffc62e; transition: width .3s }
+#essai .volet { position: absolute; left: 50%; bottom: calc(26 * var(--u)); translate: -50% 0; width: min(calc(560 * var(--u)), 100% - calc(32 * var(--u))); padding: calc(22 * var(--u)) calc(26 * var(--u)); border-radius: calc(28 * var(--u)); background: rgba(255, 255, 255, .94); text-align: center }
+#essai.joue .volet { display: none }
+#essai .volet p { margin: calc(6 * var(--u)) auto 0 }
+#essai .volet .choix { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(12 * var(--u)); margin-top: calc(16 * var(--u)) }
+#essai .son { position: absolute; right: calc(18 * var(--u)); top: calc(70 * var(--u)); z-index: 2; border-radius: 50%; background: #fff; box-shadow: 0 calc(4 * var(--u)) 0 rgba(29, 18, 64, .22) }
+.son svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round }
+.son .plein { fill: currentColor; stroke-linejoin: round }
+.son[aria-pressed=true] .ondes, .son:not([aria-pressed=true]) .barre { display: none }
 .etapes { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(26 * var(--u)); margin-top: calc(52 * var(--u)); padding-bottom: calc(132 * var(--u)) }
 .etapes li { position: relative; top: calc(var(--i) * calc(44 * var(--u))); perspective: calc(900 * var(--u)) }
 .etapes .ecran { position: relative; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); border-radius: calc(32 * var(--u)); background: var(--c); padding: calc(9 * var(--u)); box-shadow: 0 calc(14 * var(--u)) 0 color-mix(in srgb, var(--c), #2b1a55 30%), 0 calc(34 * var(--u)) calc(40 * var(--u)) rgba(59, 42, 102, .28) }
@@ -198,8 +206,8 @@ body:has(.menu:not(.range)) .scene { top: calc(104 * var(--u)) }
 /* Vertige */
 #vertige { background: radial-gradient(70% 50% at 70% 30%, #4a35a8, transparent), var(--nuit); color: #fff }
 #vertige .vitesse, #vertige .etoiles, #videos::before { mask: linear-gradient(transparent, #000 14% 70%, transparent) }
-#vertige .vitesse { inset: 0; background: repeating-linear-gradient(100deg, transparent 0 calc(90 * var(--u)), rgba(169, 156, 245, .08) calc(90 * var(--u)) calc(94 * var(--u)), transparent calc(94 * var(--u)) calc(170 * var(--u))); animation: file 9s linear infinite }
-@keyframes file { from { background-position: 0 0 } to { background-position: calc(-690.6 * var(--u)) 0 } }
+#vertige .vitesse { inset: 0 calc(-690.6 * var(--u)) 0 0; background: repeating-linear-gradient(100deg, transparent 0 calc(90 * var(--u)), rgba(169, 156, 245, .08) calc(90 * var(--u)) calc(94 * var(--u)), transparent calc(94 * var(--u)) calc(170 * var(--u))); animation: file 9s linear infinite }
+@keyframes file { to { transform: translateX(calc(-690.6 * var(--u))) } }
 #vertige .etoiles { inset: 0; background: radial-gradient(1.6px 1.6px at 20% 30%, #fff, transparent), radial-gradient(2px 2px at 70% 12%, #ffe39a, transparent), radial-gradient(1.5px 1.5px at 42% 66%, #fff, transparent), radial-gradient(1.8px 1.8px at 88% 54%, #cfe0ff, transparent), radial-gradient(1.4px 1.4px at 8% 84%, #fff, transparent); background-size: calc(260 * var(--u)) calc(260 * var(--u)) }
 .record { display: grid; grid-template-columns: minmax(calc(330 * var(--u)), 4.4fr) 8fr; gap: clamp(calc(28 * var(--u)), 4vw, calc(60 * var(--u))); align-items: end; margin-top: calc(44 * var(--u)) }
 .tableau { border-radius: calc(30 * var(--u)); padding: calc(20 * var(--u)) calc(18 * var(--u)) calc(22 * var(--u)); background: linear-gradient(#372574, #281a58); box-shadow: 0 calc(12 * var(--u)) 0 #110a29, inset 0 2px 0 rgba(255, 255, 255, .16) }
@@ -208,11 +216,11 @@ body:has(.menu:not(.range)) .scene { top: calc(104 * var(--u)) }
 .tableau li > img { width: calc(46 * var(--u)); height: calc(46 * var(--u)); object-fit: contain }
 .tableau li:not(.eu) { opacity: .66 }
 .tableau li.haut { background: rgba(255, 212, 71, .2); box-shadow: inset 0 0 0 2px var(--jaune) }
-.essai { margin-top: calc(16 * var(--u)); padding: calc(14 * var(--u)) calc(10 * var(--u)) 0; border-top: 2px dashed rgba(255, 255, 255, .2) }
-.essai label { display: flex; justify-content: space-between; align-items: baseline; font: 600 calc(18 * var(--u))/1.2 Fredoka, sans-serif }
-.essai output { font-size: calc(26 * var(--u)); color: var(--jaune) }
-.essai input { width: 100%; height: calc(44 * var(--u)); accent-color: var(--jaune); cursor: pointer }
-.essai p { font-size: calc(17 * var(--u)); min-height: 3em }
+.tableau .essai { margin-top: calc(16 * var(--u)); padding: calc(14 * var(--u)) calc(10 * var(--u)) 0; border-top: 2px dashed rgba(255, 255, 255, .2) }
+.tableau .essai label { display: flex; justify-content: space-between; align-items: baseline; font: 600 calc(18 * var(--u))/1.2 Fredoka, sans-serif }
+.tableau .essai output { font-size: calc(26 * var(--u)); color: var(--jaune) }
+.tableau .essai input { width: 100%; height: calc(44 * var(--u)); accent-color: var(--jaune); cursor: pointer }
+.tableau .essai p { font-size: calc(17 * var(--u)); min-height: 3em }
 .badges { display: grid; grid-template-columns: repeat(7, 1fr); align-items: end }
 .badges li { position: relative; text-align: center }
 .badges img { width: 122%; max-width: none; margin: 0 -11% calc(-16 * var(--u)); position: relative; z-index: 1; filter: drop-shadow(0 calc(12 * var(--u)) calc(14 * var(--u)) rgba(0, 0, 0, .45)) saturate(.3) brightness(.66); transition: transform .6s var(--rebond), filter .4s }
@@ -367,6 +375,20 @@ footer a { display: inline-flex; align-items: center; min-height: calc(44 * var(
 @media (min-width: 861px) and (max-width: 1500px) {
   .bonus[src*="piece"] { left: 53% !important; scale: .8 }
 }
+@media (min-width: 941px) and (max-width: 1440px) {
+  .menu .liens img { display: none }
+}
+@media (min-width: 941px) and (max-width: 1080px) {
+  .menu .barre > .salon { display: none }
+  .menu .logo { margin-right: 0 }
+}
+@media (max-width: 345px) {
+  .menu .logo { display: none }
+}
+@media (max-width: 430px) {
+  .menu:not(.haut, .ouvert) .logo { display: none }
+  .menu:not(.haut, .ouvert) .bouton { margin-right: auto; order: -1 }
+}
 @media (max-width: 1180px) {
   .menu .liens img { display: none }
   .voyage { grid-template-columns: calc(260 * var(--u)) 1fr }
@@ -433,6 +455,7 @@ footer a { display: inline-flex; align-items: center; min-height: calc(44 * var(
   .menu.haut:not(.ouvert) .bouton { display: none }
   .menu.ouvert .langue { display: block }
   .menu.ouvert .bouton { display: none }
+  .menu .barre > .salon { display: none }
   #jouer .decor .dalle { display: none }
   .etapes { gap: calc(34 * var(--u)) calc(16 * var(--u)) }
   .etapes h3 { font-size: calc(20 * var(--u)); margin-top: calc(30 * var(--u)) }

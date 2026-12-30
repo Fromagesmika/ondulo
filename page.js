@@ -281,13 +281,29 @@ if (!calme) {
   veille.observe(vue)
 
   // Le petit niveau : créé à l'approche, il se joue sans rien installer
-  const essai = id('essai'), scene = id('niveau')
+  const essai = id('essai'), scene = id('niveau'), son = OnduloSon(), muets = document.querySelectorAll('.son')
+  const direSon = () => {
+    for (const b of muets) {
+      b.setAttribute('aria-pressed', !son.actif)
+      b.setAttribute('aria-label', son.actif ? T('Couper le son') : T('Remettre le son'))
+    }
+  }
+  for (const b of muets) {
+    b.addEventListener('pointerdown', e => e.stopPropagation())
+    b.addEventListener('click', () => { son.couper(son.actif); direSon(); b.blur() })
+  }
+  son.dit = direSon
+  direSon()
+  // la musique attend que la page soit affichée
+  const ambiance = () => setTimeout(son.ambiance, 300)
+  document.readyState === 'complete' ? ambiance() : addEventListener('load', ambiance)
+  scene.addEventListener('webglcontextlost', () => { son.fin(); essai.hidden = true })
   essai.hidden = false
-  const approche = new IntersectionObserver(l => {
-    if (!l.some(e => e.isIntersecting)) return
-    approche.disconnect()
+  const creer = () => {
+    if (niveau || essai.hidden) return
     niveau = essayer(() => Ondulo3D.escalier(essai, scene, {
       peau: RESSORTS[0],
+      son,
       place() {
         const l = scene.clientWidth, h = scene.clientHeight
         return { px: min(l * .2, h * .125), cx: l * .5, cy: h * .42 }
@@ -299,15 +315,22 @@ if (!calme) {
         if (!fin) return
         essai.classList.remove('joue')
         id('essai-titre').textContent = fin === 'gagne' ? T('Tu es en bas') : T('Le ressort est trop court')
-        id('essai-texte').textContent = fin === 'gagne' ? T('{0} anneaux sur {1}. Le jeu complet a 200 niveaux, avec la musique', anneaux, total) : T('Les scies t\'ont arrêté à la marche {0} sur {1}', marche, longueur)
+        id('essai-texte').textContent = fin === 'gagne' ? T('{0} anneaux sur {1}. Le jeu complet a 200 niveaux', anneaux, total) : T('Les scies t\'ont arrêté à la marche {0} sur {1}', marche, longueur)
         id('essai-jouer').textContent = T('Rejouer')
         id('essai-suite').hidden = false
       }
     }))
     if (!niveau) essai.hidden = true
-  }, { rootMargin: '500px' })
+    else if (!navigator.connection?.saveData) son.charger(true)
+  }
+  const approche = new IntersectionObserver(l => {
+    if (!l.some(e => e.isIntersecting)) return
+    approche.disconnect()
+    // au premier moment libre, pour ne pas couper le défilement
+    window.requestIdleCallback ? requestIdleCallback(creer, { timeout: 600 }) : setTimeout(creer, 60)
+  }, { rootMargin: '900px' })
   approche.observe(essai)
-  id('essai-jouer').addEventListener('click', () => { if (niveau) { essai.classList.add('joue'); id('essai-jouer').blur(); niveau.jouer() } })
+  id('essai-jouer').addEventListener('click', () => { creer(); if (niveau) { essai.classList.add('joue'); id('essai-jouer').blur(); niveau.jouer() } })
 
   const poser = (cadre, peau, mesure) => {
     const t = document.createElement('canvas')
@@ -368,12 +391,14 @@ if (!calme) {
   let souris = null, prevu = false
   const suivre = () => {
     prevu = false
-    for (const d of decors) {
-      const b = d.getBoundingClientRect()
+    // toutes les mesures d'abord, les écritures ensuite : une seule mise en page par image
+    const cadres = decors.map(d => d.getBoundingClientRect()), ecrans = penches.map(v => v.getBoundingClientRect())
+    for (const [i, d] of decors.entries()) {
+      const b = cadres[i]
       if (b.bottom > -200 && b.top < innerHeight + 200) d.style.setProperty('--p', borne((b.top + b.height / 2 - innerHeight / 2) / (innerHeight / 2 + b.height / 2), -1, 1).toFixed(3))
     }
-    for (const v of penches) {
-      const b = v.getBoundingClientRect()
+    for (const [i, v] of penches.entries()) {
+      const b = ecrans[i]
       if (b.bottom < 0 || b.top > innerHeight) continue
       const x = souris ? (souris.x - b.left - b.width / 2) / innerWidth : 0, y = ((souris ? souris.y : innerHeight / 2) - b.top - b.height / 2) / innerHeight
       v.style.setProperty('--ry', `${(borne(x, -1, 1) * 15).toFixed(2)}deg`)
